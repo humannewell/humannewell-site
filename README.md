@@ -19,7 +19,7 @@ humannewell.org — Astro static site + Cloudflare Pages Functions API backed by
 | `pnpm preview` | Preview the built site |
 | `pnpm test` | Vitest suite |
 | `pnpm check` | `astro check` (types + diagnostics) |
-| `npx wrangler pages dev dist --d1 D1_DB` | Full-stack local preview (static + Functions + local D1) |
+| `npx wrangler pages dev dist` | Full-stack local preview (static + Functions + local D1) |
 
 ## Local development (full stack)
 
@@ -32,8 +32,10 @@ npx wrangler pages dev dist --d1 D1_DB
 ```
 
 `wrangler pages dev` serves the built site plus the Functions at http://localhost:8788.
-With no secrets set, Turnstile runs in dev-pass mode and `/api/donate` returns the
-503 `donations_disabled` envelope — both expected locally.
+It picks the D1 binding up from `wrangler.toml` — do NOT pass `--d1 D1_DB` on the
+command line, that creates a second, separate local database and the Functions will
+find no tables. With no secrets set, Turnstile runs in dev-pass mode and `/api/donate`
+returns the 503 `donations_disabled` envelope — both expected locally.
 
 Smoke the endpoints:
 
