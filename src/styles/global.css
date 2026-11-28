@@ -1,0 +1,256 @@
+/*
+ * humannewell.org — global styles ("Warm Civic Pop")
+ *
+ * Rules of the system:
+ *   - hard offset shadows only (no blur), no gradients, no backdrop-filter
+ *   - border-radius capped at 12px
+ *   - colorways are sampled hexes from src/design/tokens.ts (see
+ *     scripts/extract-colorways.py); cream grounds are banned — cream only
+ *     appears as ink/paper
+ */
+
+/* ---------- colorway custom props (sampled, machine-generated values) ---------- */
+:root {
+  --cw-original-ground: #14565c;
+  --cw-original-ink: #faf5ea;
+  --cw-original-heart: #e5583e;
+  --cw-original-accent: #f4b742;
+  --cw-original-paper: #faf5ea;
+
+  --cw-ocean-ground: #0b2a5c;
+  --cw-ocean-ink: #eef5ff;
+  --cw-ocean-heart: #2a7de1;
+  --cw-ocean-accent: #ffd23f;
+  --cw-ocean-paper: #eef5ff;
+
+  --cw-violet-ground: #2a1048;
+  --cw-violet-ink: #f6f0ff;
+  --cw-violet-heart: #9157ff;
+  --cw-violet-accent: #d4f21a;
+  --cw-violet-paper: #f6f0ff;
+
+  --cw-emerald-ground: #04261c;
+  --cw-emerald-ink: #e8fbf2;
+  --cw-emerald-heart: #14b87a;
+  --cw-emerald-accent: #ffb020;
+  --cw-emerald-paper: #e8fbf2;
+
+  --cw-sunset-ground: #3a1204;
+  --cw-sunset-ink: #fff1e2;
+  --cw-sunset-heart: #ff7a1a;
+  --cw-sunset-accent: #22d3ee;
+  --cw-sunset-paper: #fff1e2;
+
+  --cw-bubblegum-ground: #3a0a2a;
+  --cw-bubblegum-ink: #ffe9f4;
+  --cw-bubblegum-heart: #ff4fa3;
+  --cw-bubblegum-accent: #22d3ee;
+  --cw-bubblegum-paper: #ffe9f4;
+
+  --cw-teal-ground: #08323a;
+  --cw-teal-ink: #e6fbfa;
+  --cw-teal-heart: #1fa8a8;
+  --cw-teal-accent: #ff8a3d;
+  --cw-teal-paper: #e6fbfa;
+
+  /* active section vars — default original; any element (html or a
+     <section data-colorway="ocean">) overrides via the data attribute */
+  --ground: var(--cw-original-ground);
+  --ink: var(--cw-original-ink);
+  --accent: var(--cw-original-accent);
+  --heart: var(--cw-original-heart);
+  --paper: var(--cw-original-paper);
+}
+
+[data-colorway='ocean'] {
+  --ground: var(--cw-ocean-ground);
+  --ink: var(--cw-ocean-ink);
+  --accent: var(--cw-ocean-accent);
+  --heart: var(--cw-ocean-heart);
+  --paper: var(--cw-ocean-paper);
+}
+
+[data-colorway='violet'] {
+  --ground: var(--cw-violet-ground);
+  --ink: var(--cw-violet-ink);
+  --accent: var(--cw-violet-accent);
+  --heart: var(--cw-violet-heart);
+  --paper: var(--cw-violet-paper);
+}
+
+[data-colorway='emerald'] {
+  --ground: var(--cw-emerald-ground);
+  --ink: var(--cw-emerald-ink);
+  --accent: var(--cw-emerald-accent);
+  --heart: var(--cw-emerald-heart);
+  --paper: var(--cw-emerald-paper);
+}
+
+[data-colorway='sunset'] {
+  --ground: var(--cw-sunset-ground);
+  --ink: var(--cw-sunset-ink);
+  --accent: var(--cw-sunset-accent);
+  --heart: var(--cw-sunset-heart);
+  --paper: var(--cw-sunset-paper);
+}
+
+[data-colorway='bubblegum'] {
+  --ground: var(--cw-bubblegum-ground);
+  --ink: var(--cw-bubblegum-ink);
+  --accent: var(--cw-bubblegum-accent);
+  --heart: var(--cw-bubblegum-heart);
+  --paper: var(--cw-bubblegum-paper);
+}
+
+[data-colorway='teal'] {
+  --ground: var(--cw-teal-ground);
+  --ink: var(--cw-teal-ink);
+  --accent: var(--cw-teal-accent);
+  --heart: var(--cw-teal-heart);
+  --paper: var(--cw-teal-paper);
+}
+
+/* ---------- fonts + base typography ---------- */
+:root {
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Black', sans-serif;
+  --font-body: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  /* radius scale — 12px hard cap */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+html {
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-optical-sizing: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+
+/* oversized display scale */
+h1,
+.display-xl {
+  font-size: clamp(2.75rem, 6vw + 1rem, 6.5rem);
+}
+
+h2,
+.display-lg {
+  font-size: clamp(2rem, 4vw + 0.5rem, 4rem);
+}
+
+h3,
+.display-md {
+  font-size: clamp(1.5rem, 2vw + 0.5rem, 2.25rem);
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 68ch;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+strong {
+  font-weight: 700;
+}
+
+/* ---------- slab utilities (hard offset shadows, no blur) ---------- */
+.slab {
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.slab-sm {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ---------- marquee ticker ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- focus + selection ---------- */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ground);
+}
+
+/* ---------- skip link ---------- */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: var(--ground);
+  font-weight: 700;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.skip-link:focus-visible {
+  top: 1rem;
+}
