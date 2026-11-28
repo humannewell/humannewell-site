@@ -1,0 +1,124 @@
+---
+// /donate/thanks — success page. The signature moment: a big HeartMark
+// whose eye winks once when you arrive. ?session_id= is read client-side
+// and shown as a subtle reference only — no amounts, ever.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Section from '../../components/Section.astro';
+import HeartMark from '../../components/HeartMark.astro';
+import { colorways } from '../../design/tokens';
+
+const cw = colorways.sunset;
+---
+
+<BaseLayout
+	title="Thank you — well, well"
+	description="You gave to humannewell. A receipt is on its way from Stripe."
+>
+	<Header />
+	<main id="main">
+		<Section colorway="sunset">
+			<div class="thanks">
+				<div class="thanks__mark" aria-hidden="true">
+					<HeartMark
+						heart={cw.heart}
+						accent={cw.accent}
+						ring={cw.ground}
+						paper={cw.paper}
+						blink
+						size="200px"
+					/>
+				</div>
+				<p class="thanks__kicker">thank you</p>
+				<h1>Well, well — you did well.</h1>
+				<div class="thanks__body">
+					<p class="thanks__lede">
+						Your gift is in. The heart winked — that only happens for
+						patrons of the well.
+					</p>
+					<div class="thanks__next">
+						<h2>What happens next</h2>
+						<p>
+							A receipt is on its way to your inbox, sent straight from
+							Stripe. That's the only email this triggers — no newsletter
+							signup, no upsell, just the receipt.
+						</p>
+						<p>
+							The money goes to work the way
+							<a href="/donate">the donate page</a> describes: open tools,
+							small grants, human infrastructure. When it funds something,
+							we write it up publicly.
+						</p>
+					</div>
+					<p class="thanks__ref" id="session-ref" hidden></p>
+					<p class="thanks__links">
+						<a href="/">Back to the front page</a> ·
+						<a href="/projects/ecoscan">See what we're building</a>
+					</p>
+				</div>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.thanks {
+		max-width: 880px;
+	}
+
+	.thanks__mark {
+		margin-bottom: 32px;
+		line-height: 0;
+	}
+
+	.thanks__kicker {
+		margin: 0 0 8px;
+		font-size: 0.875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--cw-accent);
+	}
+
+	.thanks__lede {
+		font-size: 1.25rem;
+		font-weight: 500;
+	}
+
+	.thanks__next {
+		border-top: 3px solid var(--cw-ink);
+		padding-top: 24px;
+		margin: 32px 0 0;
+		max-width: 62ch;
+	}
+
+	.thanks__next h2 {
+		font-size: 1.5rem;
+	}
+
+	.thanks__ref {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		opacity: 0.7;
+		margin: 24px 0 0;
+	}
+
+	.thanks__links {
+		margin: 24px 0 0;
+		font-weight: 600;
+	}
+</style>
+
+<script>
+	// Subtle Stripe session reference only — never an amount, never a name.
+	const params = new URLSearchParams(window.location.search);
+	const sessionId = params.get('session_id');
+	const ref = document.getElementById('session-ref');
+	if (sessionId && ref) {
+		ref.textContent = `stripe session ${sessionId.slice(0, 12)}...`;
+		ref.hidden = false;
+	}
+</script>

@@ -1,0 +1,98 @@
+---
+// /donate/cancelled — checkout abandoned or declined. Short, no guilt,
+// no retargeting pitch. Back link to /donate.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Section from '../../components/Section.astro';
+import Badge from '../../components/Badge.astro';
+---
+
+<BaseLayout
+	title="Checkout cancelled"
+	description="No hard feelings — the well isn't going anywhere."
+>
+	<Header />
+	<main id="main">
+		<Section colorway="sunset">
+			<div class="cancelled">
+				<div class="cancelled__copy">
+					<p class="kicker">checkout cancelled</p>
+					<h1>Changed your mind? The well isn't going anywhere.</h1>
+					<p class="cancelled__lede">
+						Nothing was charged. No hard feelings — you looked, you
+						considered, and that already counts for something.
+					</p>
+					<a class="slab cancelled__cta" href="/donate">Back to the donate page</a>
+					<p class="cancelled__alt">
+						Not ready to give money? <a href="/get-involved">Give time instead</a>.
+					</p>
+				</div>
+				<div class="cancelled__mark" aria-hidden="true">
+					<Badge colorway="sunset" size="112px" tilt={-6} />
+				</div>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.cancelled {
+		display: grid;
+		grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+		gap: 48px;
+		align-items: start;
+	}
+
+	.kicker {
+		margin: 0 0 16px;
+		font-size: 0.875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--cw-accent);
+	}
+
+	.cancelled__lede {
+		font-size: 1.25rem;
+		font-weight: 500;
+	}
+
+	.cancelled__cta {
+		display: inline-block;
+		margin: 8px 0 24px;
+		padding: 14px 24px;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 1.0625rem;
+		text-decoration: none;
+		color: var(--cw-ground);
+		background: var(--cw-accent);
+	}
+
+	.cancelled__cta:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 10px 10px 0 var(--cw-ground);
+	}
+
+	.cancelled__alt {
+		font-weight: 600;
+	}
+
+	.cancelled__mark {
+		justify-self: end;
+		padding-top: 24px;
+	}
+
+	@media (max-width: 820px) {
+		.cancelled {
+			grid-template-columns: 1fr;
+		}
+
+		.cancelled__mark {
+			justify-self: start;
+			padding-top: 0;
+		}
+	}
+</style>

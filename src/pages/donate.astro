@@ -1,0 +1,495 @@
+---
+// /donate — sunset-led donation page.
+// Concrete focus areas, honest org status, amount selector + frequency
+// toggle. POST /api/donate -> {ok:true,data:{url}} | {ok:false,error}.
+// The API is the source of truth: until Stripe keys land it returns
+// donations_disabled and this page shows the honest offline state.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import Badge from '../components/Badge.astro';
+import Slab from '../components/Slab.astro';
+
+const presets = [
+	{ label: '$10', cents: 1000 },
+	{ label: '$25', cents: 2500 },
+	{ label: '$50', cents: 5000 },
+	{ label: '$100', cents: 10000 },
+	{ label: '$250', cents: 25000 },
+];
+
+const areas = [
+	{
+		title: 'Open tools',
+		body: 'Keeps everything we build — EcoScan first — free to use and open at the seams. Hosting bills, AI identification costs, domains, and the unglamorous plumbing that keeps a product alive. No ads, no paywalls, no data selling.',
+	},
+	{
+		title: 'Small grants for strange and worthy ideas',
+		body: 'Micro-grants to people doing specific, useful, unglamorous work that nobody else funds. A tool that needs to exist. A repair that needs doing. Small money, deployed fast, with the reasoning published.',
+	},
+	{
+		title: 'Human infrastructure',
+		body: 'The connective tissue: a working website, working inboxes, working feedback loops. The boring parts that make the interesting parts possible — kept alive and accounted for.',
+	},
+];
+---
+
+<BaseLayout
+	title="Donate — fund the well"
+	description="Where the money goes: open tools, small grants for strange and worthy ideas, and the human infrastructure that keeps it all running. humannewell is a new organization."
+>
+	<Header />
+	<main id="main">
+		<Section colorway="sunset">
+			<div class="hero">
+				<div class="hero__copy">
+					<p class="kicker">Donate</p>
+					<h1>Fund the well.</h1>
+					<p class="lede">
+						humannewell is a new organization. Your money goes to three
+						concrete places — no vague "operating costs" bucket, no
+						tax-deductibility claims we can't make yet.
+					</p>
+					<p class="hero__honest">
+						Giving here is a bet on us, made with open eyes. Every grant we
+						make and what it funded gets written up publicly.
+					</p>
+				</div>
+				<div class="hero__mark" aria-hidden="true">
+					<Badge colorway="sunset" size="120px" tilt={-6} />
+				</div>
+			</div>
+		</Section>
+
+		<Section colorway="sunset" flip>
+			<p class="kicker kicker--on-light">Where it goes</p>
+			<h2>Three places. All concrete.</h2>
+			<div class="areas">
+				{areas.map((a, i) => (
+					<Slab paper class:list={['areas__item', i === 1 && 'areas__item--push']}>
+						<h3>{a.title}</h3>
+						<p>{a.body}</p>
+					</Slab>
+				))}
+			</div>
+		</Section>
+
+		<Section colorway="sunset">
+			<div class="give">
+				<div class="give__form">
+					<p class="kicker">Give</p>
+					<h2>Pick an amount.</h2>
+					<form id="donate-form" novalidate>
+						<div class="mode" role="group" aria-label="Giving frequency">
+							<button
+								type="button"
+								class="mode__btn is-active"
+								data-mode="one-time"
+								aria-pressed="true">one-time</button>
+							<button
+								type="button"
+								class="mode__btn"
+								data-mode="monthly"
+								aria-pressed="false">monthly</button>
+						</div>
+
+						<div class="amounts" role="group" aria-label="Preset amounts">
+							{presets.map((p) => (
+								<button
+									type="button"
+									class="amounts__btn slab-sm"
+									data-cents={p.cents}>{p.label}</button>
+							))}
+						</div>
+
+						<label class="custom__label" for="donate-custom">Or set your own</label>
+						<div class="custom">
+							<span class="custom__dollar" aria-hidden="true">$</span>
+							<input
+								class="custom__input"
+								id="donate-custom"
+								name="amount"
+								type="number"
+								inputmode="numeric"
+								min="1"
+								step="1"
+								placeholder="50"
+								autocomplete="off"
+							/>
+						</div>
+
+						<button class="slab give__submit" type="submit">Give</button>
+						<p
+							class="give__status"
+							id="donate-status"
+							role="status"
+							aria-live="polite"></p>
+					</form>
+				</div>
+				<div class="give__side">
+					<Slab paper class="give__note">
+						<h3>The fine print, kept short</h3>
+						<p>
+							Payments run through Stripe. humannewell is a new organization
+							and donations are not tax-deductible — we won't pretend
+							otherwise.
+						</p>
+					</Slab>
+					<div class="give__mark" aria-hidden="true">
+						<Badge colorway="original" size="84px" tilt={7} />
+					</div>
+				</div>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.kicker {
+		margin: 0 0 16px;
+		font-size: 0.875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--cw-accent);
+	}
+
+	.kicker--on-light {
+		color: var(--cw-ground);
+		border-bottom: 3px solid var(--cw-ground);
+		display: inline-block;
+		padding-bottom: 4px;
+	}
+
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+		gap: 48px;
+		align-items: start;
+	}
+
+	.hero__mark {
+		justify-self: end;
+		padding-top: 24px;
+	}
+
+	.lede {
+		font-size: 1.25rem;
+		font-weight: 500;
+	}
+
+	.hero__honest {
+		font-weight: 600;
+		border-left: 6px solid var(--cw-accent);
+		padding-left: 16px;
+	}
+
+	/* focus areas — staggered slabs */
+	.areas {
+		margin-top: 40px;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 32px;
+		align-items: start;
+	}
+
+	.areas__item :global(h3) {
+		margin: 0 0 8px;
+		color: var(--cw-ground);
+	}
+
+	.areas__item :global(p) {
+		margin: 0;
+		color: var(--cw-ground);
+	}
+
+	.areas__item--push {
+		margin-top: 48px;
+	}
+
+	/* give */
+	.give {
+		display: grid;
+		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		gap: 64px;
+		align-items: start;
+	}
+
+	.give__side {
+		display: grid;
+		gap: 32px;
+		justify-items: start;
+		padding-top: 96px;
+	}
+
+	.give__note :global(h3) {
+		margin: 0 0 8px;
+		color: var(--cw-ground);
+	}
+
+	.give__note :global(p) {
+		margin: 0;
+		color: var(--cw-ground);
+	}
+
+	/* mode toggle */
+	.mode {
+		display: inline-flex;
+		gap: 0;
+		margin: 8px 0 32px;
+		border: 3px solid var(--cw-ground);
+		border-radius: var(--radius-lg, 12px);
+		overflow: hidden;
+	}
+
+	.mode__btn {
+		font: inherit;
+		font-weight: 700;
+		padding: 10px 20px;
+		border: none;
+		background: transparent;
+		color: var(--cw-ground);
+		cursor: pointer;
+	}
+
+	.mode__btn.is-active {
+		background: var(--cw-ground);
+		color: var(--cw-ink);
+	}
+
+	/* amount grid */
+	.amounts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin: 0 0 24px;
+	}
+
+	.amounts__btn {
+		font: inherit;
+		font-weight: 700;
+		font-size: 1.0625rem;
+		padding: 12px 22px;
+		background: transparent;
+		color: var(--cw-ground);
+		cursor: pointer;
+	}
+
+	.amounts__btn.is-active {
+		background: var(--cw-accent);
+	}
+
+	/* custom input */
+	.custom__label {
+		display: block;
+		font-size: 0.875rem;
+		font-weight: 700;
+		margin-bottom: 8px;
+	}
+
+	.custom {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		border: 3px solid var(--cw-ground);
+		border-radius: var(--radius-md, 8px);
+		padding: 0 14px;
+		margin-bottom: 32px;
+	}
+
+	.custom__dollar {
+		font-weight: 800;
+		color: var(--cw-ground);
+	}
+
+	.custom__input {
+		font: inherit;
+		font-weight: 700;
+		border: none;
+		padding: 12px 0;
+		width: 120px;
+		color: var(--cw-ground);
+		background: transparent;
+	}
+
+	.custom__input:focus {
+		outline: none;
+	}
+
+	.custom__input::placeholder {
+		color: var(--cw-ground);
+		opacity: 0.4;
+	}
+
+	.custom__input::-webkit-outer-spin-button,
+	.custom__input::-webkit-inner-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+
+	.custom__input[type='number'] {
+		-moz-appearance: textfield;
+		appearance: textfield;
+	}
+
+	/* submit */
+	.give__submit {
+		display: inline-block;
+		padding: 14px 48px;
+		font: inherit;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 1.25rem;
+		cursor: pointer;
+		color: var(--cw-ground);
+		background: var(--cw-heart);
+	}
+
+	.give__submit:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 10px 10px 0 var(--cw-ground);
+	}
+
+	.give__submit:disabled {
+		opacity: 0.6;
+		cursor: wait;
+		transform: none;
+	}
+
+	.give__status {
+		min-height: 1.5em;
+		margin: 16px 0 0;
+		font-weight: 700;
+		max-width: 48ch;
+	}
+
+	.give__status.is-error {
+		color: var(--cw-heart);
+		text-decoration: underline;
+	}
+
+	@media (max-width: 820px) {
+		.hero,
+		.give {
+			grid-template-columns: 1fr;
+		}
+
+		.hero__mark {
+			justify-self: start;
+			padding-top: 0;
+		}
+
+		.give__side {
+			padding-top: 0;
+		}
+
+		.areas__item--push {
+			margin-top: 0;
+		}
+	}
+</style>
+
+<script>
+	const form = document.getElementById('donate-form') as HTMLFormElement | null;
+	const statusEl = document.getElementById('donate-status');
+	const customInput = document.getElementById('donate-custom') as HTMLInputElement | null;
+	const amountButtons = Array.from(
+		document.querySelectorAll<HTMLButtonElement>('.amounts__btn')
+	);
+	const modeButtons = Array.from(
+		document.querySelectorAll<HTMLButtonElement>('.mode__btn')
+	);
+
+	const OFFLINE_MESSAGE = 'Donations open soon — the well is being plumbed.';
+	let selectedCents: number | null = null;
+	let mode: 'one-time' | 'monthly' = 'one-time';
+
+	function setStatus(text: string, isError: boolean) {
+		if (!statusEl) return;
+		statusEl.textContent = text;
+		statusEl.classList.toggle('is-error', isError);
+	}
+
+	function clearAmountSelection() {
+		selectedCents = null;
+		for (const btn of amountButtons) {
+			btn.classList.remove('is-active');
+			btn.setAttribute('aria-pressed', 'false');
+		}
+	}
+
+	amountButtons.forEach((btn) => {
+		btn.setAttribute('aria-pressed', 'false');
+		btn.addEventListener('click', () => {
+			clearAmountSelection();
+			if (customInput) customInput.value = '';
+			selectedCents = Number(btn.dataset.cents);
+			btn.classList.add('is-active');
+			btn.setAttribute('aria-pressed', 'true');
+			setStatus('', false);
+		});
+	});
+
+	customInput?.addEventListener('input', () => {
+		// typing a custom amount always wins over a preset
+		clearAmountSelection();
+		setStatus('', false);
+	});
+
+	modeButtons.forEach((btn) => {
+		btn.addEventListener('click', () => {
+			mode = btn.dataset.mode === 'monthly' ? 'monthly' : 'one-time';
+			for (const b of modeButtons) {
+				const active = b === btn;
+				b.classList.toggle('is-active', active);
+				b.setAttribute('aria-pressed', String(active));
+			}
+		});
+	});
+
+	function resolveCents(): number | null {
+		if (customInput && customInput.value.trim() !== '') {
+			const dollars = Number(customInput.value);
+			if (!Number.isFinite(dollars) || dollars <= 0) return null;
+			return Math.round(dollars * 100);
+		}
+		return selectedCents;
+	}
+
+	form?.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		const cents = resolveCents();
+		if (cents === null || cents < 1) {
+			setStatus('Pick an amount first — presets or your own number.', true);
+			return;
+		}
+		const submit = form.querySelector('button[type="submit"]');
+		if (submit instanceof HTMLButtonElement) submit.disabled = true;
+		setStatus('Handing you to checkout...', false);
+		try {
+			const res = await fetch('/api/donate', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ amountCents: cents, mode }),
+			});
+			const data = (await res.json().catch(() => null)) as
+				| { ok: boolean; data?: { url: string }; error?: { code: string; message: string } }
+				| null;
+			if (res.ok && data?.ok && data.data?.url) {
+				window.location.assign(data.data.url);
+				return;
+			}
+			if (data?.error?.code === 'donations_disabled') {
+				setStatus(OFFLINE_MESSAGE, false);
+			} else {
+				setStatus(data?.error?.message ?? 'Something went wrong. Please try again.', true);
+			}
+		} catch {
+			setStatus(OFFLINE_MESSAGE, false);
+		} finally {
+			if (submit instanceof HTMLButtonElement) submit.disabled = false;
+		}
+	});
+</script>

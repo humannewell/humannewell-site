@@ -1,0 +1,117 @@
+---
+// /get-involved - pitch-the-well intake + light contact + newsletter.
+// bubblegum-led hero, violet intake, teal contact strip.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import Slab from '../components/Slab.astro';
+import Ticker from '../components/Ticker.astro';
+import Badge from '../components/Badge.astro';
+import IntakeForm from '../components/forms/IntakeForm.astro';
+import ContactForm from '../components/forms/ContactForm.astro';
+import NewsletterForm from '../components/forms/NewsletterForm.astro';
+---
+
+<BaseLayout
+	title="Get involved - humannewell"
+	description="Pitch a project, request funding, partner with us, or just say hi. Humannewell reads every submission."
+>
+	<Header />
+
+	<main id="main">
+		<Section colorway="bubblegum">
+			<div class="hero">
+				<Badge colorway="bubblegum" size="88px" tilt={-6} />
+				<h1>Got a strange &amp; worthy idea?</h1>
+				<p class="hero__lede">
+					Pitch the well. We read every submission, we respond within a week, and
+					we fund the weird ones too.
+				</p>
+				<p class="hero__honest">
+					Submissions are read by humans. No bots, no triage queue, no black
+					hole. It's just us, actually reading.
+				</p>
+			</div>
+			<Ticker />
+		</Section>
+
+		<Section colorway="violet">
+			<h2>Pitch the well</h2>
+			<p>
+				A project to build, funding you need, a partnership you want, or
+				something that doesn't fit a category yet — this is the door.
+			</p>
+			<div class="paper-scope" style="--cw-ink:#1c1c1c;--ink:#1c1c1c;">
+				<Slab paper>
+					<IntakeForm />
+				</Slab>
+			</div>
+		</Section>
+
+		<Section colorway="teal">
+			<div class="teal-scope" style="--ink:#e6fbfa;">
+				<h2>Just saying hi</h2>
+				<p>
+					No pitch attached? That's welcome too. Introduce yourself and we'll
+					write back.
+				</p>
+				<ContactForm />
+
+				<div class="loop">
+					<h3>Stay in the loop</h3>
+					<p class="loop__note">Occasional updates. Nothing more, nothing less.</p>
+					<NewsletterForm />
+				</div>
+			</div>
+		</Section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	.hero {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+		margin-bottom: 64px;
+	}
+
+	.hero__lede {
+		font-size: 1.25rem;
+		font-weight: 600;
+		max-width: 56ch;
+	}
+
+	.hero__honest {
+		font-size: 0.9375rem;
+		opacity: 0.85;
+		max-width: 56ch;
+	}
+
+	.paper-scope {
+		margin-top: 32px;
+	}
+
+	.teal-scope {
+		max-width: 720px;
+	}
+
+	.teal-scope :global(.contact),
+	.teal-scope :global(.newsletter) {
+		margin-top: 24px;
+	}
+
+	.loop {
+		margin-top: 64px;
+		padding-top: 32px;
+		border-top: 3px solid var(--ink);
+	}
+
+	.loop__note {
+		font-size: 0.9375rem;
+		opacity: 0.85;
+	}
+</style>

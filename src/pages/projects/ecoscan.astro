@@ -1,0 +1,330 @@
+---
+// /projects/ecoscan — EcoScan project detail. Teal-led.
+// Facts only: first initiative, scan/identify/dispose, social feed,
+// in active development. No download counts, no store links, no screenshots.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Section from '../../components/Section.astro';
+import Badge from '../../components/Badge.astro';
+import Slab from '../../components/Slab.astro';
+
+const previewUrl = 'https://humannewell.github.io/recycling-app/';
+
+const steps = [
+	{
+		num: '01',
+		title: 'Scan',
+		body: 'Point your phone at the thing in your hand — a yogurt tub, a battery, a pizza box with grease on one corner. No forms, no menus.',
+	},
+	{
+		num: '02',
+		title: 'Identify',
+		body: 'AI identification works out what the item actually is, not just what the label says. The model handles the "is this #5 plastic or wishful thinking" question.',
+	},
+	{
+		num: '03',
+		title: 'Dispose right',
+		body: 'You get the right answer for your item: recycle, special drop-off, compost, or trash. Clear, specific, no guessing.',
+	},
+];
+---
+
+<BaseLayout
+	title="EcoScan — the first drop from the well"
+	description="EcoScan is humannewell's first initiative: a mobile app that scans everyday items and tells you how to recycle or dispose of them. In active development."
+>
+	<Header />
+	<main id="main">
+		<Section colorway="teal">
+			<div class="intro">
+				<div class="intro__copy">
+					<p class="kicker">Projects — EcoScan</p>
+					<h1>The first drop from the well.</h1>
+					<p class="lede">
+						EcoScan is humannewell's first initiative: a mobile app that scans
+						everyday items and tells you how to recycle or dispose of them,
+						using AI identification. A social feed runs alongside it, for
+						sharing recycling wins.
+					</p>
+					<p class="status-pill">
+						<strong>in the well — in development</strong>
+					</p>
+				</div>
+				<div class="intro__mark" aria-hidden="true">
+					<Badge colorway="teal" size="128px" tilt={-6} />
+					<Badge colorway="original" size="84px" tilt={7} class="intro__mark-offset" />
+				</div>
+			</div>
+		</Section>
+
+		<Section colorway="teal" flip>
+			<p class="kicker kicker--on-light">What it does</p>
+			<h2>Scan, identify, dispose right.</h2>
+			<div class="ledger">
+				{steps.map((s) => (
+					<div class="ledger__row">
+						<span class="ledger__num">{s.num}</span>
+						<div class="ledger__body">
+							<h3>{s.title}</h3>
+							<p>{s.body}</p>
+						</div>
+					</div>
+				))}
+				<div class="ledger__row ledger__row--feed">
+					<span class="ledger__num">+</span>
+					<div class="ledger__body">
+						<h3>Share the wins</h3>
+						<p>
+							A social feed runs alongside the scanner — post your recycling
+							wins, see what other people sorted correctly, keep the streak
+							alive. Doing the right thing is better when someone sees it.
+						</p>
+					</div>
+				</div>
+			</div>
+		</Section>
+
+		<Section colorway="teal">
+			<p class="kicker">Why it matters</p>
+			<h2>Recycling is confusing. Contamination kills streams.</h2>
+			<div class="why">
+				<Slab paper class="why__a">
+					<h3>The rules are a maze</h3>
+					<p>
+						Every municipality accepts different materials. Numbers on
+						plastic don't map to what your local facility actually takes.
+						Most people give up and guess — and a guess usually lands in the
+						wrong bin.
+					</p>
+				</Slab>
+				<Slab paper class="why__b">
+					<h3>One wrong item ruins a batch</h3>
+					<p>
+						Contamination is the quiet killer: a greasy box or a tangled
+						string of lights can send an entire stream to landfill. Getting
+						disposal right, item by item, is the whole game.
+					</p>
+				</Slab>
+			</div>
+		</Section>
+
+		<Section colorway="teal" flip>
+			<p class="kicker kicker--on-light">Status</p>
+			<h2>In the well — in development.</h2>
+			<div class="status">
+				<div class="status__copy">
+					<p>
+						EcoScan is in active development. We won't put a launch date on
+						it — we'll ship it when it's right, and we'll be honest about
+						what works and what doesn't until then.
+					</p>
+					<p>
+						There is an early web preview you can open right now. It's a
+						work in progress, exactly as advertised.
+					</p>
+					<a class="slab status__cta" href={previewUrl} rel="noopener noreferrer">
+						try the early web preview
+					</a>
+					<p class="status__follow">
+						Want to help build it? <a href="/get-involved">Get involved</a>.
+					</p>
+				</div>
+				<div class="status__mark" aria-hidden="true">
+					<Badge colorway="teal" size="96px" tilt={5} />
+				</div>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.kicker {
+		margin: 0 0 16px;
+		font-size: 0.875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--cw-accent);
+	}
+
+	.kicker--on-light {
+		color: var(--cw-ground);
+		border-bottom: 3px solid var(--cw-ground);
+		display: inline-block;
+		padding-bottom: 4px;
+	}
+
+	.intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+		gap: 48px;
+		align-items: start;
+	}
+
+	.intro__mark {
+		display: flex;
+		align-items: flex-start;
+		justify-content: flex-end;
+		gap: 16px;
+		padding-top: 24px;
+	}
+
+	.intro__mark-offset {
+		margin-top: 96px;
+	}
+
+	.lede {
+		font-size: 1.25rem;
+		font-weight: 500;
+	}
+
+	.status-pill {
+		display: inline-block;
+		margin: 8px 0 0;
+		padding: 10px 18px;
+		border: 3px solid var(--cw-ink);
+		border-radius: var(--radius-lg, 12px);
+		box-shadow: 4px 4px 0 var(--cw-accent);
+		background: var(--cw-ground);
+		color: var(--cw-ink);
+		font-size: 0.9375rem;
+	}
+
+	.status-pill strong {
+		text-transform: lowercase;
+		letter-spacing: 0.02em;
+	}
+
+	/* ledger rows — asymmetric steps, not cards */
+	.ledger {
+		margin-top: 32px;
+		max-width: 760px;
+	}
+
+	.ledger__row {
+		display: grid;
+		grid-template-columns: 120px minmax(0, 1fr);
+		gap: 24px;
+		padding: 32px 0;
+		border-top: 3px solid var(--cw-ground);
+	}
+
+	.ledger__row:last-child {
+		border-bottom: 3px solid var(--cw-ground);
+	}
+
+	.ledger__num {
+		font-family: var(--font-display);
+		font-size: 2.25rem;
+		font-weight: 800;
+		line-height: 1;
+		color: var(--cw-heart);
+	}
+
+	.ledger__body h3 {
+		margin: 0 0 8px;
+	}
+
+	.ledger__body p {
+		margin: 0;
+		max-width: 60ch;
+	}
+
+	.ledger__row--feed .ledger__num {
+		color: var(--cw-accent);
+	}
+
+	/* why — staggered slabs, offset widths */
+	.why {
+		margin-top: 40px;
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		gap: 32px;
+		align-items: start;
+	}
+
+	.why__a :global(h3),
+	.why__b :global(h3) {
+		margin: 0 0 8px;
+		color: var(--cw-ground);
+	}
+
+	.why__a :global(p),
+	.why__b :global(p) {
+		margin: 0;
+		color: var(--cw-ground);
+	}
+
+	.why__b {
+		margin-top: 64px;
+	}
+
+	/* status */
+	.status {
+		display: grid;
+		grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+		gap: 48px;
+		align-items: start;
+	}
+
+	.status__mark {
+		justify-self: end;
+		padding-top: 32px;
+	}
+
+	.status__cta {
+		display: inline-block;
+		margin: 8px 0 24px;
+		padding: 14px 24px;
+		font-family: var(--font-display);
+		font-weight: 800;
+		font-size: 1.0625rem;
+		text-decoration: none;
+		color: var(--cw-ground);
+		background: var(--cw-accent);
+	}
+
+	.status__cta:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 10px 10px 0 var(--cw-ground);
+	}
+
+	.status__follow {
+		font-weight: 600;
+	}
+
+	@media (max-width: 820px) {
+		.intro,
+		.status {
+			grid-template-columns: 1fr;
+		}
+
+		.intro__mark {
+			justify-content: flex-start;
+			padding-top: 0;
+		}
+
+		.intro__mark-offset {
+			margin-top: 48px;
+		}
+
+		.status__mark {
+			justify-self: start;
+		}
+
+		.why {
+			grid-template-columns: 1fr;
+		}
+
+		.why__b {
+			margin-top: 0;
+		}
+
+		.ledger__row {
+			grid-template-columns: 72px minmax(0, 1fr);
+			gap: 16px;
+		}
+	}
+</style>
