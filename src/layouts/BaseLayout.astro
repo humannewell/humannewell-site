@@ -8,7 +8,7 @@ interface Props {
   description: string;
   /** og:type, defaults to website */
   type?: string;
-  /** absolute og:image URL */
+  /** og:image URL (absolute or site-relative) */
   image?: string;
 }
 
@@ -20,6 +20,9 @@ const {
 } = Astro.props;
 
 const siteName = 'humannewell.org';
+// og:image must be absolute; fall back to the canonical domain if the
+// build has no configured site
+const ogImage = new URL(image, Astro.site ?? new URL('https://humannewell.org')).toString();
 ---
 
 <!doctype html>
@@ -33,11 +36,11 @@ const siteName = 'humannewell.org';
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>

@@ -1,18 +1,36 @@
 ---
 // HeartMark.astro - inline SVG recreation of the humannewell brand mark:
 // rounded heart (two circular lobes, shallow notch, tapered tip) with a
-// concentric-ring eye (paper ring > ink ring > accent dot) centered in the
-// upper heart mass. Hand-authored beziers, not a trace.
+// concentric-ring eye (paper ring > ground ring > accent dot) centered in
+// the upper heart mass. Hand-authored beziers, not a trace.
+import { colorways } from '../design/tokens';
+
 interface Props {
 	heart: string;
 	accent: string;
 	ring: string;
+	/** defaults to the original colorway's sampled paper */
 	paper?: string;
+	/** decorative by default (aria-hidden, no role); pass `label` to
+	 *  expose it as role="img" with that aria-label */
+	decorative?: boolean;
+	label?: string;
 	blink?: boolean;
 	size?: string;
 	class?: string;
 }
-const { heart, accent, ring, paper = '#FAF3E3', blink = false, size = '1em', class: className = '' } = Astro.props;
+const {
+	heart,
+	accent,
+	ring,
+	paper = colorways.original.paper,
+	decorative = true,
+	label,
+	blink = false,
+	size = '1em',
+	class: className = '',
+} = Astro.props;
+const labelled = !decorative && !!label;
 ---
 
 <svg
@@ -21,8 +39,9 @@ const { heart, accent, ring, paper = '#FAF3E3', blink = false, size = '1em', cla
 	height={size}
 	viewBox="0 0 100 100"
 	fill="none"
-	role="img"
-	aria-label="humannewell heart mark"
+	role={labelled ? 'img' : undefined}
+	aria-label={labelled ? label : undefined}
+	aria-hidden={labelled ? undefined : 'true'}
 >
 	<!-- Heart: lobes are near-circular (radius ~26), notch dips to y~20, tip at (50,94) -->
 	<path

@@ -1,6 +1,8 @@
 ---
-// Ticker.astro - CSS marquee of mission phrases. Duplicated track is
-// aria-hidden; pauses on hover; single static row under reduced motion.
+// Ticker.astro - CSS marquee of mission phrases. Each track half repeats
+// the phrase row 3x so the loop is wider than any viewport (no blank
+// gaps); the second half is aria-hidden; pauses on hover; single static
+// row under reduced motion.
 const phrases = [
 	'dig wells for good ideas',
 	'fund the weird and worthy',
@@ -14,8 +16,12 @@ const row = phrases.join(` ${sep} `);
 
 <div class="ticker">
 	<div class="ticker__track">
-		<span class="ticker__row">{row} {sep}</span>
-		<span class="ticker__row" aria-hidden="true">{row} {sep}</span>
+		{[0, 1, 2].map(() => (
+			<span class="ticker__row">{row} {sep}</span>
+		))}
+		{[0, 1, 2].map(() => (
+			<span class="ticker__row" aria-hidden="true">{row} {sep}</span>
+		))}
 	</div>
 </div>
 

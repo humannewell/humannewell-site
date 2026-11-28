@@ -8,10 +8,10 @@ const cw = colorways.original;
 const sunset = colorways.sunset;
 ---
 
-<header class="header" style={`--cw-ground:${cw.ground};--cw-ink:${cw.ink};--cw-accent:${cw.accent};background:${cw.ground};color:${cw.ink};`}>
+<header class="header" data-colorway="original" style={`background:${cw.ground};color:${cw.ink};`}>
 	<div class="header__inner">
 		<a href="/" class="header__brand">
-			<HeartMark heart={cw.heart} accent={cw.accent} ring={cw.ink} paper={cw.paper} size="34px" />
+			<HeartMark heart={cw.heart} accent={cw.accent} ring={cw.ground} paper={cw.paper} size="34px" />
 			<span class="header__wordmark">humannewell</span>
 		</a>
 		<nav class="header__nav" aria-label="Main">

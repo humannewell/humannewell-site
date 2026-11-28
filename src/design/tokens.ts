@@ -22,6 +22,8 @@ export type ColorwayName =
   | 'teal';
 
 export interface Colorway {
+  /** self-referential name (=== its key in `colorways`) */
+  name: ColorwayName;
   /** saturated mid-tone section ground (from the mark's inner-circle fill) */
   ground: string;
   /** readable text on that ground (from the dark-variant's paper bg) */
@@ -36,6 +38,7 @@ export interface Colorway {
 
 export const colorways: Record<ColorwayName, Colorway> = {
   original: {
+    name: 'original',
     ground: '#14565C',
     ink: '#FAF5EA',
     heart: '#E5583E',
@@ -43,6 +46,7 @@ export const colorways: Record<ColorwayName, Colorway> = {
     paper: '#FAF5EA',
   },
   ocean: {
+    name: 'ocean',
     ground: '#0B2A5C',
     ink: '#EEF5FF',
     heart: '#2A7DE1',
@@ -50,6 +54,7 @@ export const colorways: Record<ColorwayName, Colorway> = {
     paper: '#EEF5FF',
   },
   violet: {
+    name: 'violet',
     ground: '#2A1048',
     ink: '#F6F0FF',
     heart: '#9157FF',
@@ -57,6 +62,7 @@ export const colorways: Record<ColorwayName, Colorway> = {
     paper: '#F6F0FF',
   },
   emerald: {
+    name: 'emerald',
     ground: '#04261C',
     ink: '#E8FBF2',
     heart: '#14B87A',
@@ -64,6 +70,7 @@ export const colorways: Record<ColorwayName, Colorway> = {
     paper: '#E8FBF2',
   },
   sunset: {
+    name: 'sunset',
     ground: '#3A1204',
     ink: '#FFF1E2',
     heart: '#FF7A1A',
@@ -71,6 +78,7 @@ export const colorways: Record<ColorwayName, Colorway> = {
     paper: '#FFF1E2',
   },
   bubblegum: {
+    name: 'bubblegum',
     ground: '#3A0A2A',
     ink: '#FFE9F4',
     heart: '#FF4FA3',
@@ -78,6 +86,7 @@ export const colorways: Record<ColorwayName, Colorway> = {
     paper: '#FFE9F4',
   },
   teal: {
+    name: 'teal',
     ground: '#08323A',
     ink: '#E6FBFA',
     heart: '#1FA8A8',

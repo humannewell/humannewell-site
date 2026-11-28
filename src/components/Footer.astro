@@ -13,12 +13,12 @@ const links = [
 ];
 ---
 
-<footer class="footer" style={`--cw-ink:${violet.ink};background:${violet.ground};color:${violet.ink};`}>
+<footer class="footer" style={`--cw-ground:${violet.ground};--cw-ink:${violet.ink};--ink:${violet.ink};background:${violet.ground};color:${violet.ink};`}>
 	<div class="footer__inner">
 		<div class="footer__grid">
 			<div class="footer__col">
 				<h2 class="footer__heading">Stay in the loop</h2>
-				<form class="footer__form" id="newsletter-form" novalidate>
+				<form class="footer__form" data-newsletter novalidate>
 					<label class="footer__label" for="newsletter-email">Email</label>
 					<div class="footer__row">
 						<input
@@ -32,7 +32,7 @@ const links = [
 						/>
 						<button class="slab footer__submit" type="submit">Join</button>
 					</div>
-					<p class="footer__status" id="newsletter-status" role="status" aria-live="polite"></p>
+					<p class="footer__status" id="newsletter-status" data-role="status" role="status" aria-live="polite"></p>
 				</form>
 			</div>
 
@@ -117,7 +117,7 @@ const links = [
 		font-weight: 700;
 		cursor: pointer;
 		background: var(--cw-ink);
-		color: var(--footer-submit-ink, #0f0f0f);
+		color: var(--cw-ground);
 	}
 
 	.footer__status {
@@ -175,9 +175,10 @@ const links = [
 </style>
 
 <script>
-	const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
-	const status = document.getElementById('newsletter-status');
-	const emailInput = document.getElementById('newsletter-email') as HTMLInputElement | null;
+	// scope every lookup to the form element — no bare document IDs
+	const form = document.querySelector<HTMLFormElement>('form.footer__form[data-newsletter]');
+	const status = form?.querySelector<HTMLElement>('[data-role="status"]') ?? null;
+	const emailInput = form?.querySelector<HTMLInputElement>('input[name="email"]') ?? null;
 
 	function setStatus(text: string, isError: boolean) {
 		if (!status) return;
@@ -185,16 +186,29 @@ const links = [
 		status.classList.toggle('is-error', isError);
 	}
 
+	function setErrorState(isError: boolean) {
+		if (!emailInput) return;
+		if (isError) {
+			emailInput.setAttribute('aria-invalid', 'true');
+			if (status?.id) emailInput.setAttribute('aria-describedby', status.id);
+		} else {
+			emailInput.removeAttribute('aria-invalid');
+			emailInput.removeAttribute('aria-describedby');
+		}
+	}
+
 	form?.addEventListener('submit', async (e) => {
 		e.preventDefault();
 		if (!emailInput) return;
 		const email = emailInput.value.trim();
-		if (!email || !email.includes('@')) {
+		if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
 			setStatus('Please enter a valid email address.', true);
+			setErrorState(true);
 			return;
 		}
-		const button = form.querySelector('button');
-		if (button instanceof HTMLButtonElement) button.disabled = true;
+		setErrorState(false);
+		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+		if (button) button.disabled = true;
 		setStatus('Sending...', false);
 		try {
 			const res = await fetch('/api/newsletter', {
@@ -207,15 +221,18 @@ const links = [
 				| null;
 			if (res.ok && data?.ok) {
 				setStatus('You are on the list. Thank you.', false);
+				setErrorState(false);
 				form.reset();
 			} else {
 				const message = data?.error?.message ?? 'Something went wrong. Please try again.';
 				setStatus(message, true);
+				setErrorState(true);
 			}
 		} catch {
 			setStatus('Network error. Please try again.', true);
+			setErrorState(true);
 		} finally {
-			if (button instanceof HTMLButtonElement) button.disabled = false;
+			if (button) button.disabled = false;
 		}
 	});
 </script>

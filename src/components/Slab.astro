@@ -18,7 +18,11 @@ const { paper = false, class: className = '' } = Astro.props;
 	}
 
 	.slab-box--paper {
-		background: var(--cw-paper, #faf3e3);
-		color: var(--cw-ink, #1c1c1c);
+		background: var(--cw-paper, #faf5ea);
+		/* dark text on the light paper surface; --cw-ground is the colorway's
+		 * dark ground so ink-on-paper stays readable inside flip sections too.
+		 * #1c1c1c is the single documented no-colorway fallback (approximates
+		 * the dark ground). */
+		color: var(--cw-ground, #1c1c1c);
 	}
 </style>

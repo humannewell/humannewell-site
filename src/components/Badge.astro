@@ -1,10 +1,8 @@
 ---
 // Badge.astro - sticker: HeartMark in a slab-bordered circle, slight
 // rotation. Sparing accent use only.
-import { colorways } from '../design/tokens';
+import { colorways, type ColorwayName } from '../design/tokens';
 import HeartMark from './HeartMark.astro';
-
-type ColorwayName = keyof typeof colorways;
 
 interface Props {
 	colorway: ColorwayName;
@@ -21,7 +19,7 @@ const cw = colorways[colorway];
 	style={`--cw-ground:${cw.ground};--cw-ink:${cw.ink};--cw-accent:${cw.accent};width:${size};height:${size};transform:rotate(${tilt}deg);`}
 	aria-hidden="true"
 >
-	<HeartMark heart={cw.heart} accent={cw.accent} ring={cw.ink} paper={cw.paper} size="58%" />
+	<HeartMark heart={cw.heart} accent={cw.accent} ring={cw.ground} paper={cw.paper} size="58%" />
 </span>
 
 <style>
