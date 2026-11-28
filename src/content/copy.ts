@@ -23,7 +23,7 @@ export interface CtaLink {
 export const siteMeta = {
 	homeTitle: 'humannewell — A new well for humans.',
 	homeDescription:
-		'humannewell funds and builds tech for the betterment of humans. Wish well. Do well.',
+		'humannewell exists to fund and build tech for the betterment of humans. Wish well. Do well.',
 	aboutTitle: 'About — humannewell',
 	aboutDescription:
 		'Who humannewell is, what we do, and what we honestly do not do yet.',
@@ -32,7 +32,7 @@ export const siteMeta = {
 export const home = {
 	hero: {
 		headline: 'A new well for humans.',
-		sub: 'humannewell funds and builds tech for the betterment of humans. Wish well. Do well.',
+		sub: 'humannewell exists to fund and build tech for the betterment of humans. Wish well. Do well.',
 		primaryCta: { label: 'Dig in →', href: '/get-involved' } satisfies CtaLink,
 		secondaryCta: { label: 'Donate', href: '/donate' } satisfies CtaLink,
 	},
@@ -55,7 +55,7 @@ export const home = {
 				number: '02',
 				title: 'Strange & worthy',
 				blurb:
-					'Small grants for unobvious ideas — the kind that don’t fit a pitch deck but fit a gut feeling.',
+					'A grant fund for unobvious ideas — the kind that don’t fit a pitch deck but fit a gut feeling. It opens the moment the well fills.',
 			},
 			{
 				number: '03',
@@ -81,13 +81,13 @@ export const home = {
 
 	donate: {
 		headline: 'Wish well. Do well.',
-		body: 'Add to the well. Support funds open tools, small grants, and human-first initiatives like EcoScan.',
+		body: 'Add to the well. Support builds the fund behind open tools, small grants, and human-first initiatives like EcoScan.',
 		cta: { label: 'Donate', href: '/donate' } satisfies CtaLink,
 	},
 } as const;
 
 export const about = {
-	lede: 'humannewell funds and builds technology for the betterment of humans. This page is the honest version of who we are.',
+	lede: 'humannewell exists to fund and build technology for the betterment of humans. This page is the honest version of who we are.',
 
 	new: {
 		headline: 'We’re new.',
@@ -106,7 +106,7 @@ export const about = {
 		kicker: 'What we do',
 		items: [
 			'Build open tools — software the public keeps.',
-			'Make small grants for strange & worthy ideas.',
+			'Fill a grant fund for strange & worthy ideas — it opens with our first donations.',
 			'Run human infrastructure initiatives, starting with recycling and EcoScan.',
 		],
 	},
