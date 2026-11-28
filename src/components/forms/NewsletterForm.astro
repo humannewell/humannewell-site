@@ -1,9 +1,12 @@
 ---
 // NewsletterForm.astro - standalone email-join form (GET-INVOLVED page).
 // Posts { email } to /api/newsletter via the shared envelope wrapper.
+// Turnstile widget rendered only when PUBLIC_TURNSTILE_SITE_KEY is set at
+// build time; the token is forwarded as cf-turnstile-response.
 // NOTE: Footer.astro carries its own duplicate inline newsletter form —
 // reconcile onto this component in a later pass (Footer is not in this
 // agent's file scope).
+import TurnstileField from './TurnstileField.astro';
 ---
 
 <form class="newsletter" data-newsletter-form novalidate>
@@ -20,9 +23,10 @@
 		/>
 		<button class="slab newsletter__submit" type="submit">Join</button>
 	</div>
+	<TurnstileField />
 	<p class="newsletter__error" data-newsletter-error role="status" aria-live="polite"></p>
 	<p class="newsletter__done" data-newsletter-done hidden>
-		You are on the list. Thank you.
+		Thanks — you're in the queue. We confirm by hand, so give us a day.
 	</p>
 </form>
 
@@ -116,9 +120,18 @@
 				return;
 			}
 
+			const turnstileResponse = form.querySelector<HTMLInputElement>(
+				'[name="cf-turnstile-response"]',
+			)?.value;
+
+			const body = {
+				...parsed.data,
+				...(turnstileResponse ? { 'cf-turnstile-response': turnstileResponse } : {}),
+			};
+
 			if (button) button.disabled = true;
 			setStatus('Sending...', false);
-			const result = await apiPost<{ ok: boolean }>('/api/newsletter', parsed.data);
+			const result = await apiPost<{ ok: boolean }>('/api/newsletter', body);
 			if (result.ok) {
 				if (errorEl) errorEl.textContent = '';
 				if (doneEl) doneEl.hidden = false;

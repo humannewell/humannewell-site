@@ -52,7 +52,7 @@ curl -s -X POST http://localhost:8788/api/donate -H 'content-type: application/j
 1. **Create the Pages project** (once): `npx wrangler pages project create humannewell-site` — production branch `main`, build `pnpm build`, output `dist`.
 2. **Create the D1 database** (once): `npx wrangler d1 create humannewell-db`, then paste the returned UUID into `wrangler.toml` (`database_id`) — the placeholder is intentionally empty.
 3. **Apply migrations** (remote): `npx wrangler d1 execute humannewell-db --remote --file migrations/0001_init.sql` and again for `0002_rate_limits.sql`. Re-run new migrations on each schema change.
-4. **Deploy:** `npx wrangler pages deploy dist` (CI also deploys from `main` on push).
+4. **Deploy:** `npx wrangler pages deploy dist` (CI runs checks only — it does not deploy; deploys go through wrangler or the dashboard).
 5. **Bind D1** if not already picked up from `wrangler.toml`: Pages project → Settings → Functions → D1 bindings → `D1_DB` → `humannewell-db`.
 
 ## Secrets (never in the repo)
@@ -67,6 +67,20 @@ Set via `npx wrangler pages secret put <NAME>` or the dashboard (Pages → Setti
 | `STRIPE_WEBHOOK_SECRET` | `whsec_...` for the webhook below; unset = webhook returns 503 `donations_disabled` |
 
 Public (non-secret) vars live in `wrangler.toml` `[vars]`: `TURNSTILE_SITE_KEY`, `STRIPE_PUBLISHABLE_KEY` — fill both after the resources exist.
+
+## Security notes
+
+- **CSP `script-src 'unsafe-inline'`:** Astro inlines hoisted module scripts on most
+  built pages, so a `script-src 'self'`-only policy ships dead JS sitewide. For a
+  fully static CF Pages site there is no per-request nonce/hash mechanism available
+  through `_headers`, so `'unsafe-inline'` is the pragmatic tradeoff (with
+  `frame-ancestors 'none'`, `object-src 'none'`, and a locked-down default-src still
+  in force). `_headers` does not support directive-level comments, so the tradeoff
+  is documented here instead.
+- **Turnstile:** the widget renders on every form path (contact, newsletter standalone
+  and footer, donate, intake) only when `PUBLIC_TURNSTILE_SITE_KEY` is set at build
+  time; the server enforces verification only when `TURNSTILE_SECRET` is configured.
+  Unset on both sides = clean dev experience, no verification.
 
 ## Stripe webhook
 

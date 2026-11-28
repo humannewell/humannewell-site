@@ -5,8 +5,7 @@
 // widget rendered only when PUBLIC_TURNSTILE_SITE_KEY is set at build time
 // (silently omitted in dev). The token is forwarded as cf-turnstile-response.
 import { intakeCategories } from '../../lib/schemas';
-
-const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+import TurnstileField from './TurnstileField.astro';
 ---
 
 <form class="intake" data-intake-form novalidate>
@@ -57,12 +56,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
 		<p class="intake__field-error" data-error-for="links"></p>
 	</div>
 
-	{turnstileSiteKey && (
-		<div class="intake__turnstile">
-			<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-			<div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
-		</div>
-	)}
+	<TurnstileField />
 
 	<button class="slab intake__submit" type="submit">Pitch the well</button>
 	<p class="intake__error" data-intake-error role="status" aria-live="polite"></p>
@@ -121,10 +115,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | u
 	.intake__textarea {
 		resize: vertical;
 		min-height: 120px;
-	}
-
-	.intake__turnstile {
-		margin: 0 0 16px;
 	}
 
 	.intake__submit {

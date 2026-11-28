@@ -10,6 +10,7 @@ import Footer from '../components/Footer.astro';
 import Section from '../components/Section.astro';
 import Badge from '../components/Badge.astro';
 import Slab from '../components/Slab.astro';
+import TurnstileField from '../components/forms/TurnstileField.astro';
 
 const presets = [
 	{ label: '$10', cents: 1000 },
@@ -119,6 +120,7 @@ const areas = [
 							/>
 						</div>
 
+						<TurnstileField />
 						<button class="slab give__submit" type="submit">Give</button>
 						<p
 							class="give__status"
@@ -470,13 +472,21 @@ const areas = [
 			return;
 		}
 		const submit = form.querySelector('button[type="submit"]');
+		const turnstileResponse = form.querySelector<HTMLInputElement>(
+			'[name="cf-turnstile-response"]',
+		)?.value;
+		const payload = {
+			amountCents: cents,
+			mode,
+			...(turnstileResponse ? { 'cf-turnstile-response': turnstileResponse } : {}),
+		};
 		if (submit instanceof HTMLButtonElement) submit.disabled = true;
 		setStatus('Handing you to checkout...', false);
 		try {
 			const res = await fetch('/api/donate', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ amountCents: cents, mode }),
+				body: JSON.stringify(payload),
 			});
 			const data = (await res.json().catch(() => null)) as
 				| { ok: boolean; data?: { url: string }; error?: { code: string; message: string } }

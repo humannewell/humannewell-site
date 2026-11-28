@@ -3,6 +3,7 @@
 // /api/newsletter, envelope error handling, inline status text), contact
 // line, honest-status line, nav links, and the 7-colorway heart-dots row.
 import { colorways, rotation } from '../design/tokens';
+import TurnstileField from './forms/TurnstileField.astro';
 
 const violet = colorways.violet;
 const links = [
@@ -32,6 +33,7 @@ const links = [
 						/>
 						<button class="slab footer__submit" type="submit">Join</button>
 					</div>
+					<TurnstileField />
 					<p class="footer__status" id="newsletter-status" data-role="status" role="status" aria-live="polite"></p>
 				</form>
 			</div>
@@ -207,6 +209,13 @@ const links = [
 			return;
 		}
 		setErrorState(false);
+		const turnstileResponse = form.querySelector<HTMLInputElement>(
+			'[name="cf-turnstile-response"]',
+		)?.value;
+		const body = {
+			email,
+			...(turnstileResponse ? { 'cf-turnstile-response': turnstileResponse } : {}),
+		};
 		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 		if (button) button.disabled = true;
 		setStatus('Sending...', false);
@@ -214,13 +223,13 @@ const links = [
 			const res = await fetch('/api/newsletter', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ email }),
+				body: JSON.stringify(body),
 			});
 			const data = (await res.json().catch(() => null)) as
 				| { ok: boolean; error?: { code: string; message: string } }
 				| null;
 			if (res.ok && data?.ok) {
-				setStatus('You are on the list. Thank you.', false);
+				setStatus("Thanks — you're in the queue. We confirm by hand, so give us a day.", false);
 				setErrorState(false);
 				form.reset();
 			} else {

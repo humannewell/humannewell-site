@@ -1,0 +1,27 @@
+---
+// TurnstileField.astro - shared Cloudflare Turnstile widget slot for every
+// form that POSTs to a Turnstile-enforced endpoint (/api/contact,
+// /api/newsletter, /api/donate, /api/intake).
+//
+// Renders nothing unless PUBLIC_TURNSTILE_SITE_KEY was set at build time,
+// so dev/preview without the key stays clean. When present, it loads the
+// Turnstile script and renders the widget, which injects a hidden
+// [name="cf-turnstile-response"] input into the surrounding form. The
+// form's submit handler reads that value and forwards it in the POST body
+// as cf-turnstile-response (server enforces only when TURNSTILE_SECRET is
+// configured).
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+---
+
+{turnstileSiteKey && (
+	<div class="turnstile-field">
+		<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+		<div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+	</div>
+)}
+
+<style>
+	.turnstile-field {
+		margin: 0 0 16px;
+	}
+</style>
