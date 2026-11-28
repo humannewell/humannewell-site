@@ -1,0 +1,94 @@
+---
+// Header.astro - solid ground bar (no glass), thick bottom border,
+// HeartMark + lowercase wordmark left, nav + slab Donate button right.
+import { colorways } from '../design/tokens';
+import HeartMark from './HeartMark.astro';
+
+const cw = colorways.original;
+const sunset = colorways.sunset;
+---
+
+<header class="header" style={`--cw-ground:${cw.ground};--cw-ink:${cw.ink};--cw-accent:${cw.accent};background:${cw.ground};color:${cw.ink};`}>
+	<div class="header__inner">
+		<a href="/" class="header__brand">
+			<HeartMark heart={cw.heart} accent={cw.accent} ring={cw.ink} paper={cw.paper} size="34px" />
+			<span class="header__wordmark">humannewell</span>
+		</a>
+		<nav class="header__nav" aria-label="Main">
+			<a href="/projects" class="header__link">Projects</a>
+			<a href="/get-involved" class="header__link">Get involved</a>
+			<a href="/about" class="header__link">About</a>
+			<a
+				href="/donate"
+				class="slab header__donate"
+				style={`background:${sunset.accent};color:${sunset.ground};`}
+			>Donate</a>
+		</nav>
+	</div>
+</header>
+
+<style>
+	.header {
+		width: 100%;
+		border-bottom: 3px solid var(--cw-ink);
+	}
+
+	.header__inner {
+		max-width: 1080px;
+		margin: 0 auto;
+		padding: 16px 24px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+
+	.header__brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.header__wordmark {
+		font-family: var(--font-display, 'Newell', sans-serif);
+		font-size: 1.375rem;
+		letter-spacing: 0.02em;
+		text-transform: lowercase;
+	}
+
+	.header__nav {
+		display: flex;
+		align-items: center;
+		gap: 24px;
+		flex-wrap: wrap;
+	}
+
+	.header__link {
+		color: inherit;
+		text-decoration: none;
+		font-weight: 600;
+		border-bottom: 3px solid transparent;
+		padding-bottom: 2px;
+	}
+
+	.header__link:hover {
+		border-bottom-color: var(--cw-accent);
+	}
+
+	.header__donate {
+		display: inline-block;
+		padding: 10px 20px;
+		font-weight: 700;
+		text-decoration: none;
+		font-family: inherit;
+		font-size: 1rem;
+	}
+
+	.header__donate:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 10px 10px 0 0 var(--cw-ink);
+	}
+</style>

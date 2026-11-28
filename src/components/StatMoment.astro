@@ -1,0 +1,53 @@
+---
+// StatMoment.astro - honesty rule: unless `real` is explicitly true, render
+// NOTHING except an HTML comment. No fake stats, ever.
+import { colorways } from '../design/tokens';
+
+type ColorwayName = keyof typeof colorways;
+
+interface Props {
+	value: string;
+	label: string;
+	real: boolean;
+	colorway?: ColorwayName;
+}
+const { value, label, real, colorway = 'original' } = Astro.props;
+const comment = ` StatMoment withheld: "${value} ${label}" not marked real. `;
+const cw = colorways[colorway];
+---
+
+{
+	real ? (
+		<div class="stat" style={`--cw-ink:${cw.ink};--cw-accent:${cw.accent};color:${cw.ink};`}>
+			<p class="stat__value">{value}</p>
+			<p class="stat__label">{label}</p>
+		</div>
+	) : (
+		<Fragment set:html={`<!--${comment}-->`} />
+	)
+}
+
+<style>
+	.stat {
+		border-top: 6px solid currentColor;
+		padding-top: 24px;
+		max-width: 420px;
+	}
+
+	.stat__value {
+		margin: 0;
+		font-size: clamp(4rem, 10vw, 6rem);
+		line-height: 1;
+		font-weight: 800;
+		letter-spacing: -0.02em;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.stat__label {
+		margin: 12px 0 0;
+		font-size: 1rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+	}
+</style>

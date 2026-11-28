@@ -1,0 +1,39 @@
+---
+// Section.astro - full-bleed colorway band. Sets colorway custom props
+// (--cw-ground/-ink/-accent/-paper) for descendants, generous vertical
+// padding, optional ink/ground inversion via `flip`.
+import { colorways } from '../design/tokens';
+
+type ColorwayName = keyof typeof colorways;
+
+interface Props {
+	colorway: ColorwayName;
+	flip?: boolean;
+	class?: string;
+}
+const { colorway, flip = false, class: className = '' } = Astro.props;
+const cw = colorways[colorway];
+const ground = flip ? cw.ink : cw.ground;
+const ink = flip ? cw.ground : cw.ink;
+---
+
+<section
+	class:list={['section', className]}
+	style={`--cw-ground:${cw.ground};--cw-ink:${cw.ink};--cw-accent:${cw.accent};--cw-paper:${cw.paper};background:${ground};color:${ink};`}
+>
+	<div class="section__inner">
+		<slot />
+	</div>
+</section>
+
+<style>
+	.section {
+		width: 100%;
+		padding: clamp(96px, 12vw, 128px) 24px;
+	}
+
+	.section__inner {
+		max-width: 1080px;
+		margin: 0 auto;
+	}
+</style>

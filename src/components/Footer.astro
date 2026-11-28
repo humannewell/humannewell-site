@@ -1,0 +1,221 @@
+---
+// Footer.astro - violet-ground band: newsletter mini-form (inline fetch to
+// /api/newsletter, envelope error handling, inline status text), contact
+// line, honest-status line, nav links, and the 7-colorway heart-dots row.
+import { colorways, rotation } from '../design/tokens';
+
+const violet = colorways.violet;
+const links = [
+	{ href: '/projects', label: 'Projects' },
+	{ href: '/get-involved', label: 'Get involved' },
+	{ href: '/about', label: 'About' },
+	{ href: '/donate', label: 'Donate' },
+];
+---
+
+<footer class="footer" style={`--cw-ink:${violet.ink};background:${violet.ground};color:${violet.ink};`}>
+	<div class="footer__inner">
+		<div class="footer__grid">
+			<div class="footer__col">
+				<h2 class="footer__heading">Stay in the loop</h2>
+				<form class="footer__form" id="newsletter-form" novalidate>
+					<label class="footer__label" for="newsletter-email">Email</label>
+					<div class="footer__row">
+						<input
+							class="footer__input"
+							id="newsletter-email"
+							name="email"
+							type="email"
+							required
+							autocomplete="email"
+							placeholder="you@example.org"
+						/>
+						<button class="slab footer__submit" type="submit">Join</button>
+					</div>
+					<p class="footer__status" id="newsletter-status" role="status" aria-live="polite"></p>
+				</form>
+			</div>
+
+			<div class="footer__col">
+				<h2 class="footer__heading">Explore</h2>
+				<ul class="footer__links">
+					{links.map((l) => (
+						<li><a class="footer__link" href={l.href}>{l.label}</a></li>
+					))}
+				</ul>
+				<a class="footer__link footer__contact" href="mailto:hello@humannewell.org">hello@humannewell.org</a>
+			</div>
+		</div>
+
+		<div class="footer__dots" aria-hidden="true">
+			{rotation.map((name) => (
+				<span class="footer__dot" style={`background:${colorways[name].heart};`}></span>
+			))}
+		</div>
+
+		<p class="footer__status-line">
+			humannewell is a new organization. This site is our open workbench.
+		</p>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		width: 100%;
+		padding: 64px 24px 48px;
+		border-top: 3px solid var(--cw-ink);
+	}
+
+	.footer__inner {
+		max-width: 1080px;
+		margin: 0 auto;
+	}
+
+	.footer__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 48px;
+	}
+
+	.footer__heading {
+		font-family: var(--font-display, 'Newell', sans-serif);
+		font-size: 1.125rem;
+		text-transform: lowercase;
+		margin: 0 0 16px;
+	}
+
+	.footer__label {
+		display: block;
+		font-size: 0.875rem;
+		font-weight: 600;
+		margin-bottom: 8px;
+	}
+
+	.footer__row {
+		display: flex;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	.footer__input {
+		flex: 1 1 220px;
+		padding: 12px 14px;
+		font: inherit;
+		color: var(--cw-ink);
+		background: transparent;
+		border: 3px solid var(--cw-ink);
+	}
+
+	.footer__input::placeholder {
+		color: var(--cw-ink);
+		opacity: 0.5;
+	}
+
+	.footer__submit {
+		padding: 12px 24px;
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+		background: var(--cw-ink);
+		color: var(--footer-submit-ink, #0f0f0f);
+	}
+
+	.footer__status {
+		min-height: 1.25em;
+		margin: 12px 0 0;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+
+	.footer__status.is-error {
+		text-decoration: underline;
+	}
+
+	.footer__links {
+		list-style: none;
+		margin: 0 0 24px;
+		padding: 0;
+		display: grid;
+		gap: 8px;
+	}
+
+	.footer__link {
+		color: inherit;
+		text-decoration: none;
+		font-weight: 600;
+	}
+
+	.footer__link:hover {
+		text-decoration: underline;
+		text-decoration-thickness: 3px;
+	}
+
+	.footer__contact {
+		display: inline-block;
+	}
+
+	.footer__dots {
+		display: flex;
+		gap: 12px;
+		margin: 48px 0 16px;
+	}
+
+	.footer__dot {
+		width: 20px;
+		height: 20px;
+		border-radius: 9999px;
+		border: 3px solid var(--cw-ink);
+	}
+
+	.footer__status-line {
+		margin: 0;
+		font-size: 0.875rem;
+		opacity: 0.85;
+	}
+</style>
+
+<script>
+	const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
+	const status = document.getElementById('newsletter-status');
+	const emailInput = document.getElementById('newsletter-email') as HTMLInputElement | null;
+
+	function setStatus(text: string, isError: boolean) {
+		if (!status) return;
+		status.textContent = text;
+		status.classList.toggle('is-error', isError);
+	}
+
+	form?.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		if (!emailInput) return;
+		const email = emailInput.value.trim();
+		if (!email || !email.includes('@')) {
+			setStatus('Please enter a valid email address.', true);
+			return;
+		}
+		const button = form.querySelector('button');
+		if (button instanceof HTMLButtonElement) button.disabled = true;
+		setStatus('Sending...', false);
+		try {
+			const res = await fetch('/api/newsletter', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ email }),
+			});
+			const data = (await res.json().catch(() => null)) as
+				| { ok: boolean; error?: { code: string; message: string } }
+				| null;
+			if (res.ok && data?.ok) {
+				setStatus('You are on the list. Thank you.', false);
+				form.reset();
+			} else {
+				const message = data?.error?.message ?? 'Something went wrong. Please try again.';
+				setStatus(message, true);
+			}
+		} catch {
+			setStatus('Network error. Please try again.', true);
+		} finally {
+			if (button instanceof HTMLButtonElement) button.disabled = false;
+		}
+	});
+</script>

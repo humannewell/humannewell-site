@@ -1,0 +1,66 @@
+---
+// Ticker.astro - CSS marquee of mission phrases. Duplicated track is
+// aria-hidden; pauses on hover; single static row under reduced motion.
+const phrases = [
+	'dig wells for good ideas',
+	'fund the weird and worthy',
+	'ship software with a heartbeat',
+	'wish well, do well',
+	'tech for humans, by humans',
+];
+const sep = '✳'; // eight-spoked asterisk separator, not emoji
+const row = phrases.join(` ${sep} `);
+---
+
+<div class="ticker">
+	<div class="ticker__track">
+		<span class="ticker__row">{row} {sep}</span>
+		<span class="ticker__row" aria-hidden="true">{row} {sep}</span>
+	</div>
+</div>
+
+<style>
+	.ticker {
+		overflow: hidden;
+		white-space: nowrap;
+		padding: 14px 0;
+		border-top: 3px solid var(--cw-ink, currentColor);
+		border-bottom: 3px solid var(--cw-ink, currentColor);
+	}
+
+	.ticker__track {
+		display: inline-flex;
+		animation: ticker-scroll 28s linear infinite;
+	}
+
+	.ticker:hover .ticker__track {
+		animation-play-state: paused;
+	}
+
+	.ticker__row {
+		display: inline-block;
+		padding-right: 2rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		font-size: 0.9375rem;
+	}
+
+	@keyframes ticker-scroll {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ticker__track {
+			animation: none;
+		}
+		.ticker__row[aria-hidden='true'] {
+			display: none;
+		}
+	}
+</style>

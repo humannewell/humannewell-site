@@ -1,0 +1,79 @@
+---
+// HeartMark.astro - inline SVG recreation of the humannewell brand mark:
+// rounded heart (two circular lobes, shallow notch, tapered tip) with a
+// concentric-ring eye (paper ring > ink ring > accent dot) centered in the
+// upper heart mass. Hand-authored beziers, not a trace.
+interface Props {
+	heart: string;
+	accent: string;
+	ring: string;
+	paper?: string;
+	blink?: boolean;
+	size?: string;
+	class?: string;
+}
+const { heart, accent, ring, paper = '#FAF3E3', blink = false, size = '1em', class: className = '' } = Astro.props;
+---
+
+<svg
+	class:list={['heartmark', blink && 'heartmark--blink', className]}
+	width={size}
+	height={size}
+	viewBox="0 0 100 100"
+	fill="none"
+	role="img"
+	aria-label="humannewell heart mark"
+>
+	<!-- Heart: lobes are near-circular (radius ~26), notch dips to y~20, tip at (50,94) -->
+	<path
+		d="M50 94
+			C 44 88 4 60 4 31
+			C 4 14 16 5 29.5 5
+			C 39.5 5 47 10.5 50 19
+			C 53 10.5 60.5 5 70.5 5
+			C 84 5 96 14 96 31
+			C 96 60 56 88 50 94
+			Z"
+		fill={heart}
+	/>
+	<!-- Eye: concentric rings centered at (50,47) -->
+	<circle cx="50" cy="47" r="20" fill={paper} />
+	<circle cx="50" cy="47" r="13" fill={ring} />
+	<circle class="heartmark__dot" cx="50" cy="47" r="5.5" fill={accent} />
+</svg>
+
+<style>
+	.heartmark {
+		display: inline-block;
+		vertical-align: middle;
+	}
+
+	/*
+	 * Blink: the eye dot winks once (squashes flat, pops back).
+	 * Single run on mount (or on .heartmark--blink being added), then rests.
+	 */
+	.heartmark--blink .heartmark__dot {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: heartmark-blink 900ms ease-in-out 300ms 1 both;
+	}
+
+	@keyframes heartmark-blink {
+		0%,
+		100% {
+			transform: scaleY(1);
+		}
+		35% {
+			transform: scaleY(0.08);
+		}
+		55% {
+			transform: scaleY(0.08);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.heartmark--blink .heartmark__dot {
+			animation: none;
+		}
+	}
+</style>
