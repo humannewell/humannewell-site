@@ -1,0 +1,132 @@
+---
+// NewsletterForm.astro - standalone email-join form (GET-INVOLVED page).
+// Posts { email } to /api/newsletter via the shared envelope wrapper.
+// NOTE: Footer.astro carries its own duplicate inline newsletter form —
+// reconcile onto this component in a later pass (Footer is not in this
+// agent's file scope).
+---
+
+<form class="newsletter" data-newsletter-form novalidate>
+	<label class="newsletter__label" for="newsletter-email-standalone">Email</label>
+	<div class="newsletter__row">
+		<input
+			class="newsletter__input slab-sm"
+			id="newsletter-email-standalone"
+			name="email"
+			type="email"
+			required
+			autocomplete="email"
+			placeholder="you@example.org"
+		/>
+		<button class="slab newsletter__submit" type="submit">Join</button>
+	</div>
+	<p class="newsletter__error" data-newsletter-error role="status" aria-live="polite"></p>
+	<p class="newsletter__done" data-newsletter-done hidden>
+		You are on the list. Thank you.
+	</p>
+</form>
+
+<style>
+	.newsletter__label {
+		display: block;
+		font-size: 0.875rem;
+		font-weight: 600;
+		margin-bottom: 8px;
+	}
+
+	.newsletter__row {
+		display: flex;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	.newsletter__input {
+		flex: 1 1 220px;
+		padding: 12px 14px;
+		font: inherit;
+		color: inherit;
+		background: transparent;
+	}
+
+	.newsletter__input::placeholder {
+		color: inherit;
+		opacity: 0.5;
+	}
+
+	.newsletter__submit {
+		padding: 12px 24px;
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+		background: var(--cw-accent, var(--ink));
+		color: var(--cw-ground, var(--ground));
+	}
+
+	.newsletter__submit:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 10px 10px 0 0 var(--ink);
+	}
+
+	.newsletter__submit:disabled {
+		opacity: 0.6;
+		cursor: wait;
+		transform: none;
+	}
+
+	.newsletter__error {
+		min-height: 1.25em;
+		margin: 12px 0 0;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+
+	.newsletter__error.is-error {
+		text-decoration: underline;
+	}
+
+	.newsletter__done {
+		margin: 12px 0 0;
+		font-weight: 700;
+	}
+</style>
+
+<script>
+	import { newsletterSchema } from '../../lib/schemas';
+	import { apiPost } from '../../lib/api';
+
+	for (const form of document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]')) {
+		const errorEl = form.querySelector<HTMLElement>('[data-newsletter-error]');
+		const doneEl = form.querySelector<HTMLElement>('[data-newsletter-done]');
+		const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+		function setStatus(text: string, isError: boolean) {
+			if (!errorEl) return;
+			errorEl.textContent = text;
+			errorEl.classList.toggle('is-error', isError);
+		}
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			if (!emailInput) return;
+
+			const parsed = newsletterSchema.safeParse({ email: emailInput.value.trim() });
+			if (!parsed.success) {
+				setStatus(parsed.error.issues[0]?.message ?? 'Please enter a valid email address.', true);
+				return;
+			}
+
+			if (button) button.disabled = true;
+			setStatus('Sending...', false);
+			const result = await apiPost<{ ok: boolean }>('/api/newsletter', parsed.data);
+			if (result.ok) {
+				if (errorEl) errorEl.textContent = '';
+				if (doneEl) doneEl.hidden = false;
+				form.reset();
+			} else {
+				setStatus(result.error.message, true);
+			}
+			if (button) button.disabled = false;
+		});
+	}
+</script>
