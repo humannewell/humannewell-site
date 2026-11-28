@@ -1,9 +1,9 @@
 ---
-// Footer.astro - violet-ground band: newsletter mini-form (inline fetch to
-// /api/newsletter, envelope error handling, inline status text), contact
-// line, honest-status line, nav links, and the 7-colorway heart-dots row.
+// Footer.astro - violet-ground band: newsletter mini-form (shared
+// NewsletterForm component), contact line, honest-status line, nav links,
+// and the 7-colorway heart-dots row.
 import { colorways, rotation } from '../design/tokens';
-import TurnstileField from './forms/TurnstileField.astro';
+import NewsletterForm from './forms/NewsletterForm.astro';
 
 const violet = colorways.violet;
 const links = [
@@ -19,23 +19,7 @@ const links = [
 		<div class="footer__grid">
 			<div class="footer__col">
 				<h2 class="footer__heading">Stay in the loop</h2>
-				<form class="footer__form" data-newsletter novalidate>
-					<label class="footer__label" for="newsletter-email">Email</label>
-					<div class="footer__row">
-						<input
-							class="footer__input"
-							id="newsletter-email"
-							name="email"
-							type="email"
-							required
-							autocomplete="email"
-							placeholder="you@example.org"
-						/>
-						<button class="slab footer__submit" type="submit">Join</button>
-					</div>
-					<TurnstileField />
-					<p class="footer__status" id="newsletter-status" data-role="status" role="status" aria-live="polite"></p>
-				</form>
+				<NewsletterForm />
 			</div>
 
 			<div class="footer__col">
@@ -86,53 +70,6 @@ const links = [
 		margin: 0 0 16px;
 	}
 
-	.footer__label {
-		display: block;
-		font-size: 0.875rem;
-		font-weight: 600;
-		margin-bottom: 8px;
-	}
-
-	.footer__row {
-		display: flex;
-		gap: 12px;
-		flex-wrap: wrap;
-	}
-
-	.footer__input {
-		flex: 1 1 220px;
-		padding: 12px 14px;
-		font: inherit;
-		color: var(--cw-ink);
-		background: transparent;
-		border: 3px solid var(--cw-ink);
-	}
-
-	.footer__input::placeholder {
-		color: var(--cw-ink);
-		opacity: 0.5;
-	}
-
-	.footer__submit {
-		padding: 12px 24px;
-		font: inherit;
-		font-weight: 700;
-		cursor: pointer;
-		background: var(--cw-ink);
-		color: var(--cw-ground);
-	}
-
-	.footer__status {
-		min-height: 1.25em;
-		margin: 12px 0 0;
-		font-size: 0.875rem;
-		font-weight: 600;
-	}
-
-	.footer__status.is-error {
-		text-decoration: underline;
-	}
-
 	.footer__links {
 		list-style: none;
 		margin: 0 0 24px;
@@ -175,73 +112,3 @@ const links = [
 		opacity: 0.85;
 	}
 </style>
-
-<script>
-	// scope every lookup to the form element — no bare document IDs
-	const form = document.querySelector<HTMLFormElement>('form.footer__form[data-newsletter]');
-	const status = form?.querySelector<HTMLElement>('[data-role="status"]') ?? null;
-	const emailInput = form?.querySelector<HTMLInputElement>('input[name="email"]') ?? null;
-
-	function setStatus(text: string, isError: boolean) {
-		if (!status) return;
-		status.textContent = text;
-		status.classList.toggle('is-error', isError);
-	}
-
-	function setErrorState(isError: boolean) {
-		if (!emailInput) return;
-		if (isError) {
-			emailInput.setAttribute('aria-invalid', 'true');
-			if (status?.id) emailInput.setAttribute('aria-describedby', status.id);
-		} else {
-			emailInput.removeAttribute('aria-invalid');
-			emailInput.removeAttribute('aria-describedby');
-		}
-	}
-
-	form?.addEventListener('submit', async (e) => {
-		e.preventDefault();
-		if (!emailInput) return;
-		const email = emailInput.value.trim();
-		if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-			setStatus('Please enter a valid email address.', true);
-			setErrorState(true);
-			return;
-		}
-		setErrorState(false);
-		const turnstileResponse = form.querySelector<HTMLInputElement>(
-			'[name="cf-turnstile-response"]',
-		)?.value;
-		const body = {
-			email,
-			...(turnstileResponse ? { 'cf-turnstile-response': turnstileResponse } : {}),
-		};
-		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-		if (button) button.disabled = true;
-		setStatus('Sending...', false);
-		try {
-			const res = await fetch('/api/newsletter', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify(body),
-			});
-			const data = (await res.json().catch(() => null)) as
-				| { ok: boolean; error?: { code: string; message: string } }
-				| null;
-			if (res.ok && data?.ok) {
-				setStatus('Thanks — check your inbox for a confirmation link.', false);
-				setErrorState(false);
-				form.reset();
-			} else {
-				const message = data?.error?.message ?? 'Something went wrong. Please try again.';
-				setStatus(message, true);
-				setErrorState(true);
-			}
-		} catch {
-			setStatus('Network error. Please try again.', true);
-			setErrorState(true);
-		} finally {
-			if (button) button.disabled = false;
-		}
-	});
-</script>

@@ -1,5 +1,6 @@
 ---
-// /get-involved - pitch-the-well intake + light contact + newsletter.
+// /get-involved - pitch-the-well intake + light contact. Newsletter lives in
+// the footer (shared NewsletterForm) so the page carries a single signup.
 // bubblegum-led hero, violet intake, teal contact strip.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
@@ -10,7 +11,6 @@ import Ticker from '../components/Ticker.astro';
 import Badge from '../components/Badge.astro';
 import IntakeForm from '../components/forms/IntakeForm.astro';
 import ContactForm from '../components/forms/ContactForm.astro';
-import NewsletterForm from '../components/forms/NewsletterForm.astro';
 ---
 
 <BaseLayout
@@ -57,12 +57,6 @@ import NewsletterForm from '../components/forms/NewsletterForm.astro';
 					write back.
 				</p>
 				<ContactForm />
-
-				<div class="loop">
-					<h3>Stay in the loop</h3>
-					<p class="loop__note">Occasional updates. Nothing more, nothing less.</p>
-					<NewsletterForm />
-				</div>
 			</div>
 		</Section>
 	</main>
@@ -99,19 +93,7 @@ import NewsletterForm from '../components/forms/NewsletterForm.astro';
 		max-width: 720px;
 	}
 
-	.teal-scope :global(.contact),
-	.teal-scope :global(.newsletter) {
+	.teal-scope :global(.contact) {
 		margin-top: 24px;
-	}
-
-	.loop {
-		margin-top: 64px;
-		padding-top: 32px;
-		border-top: 3px solid var(--ink);
-	}
-
-	.loop__note {
-		font-size: 0.9375rem;
-		opacity: 0.85;
 	}
 </style>

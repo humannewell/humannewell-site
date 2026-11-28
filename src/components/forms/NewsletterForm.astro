@@ -1,11 +1,8 @@
 ---
-// NewsletterForm.astro - standalone email-join form (GET-INVOLVED page).
+// NewsletterForm.astro - shared email-join form (footer on every page).
 // Posts { email } to /api/newsletter via the shared envelope wrapper.
 // Turnstile widget rendered only when PUBLIC_TURNSTILE_SITE_KEY is set at
 // build time; the token is forwarded as cf-turnstile-response.
-// NOTE: Footer.astro carries its own duplicate inline newsletter form —
-// reconcile onto this component in a later pass (Footer is not in this
-// agent's file scope).
 import TurnstileField from './TurnstileField.astro';
 ---
 

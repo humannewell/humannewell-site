@@ -33,7 +33,10 @@ export interface SmtpSocket {
 	close(): void;
 }
 
-export type SmtpConnect = (address: { hostname: string; port: number }) => Promise<SmtpSocket>;
+export type SmtpConnect = (
+	address: { hostname: string; port: number },
+	options?: { secureTransport?: 'off' | 'on' | 'starttls'; allowHalfOpen?: boolean },
+) => Promise<SmtpSocket>;
 
 export interface SmtpDeps {
 	connect?: SmtpConnect;
@@ -164,13 +167,12 @@ function buildMessage(opts: SmtpOptions): string {
 
 export async function sendViaSmtp(opts: SmtpOptions, deps: SmtpDeps = {}): Promise<void> {
 	const connect = deps.connect ?? (await import('cloudflare:sockets')).connect as unknown as SmtpConnect;
-	let io = makeTransport(await connect({
-		hostname: opts.host,
-		port: opts.port,
-		// required for startTls() on Workers — supported at runtime but missing
-		// from the shipped workers-types address type, hence the cast
-		secureTransport: 'starttls',
-	} as Parameters<typeof connect>[0]));
+	// secureTransport lives in the runtime's SECOND (options) argument; the
+	// shipped workers-types 1-arg shape is outdated vs the real API
+	let io = makeTransport(await connect(
+		{ hostname: opts.host, port: opts.port },
+		{ secureTransport: 'starttls' },
+	));
 
 	await expectCode(io, 220, 'greeting');
 
