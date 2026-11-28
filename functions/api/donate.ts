@@ -43,7 +43,14 @@ export async function onRequestPost(context: DonateContext): Promise<Response> {
 	}
 
 	const ip = getClientIp(request);
-	if (!(await rateLimit(env, ip))) {
+	let allowed: boolean;
+	try {
+		allowed = await rateLimit(env, ip);
+	} catch (err) {
+		console.error('[donate] rate limit failed:', err);
+		return fail('invalid', 'Something broke on our end.', 500);
+	}
+	if (!allowed) {
 		return fail('rate_limited', 'Too many attempts — take a breath and retry.', 429);
 	}
 

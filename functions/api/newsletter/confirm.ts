@@ -9,10 +9,17 @@ interface TokenRow {
  * GET /api/newsletter/confirm?token=...
  * Link target, not an API surface: always 302s back to the site with
  * ?subscribed=1 (confirmed) or ?subscribed=0 (bad/expired token).
+ *
+ * The redirect base is hardcoded (not the request Origin header): Origin is
+ * client-controlled on this top-level GET navigation, so trusting it would
+ * let a forged link bounce the token response anywhere. Real confirm clicks
+ * are top-level GETs, which browsers send without an Origin header anyway —
+ * the hardcoded base is what live clicks actually hit.
  */
+const SITE_ORIGIN = 'https://humannewell.org';
+
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
-	const origin = request.headers.get('Origin') ?? 'https://humannewell.org';
-	const bad = () => Response.redirect(`${origin}/?subscribed=0`, 302);
+	const bad = () => Response.redirect(`${SITE_ORIGIN}/?subscribed=0`, 302);
 
 	const token = new URL(request.url).searchParams.get('token');
 	if (!token) return bad();
@@ -31,7 +38,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 			.run();
 		await env.D1_DB.prepare('DELETE FROM newsletter_tokens WHERE token = ?').bind(token).run();
 
-		return Response.redirect(`${origin}/?subscribed=1`, 302);
+		return Response.redirect(`${SITE_ORIGIN}/?subscribed=1`, 302);
 	} catch (err) {
 		console.error('newsletter confirm failed', err);
 		return bad();
