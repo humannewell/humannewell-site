@@ -1,8 +1,10 @@
 import { newsletterSchema } from '../../src/lib/schemas';
+import { CONFIRM_SUBJECT, renderConfirmEmail } from '../../src/emails/templates';
 import { getClientIp, type Env } from './_lib/env';
 import { fail, ok } from './_lib/respond';
 import { rateLimit } from './_lib/ratelimit';
 import { notifyNtfy } from './_lib/notify';
+import { sendViaSmtp, type SmtpDeps } from './_lib/smtp';
 import { verifyTurnstile } from './_lib/turnstile';
 
 interface SubscriberRow {
@@ -10,7 +12,29 @@ interface SubscriberRow {
 	verified: number;
 }
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+const DEFAULT_SITE_ORIGIN = 'https://humannewell.org';
+const SENDER_ADDRESS = 'well@humannewell.org';
+const DEFAULT_SMTP_HOST = 'mail.jordannewell.com';
+const DEFAULT_SMTP_PORT = 587;
+
+type SendEmail = typeof sendViaSmtp;
+
+/**
+ * POST /api/newsletter — store the double opt-in token, then email the
+ * subscriber their confirm link (via Mailcow SMTP when WELL_SMTP_USER/PASS are
+ * set; ntfy to the owner is always kept as belt and braces). SMTP unset or
+ * failing degrades to the ntfy-only path — never a 500.
+ * `send` is injectable for tests; production calls sendViaSmtp directly.
+ */
+export const onRequestPost: PagesFunction<Env> = ({ request, env }) =>
+	handleSubscribe(request, env, sendViaSmtp);
+
+export async function handleSubscribe(
+	request: Request,
+	env: Env,
+	send: SendEmail,
+	deps: SmtpDeps = {},
+): Promise<Response> {
 	const ip = getClientIp(request);
 
 	let body: unknown;
@@ -79,12 +103,32 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 		return fail('invalid', 'Something broke on our end.', 500);
 	}
 
-	const origin = request.headers.get('Origin') ?? 'https://humannewell.org';
-	await notifyNtfy(
-		env.NTFY_URL,
-		'New newsletter signup',
-		`${email} — confirm: ${origin}/api/newsletter/confirm?token=${token}`,
-	);
+	const siteOrigin = env.SITE_ORIGIN ?? DEFAULT_SITE_ORIGIN;
+	const confirmUrl = `${siteOrigin}/api/newsletter/confirm?token=${token}`;
+
+	if (env.WELL_SMTP_USER && env.WELL_SMTP_PASS) {
+		try {
+			const { html, text } = renderConfirmEmail(confirmUrl);
+			await send(
+				{
+					host: env.SMTP_HOST ?? DEFAULT_SMTP_HOST,
+					port: env.SMTP_PORT ? Number(env.SMTP_PORT) : DEFAULT_SMTP_PORT,
+					user: env.WELL_SMTP_USER,
+					pass: env.WELL_SMTP_PASS,
+					from: SENDER_ADDRESS,
+					to: email,
+					subject: CONFIRM_SUBJECT,
+					html,
+					text,
+				},
+				deps,
+			);
+		} catch (err) {
+			console.error('newsletter confirm email failed', err);
+		}
+	}
+
+	await notifyNtfy(env.NTFY_URL, 'New newsletter signup', `${email} — confirm: ${confirmUrl}`);
 
 	return ok({ pending: true });
-};
+}

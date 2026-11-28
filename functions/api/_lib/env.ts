@@ -10,6 +10,11 @@ export interface Env {
 	NTFY_URL?: string;
 	STRIPE_SECRET_KEY?: string;
 	STRIPE_WEBHOOK_SECRET?: string;
+	WELL_SMTP_USER?: string;
+	WELL_SMTP_PASS?: string;
+	SITE_ORIGIN?: string;
+	SMTP_HOST?: string;
+	SMTP_PORT?: string;
 }
 
 /**

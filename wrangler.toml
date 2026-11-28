@@ -16,3 +16,5 @@ TURNSTILE_SITE_KEY = ""
 # Stripe publishable key (pk_live_... / pk_test_...) — safe to expose.
 # TODO: set on first deploy.
 STRIPE_PUBLISHABLE_KEY = ""
+# Canonical site origin used to build newsletter confirm links.
+SITE_ORIGIN = "https://humannewell.org"

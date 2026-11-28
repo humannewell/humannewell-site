@@ -65,6 +65,8 @@ Set via `npx wrangler pages secret put <NAME>` or the dashboard (Pages → Setti
 | `NTFY_URL` | ntfy topic URL for contact/intake/newsletter pings; unset = notify no-ops |
 | `STRIPE_SECRET_KEY` | `sk_live_...` / `sk_test_...`; unset = donations return 503 `donations_disabled` |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_...` for the webhook below; unset = webhook returns 503 `donations_disabled` |
+| `WELL_SMTP_USER` | login for the `well@humannewell.org` Mailcow mailbox (submission 587/STARTTLS); unset = newsletter confirm links go to ntfy only, no subscriber email |
+| `WELL_SMTP_PASS` | password for the same mailbox; both must be set for subscriber confirm emails to send |
 
 Public (non-secret) vars live in `wrangler.toml` `[vars]`: `TURNSTILE_SITE_KEY`, `STRIPE_PUBLISHABLE_KEY` — fill both after the resources exist.
 
@@ -102,6 +104,9 @@ Copy the signing secret into `STRIPE_WEBHOOK_SECRET`.
 | `NTFY_URL` | Pages secret | optional | unset = notifications skipped |
 | `STRIPE_SECRET_KEY` | Pages secret | for donations | unset = 503 disabled |
 | `STRIPE_WEBHOOK_SECRET` | Pages secret | for webhooks | unset = 503 disabled |
+| `WELL_SMTP_USER` / `WELL_SMTP_PASS` | Pages secrets | for newsletter email | Mailcow SMTP creds for `well@humannewell.org`; unset = confirm link goes to ntfy only |
+| `SITE_ORIGIN` | wrangler.toml vars | yes | origin used to build newsletter confirm URLs |
+| `SMTP_HOST` / `SMTP_PORT` | optional overrides | no | default `mail.jordannewell.com:587`; never put credentials here |
 
 ## Colorways
 

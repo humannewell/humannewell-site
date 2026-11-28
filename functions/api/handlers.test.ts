@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { onRequestPost as contactPost } from './contact';
-import { onRequestPost as newsletterPost } from './newsletter';
+import { onRequestPost as newsletterPost, handleSubscribe } from './newsletter';
 import { onRequestGet as confirmGet } from './newsletter/confirm';
 import { onRequestPost as intakePost } from './intake';
 import { FakeD1 } from './_lib/fake-d1';
 import type { Env } from './_lib/env';
+import { sendViaSmtp } from './_lib/smtp';
 
 type Ctx = Parameters<PagesFunction<Env>>[0];
 
@@ -188,6 +189,62 @@ describe('POST /api/newsletter', () => {
 		expect(res.status).toBe(400);
 		const json = (await res.json()) as { error: { message: string } };
 		expect(json.error.message).toBe('Please enter a valid email address.');
+	});
+
+	function subscribeRequest(email: string): Request {
+		return new Request('https://humannewell.org/api/newsletter', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ email, 'cf-turnstile-response': 'tok' }),
+		});
+	}
+
+	it('emails the subscriber the confirm link when SMTP secrets are set', async () => {
+		env = makeEnv(db);
+		env.WELL_SMTP_USER = 'well@humannewell.org';
+		env.WELL_SMTP_PASS = 'sekret';
+		const send = vi.fn<typeof sendViaSmtp>(async () => {});
+
+		const res = await handleSubscribe(subscribeRequest('sub@example.com'), env, send);
+		expect(res.status).toBe(200);
+
+		expect(send).toHaveBeenCalledTimes(1);
+		const opts = send.mock.calls[0][0] as { to: string; from: string; subject: string; html: string; text: string };
+		expect(opts.to).toBe('sub@example.com');
+		expect(opts.from).toBe('well@humannewell.org');
+		expect(opts.subject).toBe('Confirm your spot at the well');
+		const token = (db.table('newsletter_tokens')[0] as { token: string }).token;
+		const confirmUrl = `https://humannewell.org/api/newsletter/confirm?token=${token}`;
+		expect(opts.html).toContain(confirmUrl);
+		expect(opts.text).toContain(confirmUrl);
+
+		// Owner ntfy ping still fires (belt and braces).
+		const ntfy = fetchMock.mock.calls.find(([u]) => String(u) === NTFY_URL);
+		expect(ntfy).toBeTruthy();
+		expect(JSON.parse((ntfy![1] as RequestInit).body as string).message).toContain(confirmUrl);
+	});
+
+	it('skips the subscriber email when SMTP secrets are unset', async () => {
+		const send = vi.fn<typeof sendViaSmtp>(async () => {});
+		const res = await handleSubscribe(subscribeRequest('sub@example.com'), env, send);
+		expect(res.status).toBe(200);
+		await expect(res.json()).resolves.toEqual({ ok: true, data: { pending: true } });
+		expect(send).not.toHaveBeenCalled();
+	});
+
+	it('still 200s (and pings ntfy) when the SMTP send throws', async () => {
+		env = makeEnv(db);
+		env.WELL_SMTP_USER = 'well@humannewell.org';
+		env.WELL_SMTP_PASS = 'sekret';
+		const send = vi.fn<typeof sendViaSmtp>(async () => {
+			throw new Error('SMTP 550 rejected');
+		});
+
+		const res = await handleSubscribe(subscribeRequest('sub@example.com'), env, send);
+		expect(res.status).toBe(200);
+		await expect(res.json()).resolves.toEqual({ ok: true, data: { pending: true } });
+		const ntfy = fetchMock.mock.calls.find(([u]) => String(u) === NTFY_URL);
+		expect(ntfy).toBeTruthy();
 	});
 });
 

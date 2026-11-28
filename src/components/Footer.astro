@@ -229,7 +229,7 @@ const links = [
 				| { ok: boolean; error?: { code: string; message: string } }
 				| null;
 			if (res.ok && data?.ok) {
-				setStatus("Thanks — you're in the queue. We confirm by hand, so give us a day.", false);
+				setStatus('Thanks — check your inbox for a confirmation link.', false);
 				setErrorState(false);
 				form.reset();
 			} else {
