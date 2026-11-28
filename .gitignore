@@ -24,3 +24,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# d1 migrations are source, not scratch db files (global *.sql ignore)
+!migrations/*.sql
