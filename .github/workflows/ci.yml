@@ -30,6 +30,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Type check functions
+        run: pnpm exec tsc -p functions/tsconfig.json --noEmit
+
       - name: Test
         run: pnpm vitest run
 
