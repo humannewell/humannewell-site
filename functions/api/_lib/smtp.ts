@@ -164,7 +164,13 @@ function buildMessage(opts: SmtpOptions): string {
 
 export async function sendViaSmtp(opts: SmtpOptions, deps: SmtpDeps = {}): Promise<void> {
 	const connect = deps.connect ?? (await import('cloudflare:sockets')).connect as unknown as SmtpConnect;
-	let io = makeTransport(await connect({ hostname: opts.host, port: opts.port }));
+	let io = makeTransport(await connect({
+		hostname: opts.host,
+		port: opts.port,
+		// required for startTls() on Workers — supported at runtime but missing
+		// from the shipped workers-types address type, hence the cast
+		secureTransport: 'starttls',
+	} as Parameters<typeof connect>[0]));
 
 	await expectCode(io, 220, 'greeting');
 

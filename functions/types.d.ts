@@ -1,21 +1,9 @@
 /**
- * Ambient module declaration for `cloudflare:sockets`.
- *
- * The default @cloudflare/workers-types entrypoint does not export module
- * declarations for the `cloudflare:*` builtin modules (only the experimental
- * entrypoint does), so tsc -p functions/tsconfig.json can't resolve the
- * dynamic import in _lib/smtp.ts without this. Keep the surface minimal and
- * structurally compatible with the real runtime API.
+ * Note on `cloudflare:sockets`:
+ * The shipped @cloudflare/workers-types entrypoint declares the module with a
+ * narrower `connect()` address type than the real runtime accepts (it omits
+ * `secureTransport`, which IS supported and REQUIRED for startTls() on port
+ * 587 STARTTLS flows). The call site in _lib/smtp.ts casts the address object
+ * to the real runtime shape instead of re-declaring the module here, because
+ * duplicate `declare module` blocks merge overloads and defeat the widening.
  */
-declare module 'cloudflare:sockets' {
-	interface Socket {
-		readable: ReadableStream<Uint8Array>;
-		writable: WritableStream<Uint8Array>;
-		startTls(options?: { expectedServerHostname?: string }): Socket;
-		close(): void;
-	}
-	export function connect(
-		address: { hostname: string; port: number },
-		options?: { allowHalfOpen?: boolean; secureTransport?: 'off' | 'on' | 'starttls' },
-	): Socket;
-}
