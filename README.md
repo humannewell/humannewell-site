@@ -1,43 +1,94 @@
-# Astro Starter Kit: Minimal
+# humannewell-site
+
+humannewell.org — Astro static site + Cloudflare Pages Functions API backed by D1.
+
+## Stack
+
+- **Site:** Astro 7 (static output, `dist/`), Bricolage Grotesque + Hanken Grotesk, "Warm Civic Pop" colorway system (`src/design/tokens.ts`).
+- **API:** Pages Functions in `functions/api/` — contact, newsletter (+confirm), intake, donate, stripe/webhook.
+- **DB:** Cloudflare D1 (`humannewell-db`), schema in `migrations/`.
+- **Tests:** Vitest (`pnpm test`) over functions + schemas + tokens.
+
+## Scripts
+
+| Command | Action |
+| --- | --- |
+| `pnpm install` | Install dependencies |
+| `pnpm dev` | Astro dev server at localhost:4321 |
+| `pnpm build` | Build static site to `dist/` |
+| `pnpm preview` | Preview the built site |
+| `pnpm test` | Vitest suite |
+| `pnpm check` | `astro check` (types + diagnostics) |
+| `npx wrangler pages dev dist --d1 D1_DB` | Full-stack local preview (static + Functions + local D1) |
+
+## Local development (full stack)
 
 ```sh
-pnpm create astro@latest -- --template minimal
+pnpm install
+pnpm build
+npx wrangler d1 execute humannewell-db --local --file migrations/0001_init.sql
+npx wrangler d1 execute humannewell-db --local --file migrations/0002_rate_limits.sql
+npx wrangler pages dev dist --d1 D1_DB
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+`wrangler pages dev` serves the built site plus the Functions at http://localhost:8788.
+With no secrets set, Turnstile runs in dev-pass mode and `/api/donate` returns the
+503 `donations_disabled` envelope — both expected locally.
 
-## 🚀 Project Structure
+Smoke the endpoints:
 
-Inside of your Astro project, you'll see the following folders and files:
+```sh
+curl -s -X POST http://localhost:8788/api/contact -H 'content-type: application/json' \
+  -d '{"name":"Test","email":"t@example.com","message":"Hello from the smoke test."}'
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+curl -s -X POST http://localhost:8788/api/donate -H 'content-type: application/json' \
+  -d '{"amountCents":2500,"mode":"one-time"}'
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Deploy
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+1. **Create the Pages project** (once): `npx wrangler pages project create humannewell-site` — production branch `main`, build `pnpm build`, output `dist`.
+2. **Create the D1 database** (once): `npx wrangler d1 create humannewell-db`, then paste the returned UUID into `wrangler.toml` (`database_id`) — the placeholder is intentionally empty.
+3. **Apply migrations** (remote): `npx wrangler d1 execute humannewell-db --remote --file migrations/0001_init.sql` and again for `0002_rate_limits.sql`. Re-run new migrations on each schema change.
+4. **Deploy:** `npx wrangler pages deploy dist` (CI also deploys from `main` on push).
+5. **Bind D1** if not already picked up from `wrangler.toml`: Pages project → Settings → Functions → D1 bindings → `D1_DB` → `humannewell-db`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Secrets (never in the repo)
 
-## 🧞 Commands
+Set via `npx wrangler pages secret put <NAME>` or the dashboard (Pages → Settings → Environment variables). Production and preview are set separately.
 
-All commands are run from the root of the project, from a terminal:
+| Secret | Purpose |
+| --- | --- |
+| `TURNSTILE_SECRET` | Turnstile server key; unset = dev-pass mode (forms accept all tokens) |
+| `NTFY_URL` | ntfy topic URL for contact/intake/newsletter pings; unset = notify no-ops |
+| `STRIPE_SECRET_KEY` | `sk_live_...` / `sk_test_...`; unset = donations return 503 `donations_disabled` |
+| `STRIPE_WEBHOOK_SECRET` | `whsec_...` for the webhook below; unset = webhook returns 503 `donations_disabled` |
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+Public (non-secret) vars live in `wrangler.toml` `[vars]`: `TURNSTILE_SITE_KEY`, `STRIPE_PUBLISHABLE_KEY` — fill both after the resources exist.
 
-## 👀 Want to learn more?
+## Stripe webhook
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Dashboard → Developers → Webhooks → add endpoint:
+
+- **URL:** `https://humannewell.org/api/stripe/webhook`
+- **Events:** `checkout.session.completed`, `invoice.paid`
+
+Copy the signing secret into `STRIPE_WEBHOOK_SECRET`.
+
+## Environment variables
+
+| Name | Where | Required | Notes |
+| --- | --- | --- | --- |
+| `D1_DB` | binding (wrangler.toml) | yes | D1 database binding used by all Functions |
+| `TURNSTILE_SITE_KEY` | wrangler.toml vars | for forms | public widget key |
+| `STRIPE_PUBLISHABLE_KEY` | wrangler.toml vars | for donations | public key |
+| `TURNSTILE_SECRET` | Pages secret | for forms | unset = dev-pass |
+| `NTFY_URL` | Pages secret | optional | unset = notifications skipped |
+| `STRIPE_SECRET_KEY` | Pages secret | for donations | unset = 503 disabled |
+| `STRIPE_WEBHOOK_SECRET` | Pages secret | for webhooks | unset = 503 disabled |
+
+## Colorways
+
+`src/design/tokens.ts` holds the approved sampled hexes (generated from brand PNGs via
+`scripts/extract-colorways.py`). The `--cw-*` block in `src/styles/global.css` is
+regenerated between `cw:generated:start/end` markers — don't hand-edit inside them.

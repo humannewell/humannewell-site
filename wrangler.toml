@@ -1,0 +1,20 @@
+# Cloudflare Pages project config for humannewell-site.
+# Secrets NEVER live here — set them with `wrangler pages secret put` (see README).
+name = "humannewell-site"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-20"
+
+[[d1_databases]]
+binding = "D1_DB"
+database_name = "humannewell-db"
+# TODO: set on first deploy — create the DB, then paste its UUID here:
+#   wrangler d1 create humannewell-db
+database_id = ""
+
+[vars]
+# Public site key from the Turnstile dashboard (safe to expose to browsers).
+# TODO: set on first deploy.
+TURNSTILE_SITE_KEY = ""
+# Stripe publishable key (pk_live_... / pk_test_...) — safe to expose.
+# TODO: set on first deploy.
+STRIPE_PUBLISHABLE_KEY = ""

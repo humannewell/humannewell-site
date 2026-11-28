@@ -27,3 +27,5 @@ pnpm-debug.log*
 
 # d1 migrations are source, not scratch db files (global *.sql ignore)
 !migrations/*.sql
+# QC screenshots (local only)
+.qc/

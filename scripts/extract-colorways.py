@@ -104,9 +104,10 @@ def sample_slots(name: str) -> dict[str, str]:
     pool = [h for h, _ in accent if h not in (heart, paper)]
     if len(pool) < 2:
         raise SystemExit(f"{name}: could not isolate ground+accent pool: {pool}")
-    ground, acc = sorted(pool, key=lambda h: luminance(
-        tuple(int(h[i : i + 2], 16) for i in (1, 3, 5))
-    ))[:2]
+    def hex_rgb(h: str) -> tuple[int, int, int]:
+        return tuple(int(h[i : i + 2], 16) for i in (1, 3, 5))  # type: ignore[return-value]
+
+    ground, acc = sorted(pool, key=lambda h: luminance(hex_rgb(h)))[:2]
     return {
         "ground": ground.lower(),
         "ink": paper.lower(),
