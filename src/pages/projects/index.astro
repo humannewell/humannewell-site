@@ -1,0 +1,188 @@
+---
+// /projects — the drops index. Ocean-led. Each initiative is one drop;
+// the well fills as we go. Facts only, no placeholder cards.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Section from '../../components/Section.astro';
+import Badge from '../../components/Badge.astro';
+
+const previewUrl = 'https://humannewell.github.io/recycling-app/';
+---
+
+<BaseLayout
+	title="Projects — humannewell"
+	description="The drops from the well: humannewell's active initiatives, starting with EcoScan — an app that scans everyday items and tells you how to recycle or dispose of them."
+>
+	<Header />
+	<main id="main">
+		<!-- 1. Intro (ocean) — asymmetric, left-weighted -->
+		<Section colorway="ocean">
+			<div class="intro">
+				<p class="kicker">Projects</p>
+				<h1>Drops from the well.</h1>
+				<p class="lede">Each initiative is one drop. The well fills as we go.</p>
+			</div>
+			<div class="intro__mark" aria-hidden="true">
+				<Badge colorway="ocean" size="112px" tilt={-8} />
+			</div>
+		</Section>
+
+		<!-- 2. EcoScan entry (teal) — the one real drop -->
+		<Section colorway="teal">
+			<div class="slab drop">
+				<p class="kicker drop__kicker">Drop 01</p>
+				<h2 class="drop__title">EcoScan</h2>
+				<p class="drop__body">
+					Scan the item in your hand, AI identification works out what it
+					actually is, and you get the right answer: recycle, special
+					drop-off, compost, or trash.
+				</p>
+				<p class="drop__status">
+					<strong>in development</strong>
+				</p>
+				<div class="drop__ctas">
+					<a class="slab-sm drop__btn" href="/projects/ecoscan">See EcoScan &rarr;</a>
+					<a class="drop__preview" href={previewUrl} rel="noopener noreferrer">
+						early web preview
+					</a>
+				</div>
+			</div>
+		</Section>
+
+		<!-- 3. The well fills (violet) — honest stub, dashed border -->
+		<Section colorway="violet">
+			<p class="kicker">More drops</p>
+			<div class="stub">
+				<p>More drops soon. The well fills as we go &mdash; nothing here until it's real.</p>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	/* ---------- shared bits ---------- */
+	.kicker {
+		margin: 0 0 24px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--cw-accent);
+	}
+
+	/* ---------- intro ---------- */
+	.intro {
+		max-width: 720px;
+	}
+
+	.intro h1 {
+		margin-bottom: 24px;
+	}
+
+	.lede {
+		font-size: clamp(1.25rem, 1.5vw + 0.5rem, 1.75rem);
+		font-weight: 500;
+		max-width: 34ch;
+	}
+
+	.intro__mark {
+		margin-top: 48px;
+	}
+
+	/* ---------- ecoscan drop ---------- */
+	.drop {
+		max-width: 680px;
+		margin-left: 10%;
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+		border-color: var(--cw-ground);
+		box-shadow: 12px 12px 0 var(--cw-ground);
+		padding: clamp(32px, 5vw, 56px);
+	}
+
+	.drop__kicker {
+		margin-bottom: 12px;
+		color: var(--cw-accent);
+	}
+
+	.drop__title {
+		font-size: clamp(2.5rem, 5vw, 4rem);
+		margin-bottom: 16px;
+	}
+
+	.drop__body {
+		font-size: clamp(1.0625rem, 1vw + 0.5rem, 1.25rem);
+		font-weight: 600;
+		max-width: 52ch;
+		margin-bottom: 16px;
+	}
+
+	.drop__status {
+		display: inline-block;
+		margin: 0 0 32px;
+		padding: 8px 16px;
+		border: 3px solid var(--cw-ground);
+		font-size: 0.9375rem;
+	}
+
+	.drop__status strong {
+		text-transform: lowercase;
+		letter-spacing: 0.02em;
+	}
+
+	.drop__ctas {
+		display: flex;
+		gap: 24px;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+
+	.drop__btn {
+		display: inline-block;
+		padding: 12px 20px;
+		font-size: 1.0625rem;
+		font-weight: 700;
+		text-decoration: none;
+		background: var(--cw-heart);
+		color: var(--cw-ground);
+		border-color: var(--cw-ground);
+		transition:
+			transform 120ms ease,
+			box-shadow 120ms ease;
+	}
+
+	.drop__btn:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 6px 6px 0 var(--cw-ground);
+	}
+
+	.drop__preview {
+		color: var(--cw-ground);
+		font-weight: 700;
+		text-decoration-thickness: 3px;
+	}
+
+	/* ---------- honest stub ---------- */
+	.stub {
+		border: 3px dashed var(--cw-accent);
+		padding: 24px 32px;
+		max-width: 560px;
+		margin-left: 8%;
+	}
+
+	.stub p {
+		margin: 0;
+		font-weight: 600;
+	}
+
+	@media (max-width: 720px) {
+		.drop {
+			margin-left: 0;
+		}
+
+		.stub {
+			margin-left: 0;
+		}
+	}
+</style>
