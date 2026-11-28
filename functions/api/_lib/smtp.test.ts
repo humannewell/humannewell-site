@@ -57,7 +57,7 @@ const OPTS: SmtpOptions = {
 const HAPPY_SCRIPT = [
 	'220 mail.jordannewell.com ESMTP ready\r\n',
 	'250-mail.jordannewell.com\r\n250-STARTTLS\r\n250 AUTH PLAIN\r\n',
-	'250 2.0.0 OK\r\n', // STARTTLS
+	'220 2.0.0 Ready to start TLS\r\n', // STARTTLS (RFC 3207: 220, not 250)
 	'250-mail.jordannewell.com\r\n250 AUTH PLAIN\r\n',
 	'235 2.0.0 accepted\r\n',
 	'250 2.1.0 OK\r\n',
@@ -111,7 +111,7 @@ describe('sendViaSmtp', () => {
 		const fake = fakeConnect([
 			'220 ready\r\n',
 			'250-helo\r\n250 AUTH PLAIN\r\n',
-			'250 ok\r\n', // STARTTLS
+			'220 ok\r\n', // STARTTLS (RFC 3207: 220)
 			'250-helo\r\n250 AUTH PLAIN\r\n',
 			'235 ok\r\n',
 			'250 ok\r\n',

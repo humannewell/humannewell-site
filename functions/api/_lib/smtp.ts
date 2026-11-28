@@ -5,7 +5,7 @@
  * a plaintext `connect()` that upgrades in place via `startTls()`, which is
  * exactly how 587 works.
  *
- * Flow: read 220 greeting → EHLO → STARTTLS (250) → startTls() → EHLO →
+ * Flow: read 220 greeting → EHLO → STARTTLS (220, RFC 3207) → startTls() → EHLO →
  * AUTH PLAIN (base64 \0user\0pass) → MAIL FROM → RCPT TO → DATA (354) →
  * payload (CRLF, dot-stuffed, terminated \r\n.\r\n) → 250 → QUIT.
  *
@@ -172,7 +172,8 @@ export async function sendViaSmtp(opts: SmtpOptions, deps: SmtpDeps = {}): Promi
 	await expectCode(io, 250, 'EHLO');
 
 	await io.write('STARTTLS\r\n');
-	await expectCode(io, 250, 'STARTTLS');
+	// RFC 3207: the server replies 220 ("Ready to start TLS"), not 250
+	await expectCode(io, 220, 'STARTTLS');
 	io = await io.startTls();
 
 	await io.write('EHLO humannewell.org\r\n');
