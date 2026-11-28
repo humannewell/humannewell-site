@@ -1,0 +1,129 @@
+/**
+ * humannewell.org — single source of site copy.
+ *
+ * Register: snappy, well-punned, plain-spoken warm.
+ * Hard rules baked in here:
+ *   - no corporate filler ("Empowering X through Y" and friends)
+ *   - no invented claims or numbers — stats stay honest until real
+ * Other pages extend this file; nothing renders copy that bypasses it.
+ */
+
+export interface FocusArea {
+	/** zero-padded display index, e.g. "01" */
+	number: string;
+	title: string;
+	blurb: string;
+}
+
+export interface CtaLink {
+	label: string;
+	href: string;
+}
+
+export const siteMeta = {
+	homeTitle: 'humannewell — A new well for humans.',
+	homeDescription:
+		'humannewell funds and builds tech for the betterment of humans. Wish well. Do well.',
+	aboutTitle: 'About — humannewell',
+	aboutDescription:
+		'Who humannewell is, what we do, and what we honestly do not do yet.',
+} as const;
+
+export const home = {
+	hero: {
+		headline: 'A new well for humans.',
+		sub: 'humannewell funds and builds tech for the betterment of humans. Wish well. Do well.',
+		primaryCta: { label: 'Dig in →', href: '/get-involved' } satisfies CtaLink,
+		secondaryCta: { label: 'Donate', href: '/donate' } satisfies CtaLink,
+	},
+
+	mission: {
+		kicker: 'Why a well?',
+		body: 'We find the places where technology is failing ordinary people — and we dig in. Grants, tools, and shipped software for the humans the future keeps forgetting. That’s the well: community-funded tech innovation that gives people a new place to draw from.',
+	},
+
+	focus: {
+		kicker: 'Where we dig',
+		areas: [
+			{
+				number: '01',
+				title: 'Open tools',
+				blurb:
+					'Software the public keeps. Built in the open, licensed so it stays yours long after we’re out of the picture.',
+			},
+			{
+				number: '02',
+				title: 'Strange & worthy',
+				blurb:
+					'Small grants for unobvious ideas — the kind that don’t fit a pitch deck but fit a gut feeling.',
+			},
+			{
+				number: '03',
+				title: 'Human infrastructure',
+				blurb:
+					'Initiatives that make tech serve people, full stop. First up: recycling, via EcoScan.',
+			},
+		] satisfies FocusArea[],
+	},
+
+	ecoscan: {
+		kicker: 'The first drop from the well',
+		title: 'EcoScan',
+		body: 'EcoScan is a mobile app that scans everyday items and tells you how to recycle or dispose of them. AI does the identifying; you do the tossing. It’s our first shipped initiative — built in-house, from the well outward.',
+		cta: { label: 'See EcoScan →', href: '/projects/ecoscan' } satisfies CtaLink,
+	},
+
+	stats: {
+		kicker: 'The numbers',
+		honestLine:
+			'Numbers soon. The well is new — real stats land as the first initiatives report.',
+	},
+
+	donate: {
+		headline: 'Wish well. Do well.',
+		body: 'Add to the well. Support funds open tools, small grants, and human-first initiatives like EcoScan.',
+		cta: { label: 'Donate', href: '/donate' } satisfies CtaLink,
+	},
+} as const;
+
+export const about = {
+	lede: 'humannewell funds and builds technology for the betterment of humans. This page is the honest version of who we are.',
+
+	new: {
+		headline: 'We’re new.',
+		body: 'No decade of history. No big numbers. Just a mission, a plan, and one shipped initiative. We’d rather show you real work than a grand origin story.',
+	},
+
+	story: {
+		kicker: 'Why a well?',
+		paragraphs: [
+			'Technology keeps promising people a better world — and keeps forgetting to deliver it to the people who need it most. humannewell started as a response to that gap: find where tech fails ordinary people, then dig in.',
+			'The name is the mission. A well is something a community builds together and everyone draws from. That’s what we want technology to be — shared infrastructure for humans, funded by humans.',
+		],
+	},
+
+	does: {
+		kicker: 'What we do',
+		items: [
+			'Build open tools — software the public keeps.',
+			'Make small grants for strange & worthy ideas.',
+			'Run human infrastructure initiatives, starting with recycling and EcoScan.',
+		],
+	},
+
+	doesnt: {
+		kicker: 'What we don’t do yet',
+		items: [
+			'We don’t have a track record — the org is young.',
+			'We don’t publish stats we can’t back. Numbers land when they’re real.',
+			'We don’t promise outcomes before we’ve shipped them.',
+		],
+	},
+
+	contact: {
+		headline: 'Say hello',
+		body: 'Questions, ideas, or a strange & worthy pitch of your own — the inbox is open.',
+		email: 'hello@humannewell.org',
+		cta: { label: 'Dig in →', href: '/get-involved' } satisfies CtaLink,
+	},
+} as const;
