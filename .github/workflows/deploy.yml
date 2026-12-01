@@ -1,0 +1,37 @@
+name: Deploy
+
+# humannewell.org deploys from GitHub: build then `wrangler pages deploy`
+# to the CF Pages project (direct-upload mode; the Pages project is not
+# git-connected on the CF side). Requires repo secrets:
+#   CLOUDFLARE_API_TOKEN  — token with Cloudflare Pages:Edit (+ D1:Edit for
+#                           the functions' D1 binding config)
+#   CLOUDFLARE_ACCOUNT_ID — the account that owns the humannewell-site project
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=humannewell-site
