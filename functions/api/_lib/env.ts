@@ -13,6 +13,7 @@ export interface Env {
 	WELL_SMTP_USER?: string;
 	WELL_SMTP_PASS?: string;
 	SITE_ORIGIN?: string;
+	DISCORD_PUBLIC_KEY?: string;
 	SMTP_HOST?: string;
 	SMTP_PORT?: string;
 }
