@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+	careerRoles,
+	careersSchema,
 	contactSchema,
 	donateSchema,
 	intakeSchema,
@@ -127,5 +129,42 @@ describe('donateSchema', () => {
 
 	it('rejects a bad mode', () => {
 		expect(donateSchema.safeParse({ amountCents: 500, mode: 'weekly' }).success).toBe(false);
+	});
+});
+
+describe('careersSchema', () => {
+	it('accepts a valid application', () => {
+		const parsed = careersSchema.safeParse({
+			role: 'engineering',
+			name: 'Jordan',
+			email: 'jordan@example.com',
+			why: 'I want to help build the well and this is long enough.',
+		});
+		expect(parsed.success).toBe(true);
+	});
+
+	it('rejects a role outside the enum', () => {
+		const parsed = careersSchema.safeParse({
+			role: 'ceo', name: 'X', email: 'x@example.com', why: 'This is long enough to pass.',
+		});
+		expect(parsed.success).toBe(false);
+	});
+
+	it('requires why >= 20 chars', () => {
+		const parsed = careersSchema.safeParse({
+			role: 'art', name: 'X', email: 'x@example.com', why: 'too short',
+		});
+		expect(parsed.success).toBe(false);
+	});
+
+	it('links is optional', () => {
+		const parsed = careersSchema.safeParse({
+			role: 'council', name: 'X', email: 'x@example.com', why: 'This is long enough to pass.',
+		});
+		expect(parsed.success).toBe(true);
+	});
+
+	it('careerRoles has exactly the 5 cards on the page', () => {
+		expect(careerRoles).toEqual(['engineering', 'art', 'marketing', 'council', 'other']);
 	});
 });
