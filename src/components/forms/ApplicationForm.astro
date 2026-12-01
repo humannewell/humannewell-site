@@ -4,16 +4,8 @@
 // envelope wrapper. Per-field error text; optional Cloudflare Turnstile
 // widget rendered only when PUBLIC_TURNSTILE_SITE_KEY is set at build time
 // (silently omitted in dev). The token is forwarded as cf-turnstile-response.
-import { careerRoles } from '../../lib/schemas';
+import { careerRoles, careerRoleLabels } from '../../lib/schemas';
 import TurnstileField from './TurnstileField.astro';
-
-const ROLE_LABELS: Record<(typeof careerRoles)[number], string> = {
-	engineering: 'Engineering',
-	art: 'Art & Design',
-	marketing: 'Marketing & Comms',
-	council: 'Founding Council',
-	other: 'Everything Else',
-};
 ---
 
 <form class="intake" data-careers-form novalidate>
@@ -33,7 +25,7 @@ const ROLE_LABELS: Record<(typeof careerRoles)[number], string> = {
 	<div class="intake__field">
 		<label class="intake__label" for="careers-role">Which role fits?</label>
 		<select class="intake__input slab-sm intake__select" id="careers-role" name="role" required>
-			{careerRoles.map((r) => <option value={r}>{ROLE_LABELS[r]}</option>)}
+			{careerRoles.map((r) => <option value={r}>{careerRoleLabels[r]}</option>)}
 		</select>
 		<p class="intake__field-error" data-error-for="role"></p>
 	</div>

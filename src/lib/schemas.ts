@@ -50,6 +50,16 @@ export type DonateInput = z.infer<typeof donateSchema>;
 
 export const careerRoles = ['engineering', 'art', 'marketing', 'council', 'other'] as const;
 
+// Single source for humanized role labels — the careers page's role cards
+// and ApplicationForm's select both consume this, so the two never drift.
+export const careerRoleLabels = {
+	engineering: 'Engineering',
+	art: 'Art & Design',
+	marketing: 'Marketing & Comms',
+	council: 'Founding Council',
+	other: 'Everything Else',
+} as const;
+
 export const careersSchema = z.object({
 	role: z.enum(careerRoles),
 	name: z.string().min(1, 'Name is required.').max(120, 'Name must be 120 characters or fewer.'),

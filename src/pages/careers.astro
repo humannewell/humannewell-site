@@ -9,29 +9,17 @@ import Slab from '../components/Slab.astro';
 import Ticker from '../components/Ticker.astro';
 import Badge from '../components/Badge.astro';
 import ApplicationForm from '../components/forms/ApplicationForm.astro';
+import { careerRoles, careerRoleLabels } from '../lib/schemas';
 
-const roles = [
-	{
-		name: 'Engineering',
-		line: 'Build the site and tooling for real projects. Astro, TypeScript, Cloudflare. Ship fast, credit always.',
-	},
-	{
-		name: 'Art & Design',
-		line: 'Marks, illustration, layout. Your work credited publicly, not absorbed anonymously.',
-	},
-	{
-		name: 'Marketing & Comms',
-		line: "Honest-first voice only. No growth-hacking, no hype copy, ever.",
-	},
-	{
-		name: 'Founding Council',
-		line: "No entity exists yet. You'd be shaping the nonprofit as it forms, not joining a board. Meets monthly.",
-	},
-	{
-		name: 'Everything Else',
-		line: 'Legal, ops, translation, whatever fits. Tell us what you can do.',
-	},
-];
+const roleLines: Record<(typeof careerRoles)[number], string> = {
+	engineering:
+		'Build the site and tooling for real projects. Astro, TypeScript, Cloudflare. Ship fast, credit always.',
+	art: 'Marks, illustration, layout. Your work credited publicly, not absorbed anonymously.',
+	marketing: 'Honest-first voice only. No growth-hacking, no hype copy, ever.',
+	council:
+		"No entity exists yet. You'd be shaping the nonprofit as it forms, not joining a board. Meets monthly.",
+	other: 'Legal, ops, translation, whatever fits. Tell us what you can do.',
+};
 ---
 
 <BaseLayout
@@ -61,7 +49,7 @@ const roles = [
 		<!-- 2. Straight talk (emerald) — the whole deal, two columns -->
 		<Section colorway="emerald">
 			<h2>Straight talk</h2>
-			<p>Here's the whole deal, in two columns.</p>
+			<p>Here's the whole deal, straight.</p>
 			<div class="paper-scope" style="--cw-ink:#1c1c1c;--ink:#1c1c1c;">
 				<div class="deal">
 					<Slab paper>
@@ -95,10 +83,10 @@ const roles = [
 			<h2>Where you fit</h2>
 			<div class="paper-scope" style="--cw-ink:#1c1c1c;--ink:#1c1c1c;">
 				<div class="roles">
-					{roles.map((role) => (
+					{careerRoles.map((role) => (
 						<Slab paper class="roles__card">
-							<h3>{role.name}</h3>
-							<p>{role.line}</p>
+							<h3>{careerRoleLabels[role]}</h3>
+							<p>{roleLines[role]}</p>
 						</Slab>
 					))}
 				</div>
@@ -150,7 +138,7 @@ const roles = [
 
 	.deal {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 		gap: 32px;
 	}
 
