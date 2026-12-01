@@ -58,7 +58,7 @@ export const careersSchema = z.object({
 	why: z
 		.string()
 		.min(20, 'Tell us a bit more — at least 20 characters.')
-		.max(6000, 'Tell us in 6000 characters or fewer.'),
+		.max(6000, 'Why must be 6000 characters or fewer.'),
 });
 
 export type CareerRole = z.infer<typeof careersSchema>['role'];

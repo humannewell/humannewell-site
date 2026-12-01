@@ -164,6 +164,29 @@ describe('careersSchema', () => {
 		expect(parsed.success).toBe(true);
 	});
 
+	it('rejects a why over 6000 chars', () => {
+		const parsed = careersSchema.safeParse({
+			role: 'engineering', name: 'X', email: 'x@example.com', why: 'a'.repeat(6001),
+		});
+		expect(parsed.success).toBe(false);
+	});
+
+	it('rejects links over 2000 chars', () => {
+		const parsed = careersSchema.safeParse({
+			role: 'marketing', name: 'X', email: 'x@example.com',
+			why: 'This is long enough to pass.',
+			links: 'a'.repeat(2001),
+		});
+		expect(parsed.success).toBe(false);
+	});
+
+	it('rejects a bad email', () => {
+		const parsed = careersSchema.safeParse({
+			role: 'other', name: 'X', email: 'not-an-email', why: 'This is long enough to pass.',
+		});
+		expect(parsed.success).toBe(false);
+	});
+
 	it('careerRoles has exactly the 5 cards on the page', () => {
 		expect(careerRoles).toEqual(['engineering', 'art', 'marketing', 'council', 'other']);
 	});
