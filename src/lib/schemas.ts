@@ -47,3 +47,29 @@ export type NewsletterInput = z.infer<typeof newsletterSchema>;
 export type IntakeCategory = z.infer<typeof intakeSchema>['category'];
 export type IntakeInput = z.infer<typeof intakeSchema>;
 export type DonateInput = z.infer<typeof donateSchema>;
+
+export const careerRoles = ['engineering', 'art', 'marketing', 'council', 'other'] as const;
+
+// Single source for humanized role labels — the careers page's role cards
+// and ApplicationForm's select both consume this, so the two never drift.
+export const careerRoleLabels = {
+	engineering: 'Engineering',
+	art: 'Art & Design',
+	marketing: 'Marketing & Comms',
+	council: 'Founding Council',
+	other: 'Everything Else',
+} as const;
+
+export const careersSchema = z.object({
+	role: z.enum(careerRoles),
+	name: z.string().min(1, 'Name is required.').max(120, 'Name must be 120 characters or fewer.'),
+	email: z.email('Please enter a valid email address.'),
+	links: z.string().max(2000, 'Links must be 2000 characters or fewer.').optional(),
+	why: z
+		.string()
+		.min(20, 'Tell us a bit more — at least 20 characters.')
+		.max(6000, 'Why must be 6000 characters or fewer.'),
+});
+
+export type CareerRole = z.infer<typeof careersSchema>['role'];
+export type CareersInput = z.infer<typeof careersSchema>;

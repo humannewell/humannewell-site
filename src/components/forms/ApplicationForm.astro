@@ -1,0 +1,230 @@
+---
+// ApplicationForm.astro - the join-the-well application form for the careers page.
+// Client-validated with careersSchema, posts to /api/careers via the shared
+// envelope wrapper. Per-field error text; optional Cloudflare Turnstile
+// widget rendered only when PUBLIC_TURNSTILE_SITE_KEY is set at build time
+// (silently omitted in dev). The token is forwarded as cf-turnstile-response.
+import { careerRoles, careerRoleLabels } from '../../lib/schemas';
+import TurnstileField from './TurnstileField.astro';
+---
+
+<form class="intake" data-careers-form novalidate>
+	<div class="intake__grid">
+		<div class="intake__field">
+			<label class="intake__label" for="careers-name">Name</label>
+			<input class="intake__input slab-sm" id="careers-name" name="name" type="text" required autocomplete="name" />
+			<p class="intake__field-error" data-error-for="name"></p>
+		</div>
+		<div class="intake__field">
+			<label class="intake__label" for="careers-email">Email</label>
+			<input class="intake__input slab-sm" id="careers-email" name="email" type="email" required autocomplete="email" placeholder="you@example.org" />
+			<p class="intake__field-error" data-error-for="email"></p>
+		</div>
+	</div>
+
+	<div class="intake__field">
+		<label class="intake__label" for="careers-role">Which role fits?</label>
+		<select class="intake__input slab-sm intake__select" id="careers-role" name="role" required>
+			{careerRoles.map((r) => <option value={r}>{careerRoleLabels[r]}</option>)}
+		</select>
+		<p class="intake__field-error" data-error-for="role"></p>
+	</div>
+
+	<div class="intake__field">
+		<label class="intake__label" for="careers-links">Links — portfolio, code, anything you've made <span class="intake__optional">(optional)</span></label>
+		<textarea class="intake__input slab-sm intake__textarea" id="careers-links" name="links" rows="3"></textarea>
+		<p class="intake__field-error" data-error-for="links"></p>
+	</div>
+
+	<div class="intake__field">
+		<label class="intake__label" for="careers-why">Why do you want to help?</label>
+		<textarea class="intake__input slab-sm intake__textarea" id="careers-why" name="why" rows="8" required></textarea>
+		<p class="intake__field-error" data-error-for="why"></p>
+	</div>
+
+	<TurnstileField />
+
+	<button class="slab intake__submit" type="submit">Raise your hand</button>
+	<p class="intake__error" data-careers-error role="status" aria-live="polite"></p>
+</form>
+
+<div class="intake-success" data-careers-success hidden>
+	<h3 class="intake-success__title">Well received.</h3>
+	<p class="intake-success__body">
+		Application in. We read everything ourselves — expect a reply within a week.
+	</p>
+</div>
+
+<style>
+	.intake__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 16px;
+	}
+
+	.intake__field {
+		margin-bottom: 16px;
+	}
+
+	.intake__label {
+		display: block;
+		font-size: 0.875rem;
+		font-weight: 600;
+		margin-bottom: 6px;
+	}
+
+	.intake__optional {
+		font-weight: 400;
+		opacity: 0.6;
+	}
+
+	.intake__input {
+		width: 100%;
+		padding: 12px 14px;
+		font: inherit;
+		color: inherit;
+		background: transparent;
+		box-sizing: border-box;
+	}
+
+	.intake__input::placeholder {
+		color: inherit;
+		opacity: 0.5;
+	}
+
+	.intake__select,
+	.intake__select option {
+		color: #1c1c1c;
+		background: #ffffff;
+	}
+
+	.intake__textarea {
+		resize: vertical;
+		min-height: 120px;
+	}
+
+	.intake__submit {
+		padding: 14px 28px;
+		font: inherit;
+		font-weight: 700;
+		font-size: 1.0625rem;
+		cursor: pointer;
+		background: var(--cw-accent, var(--ink));
+		color: var(--cw-ground, var(--ground));
+	}
+
+	.intake__submit:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 10px 10px 0 0 var(--ink);
+	}
+
+	.intake__submit:disabled {
+		opacity: 0.6;
+		cursor: wait;
+		transform: none;
+	}
+
+	.intake__error {
+		min-height: 1.25em;
+		margin: 12px 0 0;
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+
+	.intake__error.is-error {
+		text-decoration: underline;
+	}
+
+	.intake-success {
+		padding: 32px;
+		border: 3px solid var(--ink);
+		border-radius: var(--radius-lg, 12px);
+		box-shadow: 8px 8px 0 var(--ink);
+		background: var(--cw-paper, transparent);
+		color: #1c1c1c;
+	}
+
+	.intake-success__title {
+		margin: 0 0 8px;
+	}
+
+	.intake-success__body {
+		margin: 0;
+		max-width: none;
+	}
+</style>
+
+<script>
+	import { careersSchema } from '../../lib/schemas';
+	import { apiPost } from '../../lib/api';
+
+	const FIELD_NAMES = [
+		'name',
+		'email',
+		'role',
+		'links',
+		'why',
+	] as const;
+
+	function setFieldError(form: HTMLFormElement, field: string, message: string) {
+		const el = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+		if (el) el.textContent = message;
+	}
+
+	for (const form of document.querySelectorAll<HTMLFormElement>('[data-careers-form]')) {
+		const errorEl = form.querySelector<HTMLElement>('[data-careers-error]');
+		const successEl = form.nextElementSibling;
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+
+			for (const field of FIELD_NAMES) setFieldError(form, field, '');
+			if (errorEl) {
+				errorEl.textContent = '';
+				errorEl.classList.remove('is-error');
+			}
+
+			const data = new FormData(form);
+			const parsed = careersSchema.safeParse({
+				name: String(data.get('name') ?? ''),
+				email: String(data.get('email') ?? ''),
+				role: String(data.get('role') ?? ''),
+				links: String(data.get('links') ?? '') || undefined,
+				why: String(data.get('why') ?? ''),
+			});
+
+			if (!parsed.success) {
+				for (const issue of parsed.error.issues) {
+					setFieldError(form, String(issue.path[0] ?? ''), issue.message);
+				}
+				return;
+			}
+
+			const turnstileResponse = form.querySelector<HTMLInputElement>(
+				'[name="cf-turnstile-response"]',
+			)?.value;
+
+			const body = {
+				...parsed.data,
+				...(turnstileResponse ? { 'cf-turnstile-response': turnstileResponse } : {}),
+			};
+
+			const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+			if (button) button.disabled = true;
+			if (errorEl) errorEl.textContent = 'Sending...';
+
+			const result = await apiPost<{ ok: boolean }>('/api/careers', body);
+			if (result.ok) {
+				form.hidden = true;
+				if (successEl instanceof HTMLElement) successEl.hidden = false;
+				successEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+			} else {
+				if (errorEl) {
+					errorEl.textContent = result.error.message;
+					errorEl.classList.add('is-error');
+				}
+			}
+			if (button) button.disabled = false;
+		});
+	}
+</script>

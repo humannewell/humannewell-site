@@ -1,0 +1,175 @@
+---
+// /careers - join-the-well application page. sunset-led hero, emerald
+// straight-talk split, violet role cards, teal application intake.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import Slab from '../components/Slab.astro';
+import Ticker from '../components/Ticker.astro';
+import Badge from '../components/Badge.astro';
+import ApplicationForm from '../components/forms/ApplicationForm.astro';
+import { careerRoles, careerRoleLabels } from '../lib/schemas';
+
+const roleLines: Record<(typeof careerRoles)[number], string> = {
+	engineering:
+		'Build the site and tooling for real projects. Astro, TypeScript, Cloudflare. Ship fast, credit always.',
+	art: 'Marks, illustration, layout. Your work credited publicly, not absorbed anonymously.',
+	marketing: 'Honest-first voice only. No growth-hacking, no hype copy, ever.',
+	council:
+		"No entity exists yet. You'd be shaping the nonprofit as it forms, not joining a board. Meets monthly.",
+	other: 'Legal, ops, translation, whatever fits. Tell us what you can do.',
+};
+---
+
+<BaseLayout
+	title="Careers - humannewell"
+	description="Volunteer engineers, artists, marketers, and a founding council — humannewell is honest that nobody's paid yet. Apply to shape it from the start."
+>
+	<Header />
+
+	<main id="main">
+		<!-- 1. Hero (sunset) — left-weighted, honest strip up front -->
+		<Section colorway="sunset">
+			<div class="hero">
+				<Badge colorway="sunset" size="88px" tilt={-6} />
+				<h1>Build the well before there's water.</h1>
+				<p class="hero__lede">
+					We're building a nonprofit for human betterment. It's volunteers right
+					now — and we're honest about that. Help shape it from the start.
+				</p>
+				<p class="hero__honest">
+					Everything on this page is unpaid. We say so up front because we'd
+					rather lose the application than mislead the person.
+				</p>
+			</div>
+			<Ticker />
+		</Section>
+
+		<!-- 2. Straight talk (emerald) — the whole deal, two columns -->
+		<Section colorway="emerald">
+			<h2>Straight talk</h2>
+			<p>Here's the whole deal, straight.</p>
+			<div class="paper-scope" style="--cw-ink:#1c1c1c;--ink:#1c1c1c;">
+				<div class="deal">
+					<Slab paper>
+						<h3>What we can offer</h3>
+						<ul>
+							<li>Real shipped projects — nothing vapor here.</li>
+							<li>Public credit — your name on what you build.</li>
+							<li>Founding-council voice while the org takes shape.</li>
+							<li>First look at any future paid seats.</li>
+						</ul>
+					</Slab>
+					<Slab paper>
+						<h3>What we can't promise</h3>
+						<ul>
+							<li>
+								Compensation. Nobody here gets paid yet. When donations make
+								paid roles possible, we'll announce it publicly — until then,
+								no promises.
+							</li>
+							<li>Titles.</li>
+							<li>Timelines. Things progress naturally. We'd rather show you
+								than sell you.</li>
+						</ul>
+					</Slab>
+				</div>
+			</div>
+		</Section>
+
+		<!-- 3. Role cards (violet) -->
+		<Section colorway="violet">
+			<h2>Where you fit</h2>
+			<div class="paper-scope" style="--cw-ink:#1c1c1c;--ink:#1c1c1c;">
+				<div class="roles">
+					{careerRoles.map((role) => (
+						<Slab paper class="roles__card">
+							<h3>{careerRoleLabels[role]}</h3>
+							<p>{roleLines[role]}</p>
+						</Slab>
+					))}
+				</div>
+			</div>
+		</Section>
+
+		<!-- 4. Apply (teal) -->
+		<Section colorway="teal">
+			<h2>Raise your hand</h2>
+			<p>
+				One form for every role. Tell us who you are and why you care — links
+				optional, honesty required.
+			</p>
+			<div class="paper-scope" style="--cw-ink:#1c1c1c;--ink:#1c1c1c;">
+				<Slab paper>
+					<ApplicationForm />
+				</Slab>
+			</div>
+		</Section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	.hero {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+		margin-bottom: 64px;
+	}
+
+	.hero__lede {
+		font-size: 1.25rem;
+		font-weight: 600;
+		max-width: 56ch;
+	}
+
+	.hero__honest {
+		font-size: 0.9375rem;
+		opacity: 0.85;
+		max-width: 56ch;
+	}
+
+	.paper-scope {
+		margin-top: 32px;
+	}
+
+	.deal {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+		gap: 32px;
+	}
+
+	.deal h3 {
+		margin: 0 0 16px;
+	}
+
+	.deal ul {
+		margin: 0;
+		padding-left: 20px;
+	}
+
+	.deal li {
+		margin-bottom: 12px;
+	}
+
+	.deal li:last-child {
+		margin-bottom: 0;
+	}
+
+	.roles {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 32px;
+	}
+
+	.roles__card h3 {
+		margin: 0 0 12px;
+	}
+
+	.roles__card p {
+		margin: 0;
+	}
+</style>
