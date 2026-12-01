@@ -13,7 +13,7 @@ async function makeKeypair(): Promise<{ priv: CryptoKey; pubHex: string }> {
 		true,
 		['sign', 'verify'],
 	)) as CryptoKeyPair;
-	const raw = await crypto.subtle.exportKey('raw', kp.publicKey);
+	const raw = (await crypto.subtle.exportKey('raw', kp.publicKey)) as ArrayBuffer;
 	return { priv: kp.privateKey, pubHex: toHex(raw) };
 }
 

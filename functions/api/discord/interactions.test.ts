@@ -18,7 +18,10 @@ async function makeKeys(): Promise<{ priv: CryptoKey; pubHex: string }> {
 		true,
 		['sign', 'verify'],
 	)) as CryptoKeyPair;
-	return { priv: kp.privateKey, pubHex: toHex(await crypto.subtle.exportKey('raw', kp.publicKey)) };
+	return {
+		priv: kp.privateKey,
+		pubHex: toHex((await crypto.subtle.exportKey('raw', kp.publicKey)) as ArrayBuffer),
+	};
 }
 
 let db: FakeD1;
