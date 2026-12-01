@@ -1,6 +1,7 @@
 # pnpm 12 reads settings from this file only (the package.json "pnpm" field
-# is no longer read). Approve the two deps whose install scripts pnpm
-# blocks on cold installs — ERR_PNPM_IGNORED_BUILDS in CI deploys.
-onlyBuiltDependencies:
-  - esbuild
-  - workerd
+# is no longer read; onlyBuiltDependencies was renamed allowBuilds).
+# strictDepBuilds defaults to true — cold installs (CI) fail with
+# ERR_PNPM_IGNORED_BUILDS unless these build scripts are explicitly allowed.
+allowBuilds:
+  esbuild: true
+  workerd: true

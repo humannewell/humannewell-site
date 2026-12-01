@@ -2,7 +2,10 @@ name: Deploy
 
 # humannewell.org deploys from GitHub: build then `wrangler pages deploy`
 # to the CF Pages project (direct-upload mode; the Pages project is not
-# git-connected on the CF side). Requires repo secrets:
+# git-connected on the CF side). Wrangler is vendored as a devDependency —
+# wrangler-action@v3's internal pnpm install ignores the repo's
+# pnpm-workspace.yaml build approvals and fails cold.
+# Requires repo secrets:
 #   CLOUDFLARE_API_TOKEN  — token with Cloudflare Pages:Edit (+ D1:Edit for
 #                           the functions' D1 binding config)
 #   CLOUDFLARE_ACCOUNT_ID — the account that owns the humannewell-site project
@@ -30,8 +33,7 @@ jobs:
         run: pnpm build
 
       - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=humannewell-site
+        run: pnpm exec wrangler pages deploy dist --project-name=humannewell-site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
