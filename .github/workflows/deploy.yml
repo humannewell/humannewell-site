@@ -31,6 +31,9 @@ jobs:
 
       - name: Build
         run: pnpm build
+        env:
+          # Turnstile site key (public by design) — arms the widget on all forms.
+          PUBLIC_TURNSTILE_SITE_KEY: "0x4AAAAAAGbvXocrpcK-UnY_"
 
       - name: Deploy to Cloudflare Pages
         run: pnpm exec wrangler pages deploy dist --project-name=humannewell-site
