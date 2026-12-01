@@ -91,6 +91,7 @@ describe('POST /api/careers', () => {
 		const ntfy = fetchMock.mock.calls.find(([u]) => String(u) === NTFY_URL);
 		const body = JSON.parse((ntfy![1] as RequestInit).body as string) as { title: string; message: string };
 		expect(body.title).toBe('New application');
+		expect(body.message).toContain('engineering');
 	});
 
 	it('400s on schema violation', async () => {
