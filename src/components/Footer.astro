@@ -4,13 +4,15 @@
 // and the 7-colorway heart-dots row.
 import { colorways, rotation } from '../design/tokens';
 import NewsletterForm from './forms/NewsletterForm.astro';
+import { discordInviteUrl } from '../lib/links';
 
 const violet = colorways.violet;
 const links = [
-	{ href: '/projects', label: 'Projects' },
-	{ href: '/get-involved', label: 'Get involved' },
-	{ href: '/about', label: 'About' },
-	{ href: '/donate', label: 'Donate' },
+	{ href: '/projects', label: 'Projects', external: false },
+	{ href: '/get-involved', label: 'Get involved', external: false },
+	{ href: '/about', label: 'About', external: false },
+	{ href: '/donate', label: 'Donate', external: false },
+	{ href: discordInviteUrl, label: 'Discord', external: true },
 ];
 ---
 
@@ -26,7 +28,13 @@ const links = [
 				<h2 class="footer__heading">Explore</h2>
 				<ul class="footer__links">
 					{links.map((l) => (
-						<li><a class="footer__link" href={l.href}>{l.label}</a></li>
+						<li>
+							<a
+								class="footer__link"
+								href={l.href}
+								{...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+							>{l.label}</a>
+						</li>
 					))}
 				</ul>
 				<a class="footer__link footer__contact" href="mailto:hello@humannewell.org">hello@humannewell.org</a>

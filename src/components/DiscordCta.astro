@@ -1,0 +1,69 @@
+---
+// DiscordCta.astro - friendly "join the conversation" band. Sunset ground,
+// accent slab button with the hard-offset-shadow hover used across the site.
+import Section from './Section.astro';
+import { discordInviteUrl } from '../lib/links';
+---
+
+<Section colorway="sunset">
+	<div class="discord">
+		<h2>Join the conversation</h2>
+		<p class="discord__lede">
+			Questions, half-formed ideas, or just want to lurk? The well has a
+			Discord. Come say hi — we're friendly, and we read everything.
+		</p>
+		<a class="discord__btn" href={discordInviteUrl} target="_blank" rel="noopener noreferrer">
+			Chat with us on Discord <span aria-hidden="true">→</span>
+		</a>
+	</div>
+</Section>
+
+<style>
+	.discord {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+	}
+
+	.discord h2 {
+		margin: 0;
+	}
+
+	.discord__lede {
+		font-size: 1.125rem;
+		font-weight: 600;
+		max-width: 56ch;
+		opacity: 0.9;
+	}
+
+	.discord__btn {
+		display: inline-block;
+		margin-top: 8px;
+		padding: 16px 32px;
+		font: inherit;
+		font-size: 1.0625rem;
+		font-weight: 700;
+		text-decoration: none;
+		background: var(--cw-accent);
+		color: var(--cw-ground);
+		border: 3px solid var(--cw-ink);
+		box-shadow: 8px 8px 0 0 var(--cw-ink);
+		transition: transform 0.12s ease, box-shadow 0.12s ease;
+	}
+
+	.discord__btn:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 12px 12px 0 0 var(--cw-ink);
+	}
+
+	.discord__btn:active {
+		transform: translate(4px, 4px);
+		box-shadow: 2px 2px 0 0 var(--cw-ink);
+	}
+
+	.discord__btn:focus-visible {
+		outline: 3px solid var(--cw-ink);
+		outline-offset: 4px;
+	}
+</style>
