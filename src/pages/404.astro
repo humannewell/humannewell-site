@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import HeartMark from '../components/HeartMark.astro';
+import { colorways } from '../design/tokens';
+
+const teal = colorways.teal;
+---
+
+<BaseLayout
+	title="404 — nothing drawn from this address"
+	description="This page doesn't exist. The well is deep, but not that deep."
+	noindex
+>
+	<Header />
+	<main id="main">
+		<Section colorway="teal">
+			<div class="slab lost">
+				<HeartMark
+					heart={teal.heart}
+					accent={teal.accent}
+					ring={teal.ground}
+					paper={teal.paper}
+					size="72px"
+					class="lost__mark"
+				/>
+				<p class="kicker">404 — dry hole</p>
+				<h1 class="lost__headline">Nothing drawn from this address.</h1>
+				<p class="lost__body">
+					The page you asked for doesn't exist — maybe it moved, maybe it was never
+					dug. The well is deep, but not that deep.
+				</p>
+				<div class="lost__ctas">
+					<a class="slab-sm btn-sm btn-sm--primary" href="/">Back to the well</a>
+					<a class="slab-sm btn-sm" href="/projects">See the projects</a>
+				</div>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.kicker {
+		margin: 0 0 12px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--cw-accent);
+	}
+
+	.btn-sm {
+		display: inline-block;
+		padding: 12px 20px;
+		font-weight: 700;
+		text-decoration: none;
+		color: var(--cw-ground);
+		border-color: var(--cw-ground);
+		box-shadow: 4px 4px 0 var(--cw-ground);
+		transition:
+			transform 120ms ease,
+			box-shadow 120ms ease;
+	}
+
+	.btn-sm:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 6px 6px 0 var(--cw-ground);
+	}
+
+	.lost {
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+		border-color: var(--cw-ground);
+		box-shadow: 12px 12px 0 var(--cw-ground);
+		padding: clamp(32px, 5vw, 56px);
+		max-width: 640px;
+	}
+
+	.lost__mark {
+		margin-bottom: 20px;
+	}
+
+	.lost__headline {
+		font-size: clamp(2rem, 4vw + 0.5rem, 3.5rem);
+	}
+
+	.lost__body {
+		font-weight: 600;
+		margin-bottom: 32px;
+	}
+
+	.lost__ctas {
+		display: flex;
+		gap: 16px;
+		flex-wrap: wrap;
+	}
+
+	.btn-sm--primary {
+		background: var(--cw-heart);
+		color: var(--cw-ground);
+	}
+</style>
