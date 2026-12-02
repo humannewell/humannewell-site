@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COMMAND_NAMES, commandEmbed, allCopyJson } from './copy';
+import { discordInviteUrl } from '../../../src/lib/links';
 
 describe('discord command copy', () => {
 	it('registers exactly the seven v1 commands', () => {
@@ -53,6 +54,6 @@ describe('discord command copy', () => {
 	});
 
 	it('invite carries the permanent invite url', () => {
-		expect(commandEmbed('invite')!.description).toContain('discord.gg/jBcRxeXfPT');
+		expect(commandEmbed('invite')!.description).toContain(discordInviteUrl);
 	});
 });
