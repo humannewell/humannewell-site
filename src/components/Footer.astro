@@ -16,7 +16,6 @@ const links = [
 	{ href: '/get-involved', label: 'Get involved', external: false },
 	{ href: '/careers', label: 'Careers', external: false },
 	{ href: '/about', label: 'About', external: false },
-	{ href: '/donate', label: 'Donate', external: false },
 ];
 
 const legalLinks = [
@@ -37,15 +36,21 @@ const legalLinks = [
 					A new organization funding real technology for people. This site
 					is our open workbench — everything we build ships in public.
 				</p>
-				<a
-					class="footer__discord"
-					href={discordInviteUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<DiscordIcon size="18px" class="footer__discord-icon" />
-					<span>HumanNewell on Discord</span>
-				</a>
+				<div class="footer__chips">
+					<a
+						class="footer__chip"
+						href={discordInviteUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<DiscordIcon size="18px" class="footer__discord-icon" />
+						<span>HumanNewell on Discord</span>
+					</a>
+					<a class="footer__chip footer__chip--donate" href="/donate">
+						<span>&hearts;</span>
+						<span>Donate</span>
+					</a>
+				</div>
 			</div>
 
 			<div class="footer__col">
@@ -194,11 +199,17 @@ const legalLinks = [
 		text-decoration-thickness: 3px;
 	}
 
-	.footer__discord {
+	.footer__chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 20px;
+	}
+
+	.footer__chip {
 		display: inline-flex;
 		align-items: center;
 		gap: 10px;
-		margin-top: 20px;
 		padding: 10px 16px;
 		border: 2px solid var(--cw-ink);
 		color: inherit;
@@ -209,9 +220,13 @@ const legalLinks = [
 		max-width: 100%;
 	}
 
-	.footer__discord:hover {
+	.footer__chip:hover {
 		text-decoration: underline;
 		text-decoration-thickness: 2px;
+	}
+
+	.footer__chip--donate {
+		color: var(--cw-heart, #e0559a);
 	}
 
 	.footer__discord-icon {
