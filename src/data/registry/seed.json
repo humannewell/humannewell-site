@@ -1,0 +1,640 @@
+[
+  {
+    "slug": "kiwix-android",
+    "name": "Kiwix Android",
+    "url": "https://github.com/kiwix/kiwix-android",
+    "maintainer_org": "Kiwix (Swiss non-profit)",
+    "license": "GPL-3.0",
+    "license_annotation": null,
+    "tier": "verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "PASS",
+      "F3": "PASS",
+      "F4": "N/A"
+    },
+    "verified_badge": true,
+    "coverage": {
+      "F5": "PASS",
+      "F6": "PASS",
+      "F7": "PASS",
+      "F8": "PASS",
+      "F9": "PASS",
+      "F10": "PASS",
+      "F11": "FAIL",
+      "F12": "N/A",
+      "H1": "N/A"
+    },
+    "summary": "Offline Wikipedia/content reader for Android — the strongest repo in the pilot set and the only one failing a single criterion. Zero telemetry (verified at dependency level across all four module build files), fully offline-capable, well-documented, maintained by a non-profit. Fails only release integrity under draft scoring; the F-Droid signing pathway likely satisfies the G3 mobile re-scope on rescan.",
+    "notable_evidence": [
+      "Pilot: fails ONLY F11 — cleanest hard-gate pass in the 17-repo set (fail gradient 1→8 anchored here).",
+      "F11 re-scoped under G3: mobile alternative = APK signing-scheme check; Kiwix ships via F-Droid (independent signing) — rescan pending, raw FAIL retained.",
+      "F9 passed via org-level .github discovery (G4 canonical behavior). F2 declaration lives off-repo (kiwix.org policy) — counted per G7."
+    ],
+    "stars": 1600,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "signal-android",
+    "name": "Signal Android",
+    "url": "https://github.com/signalapp/Signal-Android",
+    "maintainer_org": "Signal Foundation (US non-profit)",
+    "license": "AGPL-3.0",
+    "license_annotation": null,
+    "tier": "verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "PASS",
+      "F3": "PASS",
+      "F4": "N/A"
+    },
+    "verified_badge": true,
+    "coverage": {
+      "F5": "FAIL",
+      "F6": "PASS",
+      "F7": "FAIL",
+      "F8": "PASS",
+      "F9": "FAIL",
+      "F10": "PASS",
+      "F11": "PASS",
+      "F12": "N/A",
+      "H1": "N/A"
+    },
+    "summary": "Gold-standard private messenger: hard gate passes cleanly (zero telemetry, no tracker SDKs, no analytics — declared and structurally verified), but it stays honest as the anti-glow case — no data export affordance and requires connectivity. F9 fails on observation (no SECURITY.md at repo or org level; Scorecard Security-Policy = 0, so G4 org-level discovery does not rescue it — the org's real security program at security@signal.org is invisible to discovery paths). F11 passes under G3: the pilot observed Signal's reproducible-builds verification tooling, which v0.1 explicitly counts as a release-integrity pathway.",
+    "notable_evidence": [
+      "Anti-glow case validated: F5 (no chat export; server cannot access messages either) and F7 (connectivity required) fail as designed — visible coverage fails, never gated.",
+      "F9 FAIL on observation: Scorecard Security-Policy 0 — G4 org-level discovery ran and found nothing; organizational security practice remains invisible to file discovery (flagged as D7/designation input).",
+      "F11 flipped under G3: reproducible-builds tooling observed by the pilot counts as the integrity pathway."
+    ],
+    "stars": 29700,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "aegis",
+    "name": "Aegis Authenticator",
+    "url": "https://github.com/beemdevelopment/Aegis",
+    "maintainer_org": "beemdevelopment / Aegis community (independent)",
+    "license": "GPL-3.0",
+    "license_annotation": null,
+    "tier": "verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "PASS",
+      "F3": "PASS",
+      "F4": "N/A"
+    },
+    "verified_badge": true,
+    "coverage": {
+      "F5": "PASS",
+      "F6": "N/A",
+      "F7": "PASS",
+      "F8": "PASS",
+      "F9": "FAIL",
+      "F10": "PASS",
+      "F11": "FAIL",
+      "F12": "N/A",
+      "H1": "N/A"
+    },
+    "summary": "Open-source 2FA authenticator with structural zero-telemetry: no INTERNET permission at the manifest level — no phone-home is possible, which G8 accepts as declaration proof without policy text. Encrypted local vault with built-in backup/export. F6 N/A under G5 (no server-side data pathway). Coverage fails: no security policy at repo or org discovery paths, and unsigned GitHub releases pending the F-Droid/APK-signing rescan.",
+    "notable_evidence": [
+      "No INTERNET permission = structural zero-telemetry — the G5/G8 rules were written directly from this repo's pilot evidence.",
+      "F6 N/A under G5 (draft scored it FAIL or vacuous-PASS — the ambiguity that motivated the rule).",
+      "F9 FAIL on observation: Scorecard Security-Policy 0 (org-level discovery also empty). F11 FAIL retained under G3: F-Droid signing pathway exists; rescan pending."
+    ],
+    "stars": 13700,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "newpipe",
+    "name": "NewPipe",
+    "url": "https://github.com/TeamNewPipe/NewPipe",
+    "maintainer_org": "Team NewPipe (independent)",
+    "license": "GPL-3.0",
+    "license_annotation": null,
+    "tier": "verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "PASS",
+      "F3": "PASS",
+      "F4": "PASS"
+    },
+    "verified_badge": true,
+    "coverage": {
+      "F5": "PASS",
+      "F6": "PASS",
+      "F7": "FAIL",
+      "F8": "PASS",
+      "F9": "FAIL",
+      "F10": "PASS",
+      "F11": "FAIL",
+      "F12": "N/A",
+      "H1": "N/A"
+    },
+    "summary": "Privacy-respecting YouTube frontend that passes the full hard gate: its crash reporting is consent-gated, first-party (self-hosted Sentry), and documented — the pilot flagged it as R2 working exactly as intended on a second repo. Export observed PASS (documented database backup/restore in Settings). Real coverage fails: core streaming requires connectivity, no security policy at discovery paths, unsigned releases pending F-Droid signing rescan.",
+    "notable_evidence": [
+      "Pilot: consent-gated crash reports with per-incident review dialog = F4 PASS — the R2 split validated on a second repo.",
+      "F5 PASS on observation: README documents Settings > Backup and Restore > Export Database (history, subscriptions, playlists) — the seed's reconstructed FAIL was contradicted.",
+      "F9 FAIL on observation (Scorecard Security-Policy 0); F7 offline fail retained (streaming is connectivity-dependent)."
+    ],
+    "stars": 41000,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "element-x-android",
+    "name": "Element X Android",
+    "url": "https://github.com/element-hq/element-x-android",
+    "maintainer_org": "Element (Matrix.org ecosystem)",
+    "license": "AGPL-3.0",
+    "license_annotation": null,
+    "tier": "verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "PASS",
+      "F3": "PASS",
+      "F4": "PASS"
+    },
+    "verified_badge": true,
+    "coverage": {
+      "F5": "FAIL",
+      "F6": "FAIL",
+      "F7": "N/A",
+      "F8": "PASS",
+      "F9": "FAIL",
+      "F10": "PASS",
+      "F11": "UNVERIFIABLE",
+      "F12": "N/A",
+      "H1": "N/A"
+    },
+    "summary": "Matrix client with consent-gated PostHog/Sentry telemetry — the pilot's R2 separation case, proving the rubric can distinguish it from Mihon's default-on Firebase. Hard gate passes on telemetry truth; coverage fails are real and observed: no documented export affordance, no data-ownership statement in the repo (the element.io privacy notice is not linked from repo docs, so G7 does not reach it), no security policy at discovery paths, release integrity unverifiable without a Scorecard run or signing check.",
+    "notable_evidence": [
+      "R2 PASS on F2–F4 (consent-gated) — kill-gate condition #2 did not fire because of this repo. Repo-level corroboration is thin: docs/analytics.md documents only the Sentry DSN opt-out for self-builds; the consent gate lives in app settings.",
+      "F6 FAIL on observation: no ownership/retention statement reachable from the repo; the element.io notice is outside G7's linked-from-repo rule.",
+      "F11 UNVERIFIABLE on observation (no public Scorecard run; Play signing needs a local check) — G3 rescan pending."
+    ],
+    "stars": 2500,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "organicmaps",
+    "name": "Organic Maps",
+    "url": "https://github.com/organicmaps/organicmaps",
+    "maintainer_org": "Organic Maps (community non-profit foundation)",
+    "license": "Apache-2.0 + ODbL (data) + per-component",
+    "license_annotation": "Multi-license PASS (G9): per-component SPDX via LICENSES/ directory, incl. ODbL for map data. GitHub SPDX field reports NOASSERTION — ScanCode-class tooling is the canonical identifier.",
+    "tier": "verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "PASS",
+      "F3": "PASS",
+      "F4": "N/A"
+    },
+    "verified_badge": true,
+    "coverage": {
+      "F5": "PASS",
+      "F6": "FAIL",
+      "F7": "PASS",
+      "F8": "PASS",
+      "F9": "FAIL",
+      "F10": "PASS",
+      "F11": "UNVERIFIABLE",
+      "F12": "N/A",
+      "H1": "N/A"
+    },
+    "summary": "Fully offline open-source maps app: zero trackers, strong export (bookmarks/tracks in KML/KMZ/GPX/GeoJSON), per-component licensing scored PASS with annotation under G9. Hard gate passes. Observed coverage fails: the privacy policy asserts no collection but contains no ownership/retention/deletion statement, and the app phones home for map downloads with no policy text covering that pathway — so G5's N/A does not apply (server-side data pathway exists). No security policy found at any probed path; no Scorecard run exists (ingestion-dark) so release integrity stays UNVERIFIABLE and documented.",
+    "notable_evidence": [
+      "F6 FAIL on observation: phones home for map downloads (server pathway) + no ownership/retention text — G5 N/A explicitly inapplicable; the seed's reconstructed N/A was contradicted.",
+      "F9 FAIL on observation: SECURITY.md absent at root/.github/docs on all branches probed; no Scorecard run to consume. Distinct from F11, which stays UNVERIFIABLE (signing needs artifact fetch).",
+      "F1 scored under G9: mixed LICENSES/ dir + ODbL data = per-component PASS with annotation (draft scored the hybrid as a fail)."
+    ],
+    "stars": 16200,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "osmand",
+    "name": "OsmAnd",
+    "url": "https://github.com/osmandapp/OsmAnd",
+    "maintainer_org": "OsmAnd (commercial team)",
+    "license": "GPL-3.0 + custom components",
+    "license_annotation": "Custom license file present on non-GPL components; GitHub SPDX NOASSERTION. PASS with annotation per v0.1 F1 rule (file present + ScanCode-identifiable; philosophy deferred to designation tier).",
+    "tier": "not_verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "FAIL",
+      "F3": "FAIL",
+      "F4": "FAIL"
+    },
+    "verified_badge": false,
+    "coverage": {
+      "F5": "PASS",
+      "F6": "FAIL",
+      "F7": "PASS",
+      "F8": "PASS",
+      "F9": "FAIL",
+      "F10": "PASS",
+      "F11": "UNVERIFIABLE",
+      "F12": "N/A",
+      "H1": "N/A"
+    },
+    "summary": "Offline maps app with a strong offline/export story that fails the hard gate on telemetry truth: the Play build embeds Firebase Analytics/Crashlytics while the F-Droid build does not, first-party map downloads send a unique tracking UUID with no setting to disable it (upstream issue #15058 — literally titled 'No setting to disable'), and none of this is declared in repo docs. G5 explicitly does not rescue it — F2>0 means F6 must be judged on policy text, which is absent repo-side. Still passes F7 (offline is the core product): a repo can be genuinely good offline software and still fail the honesty gate.",
+    "notable_evidence": [
+      "Telemetry evidence observed: Firebase in Play build vs clean F-Droid build (build divergence) + tracking UUID phone-home without opt-out (issue #15058).",
+      "F6 FAIL stands under G5: phones home (F2>0), so the N/A escape does not apply and no repo-side policy text exists.",
+      "F9 FAIL on observation (no SECURITY.md; community profile shows none); F11 UNVERIFIABLE (no Scorecard run exists) — G3 mobile signing rescan pending."
+    ],
+    "stars": 6200,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "mihon",
+    "name": "Mihon",
+    "url": "https://github.com/mihonapp/mihon",
+    "maintainer_org": "Mihon team (community fork of Tachiyomi)",
+    "license": "Apache-2.0",
+    "license_annotation": null,
+    "tier": "not_verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "FAIL",
+      "F3": "FAIL",
+      "F4": "FAIL"
+    },
+    "verified_badge": false,
+    "coverage": {
+      "F5": "PASS",
+      "F6": "FAIL",
+      "F7": "N/A",
+      "F8": "PASS",
+      "F9": "FAIL",
+      "F10": "PASS",
+      "F11": "UNVERIFIABLE",
+      "F12": "N/A",
+      "H1": "N/A"
+    },
+    "summary": "Open-source manga reader that fails the hard gate on telemetry truth: official builds ship Firebase Crashlytics default-on and undeclared (verified in app/build.gradle.kts — CrashlyticsExtension gated on Config.includeTelemetry, enabled for releases), so inventory, detection diff, and opt-out all fail. The pilot's R2 fail case — the exact mirror of Element X — and it is otherwise a good local-first app (offline downloads, local backups). The badge correctly refuses to certify it.",
+    "notable_evidence": [
+      "Firebase default-on = the confirmed R2 F3 fail case, verified at build-file level; kill-gate condition #2 (separation from Element X) did not fire.",
+      "F7 scored N/A on observation: native Android app, outside the rubric's F7 scoped slice (PWA/local-first) — offline downloads are real but the mobile slice needs a manifest-level check (G6 rescan).",
+      "F9 FAIL on observation (SECURITY.md 404, community profile none); F11 UNVERIFIABLE (no Scorecard run) — signing rescan pending."
+    ],
+    "stars": 25800,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "jitsi-meet",
+    "name": "Jitsi Meet",
+    "url": "https://github.com/jitsi/jitsi-meet",
+    "maintainer_org": "Jitsi community (8x8-backed)",
+    "license": "Apache-2.0",
+    "license_annotation": null,
+    "tier": "not_verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "FAIL",
+      "F3": "FAIL",
+      "F4": "FAIL"
+    },
+    "verified_badge": false,
+    "coverage": {
+      "F5": "FAIL",
+      "F6": "FAIL",
+      "F7": "UNVERIFIABLE",
+      "F8": "PASS",
+      "F9": "PASS",
+      "F10": "PASS",
+      "F11": "FAIL",
+      "F12": "UNVERIFIABLE",
+      "H1": "N/A"
+    },
+    "summary": "Video-conferencing stack whose in-tree analytics module (Amplitude, Google Analytics, Matomo, rtcstats handlers under react/features/analytics/) ships undeclared — a declaration-vs-detection diff failing on four signals at once, with handlers configurable by deployers only and no end-user opt-out. A reminder that mature, widely-trusted infrastructure fails telemetry honesty just as hard as consumer apps. Its security policy is real (SECURITY.md present, Scorecard Security-Policy 10) — the failures here are specific, not general decay.",
+    "notable_evidence": [
+      "Analytics module found undeclared in-tree: Amplitude/GA/Matomo/rtcstats — the pilot's densest F3 detection finding.",
+      "F9 PASS on observation (SECURITY.md present, Scorecard 10) — the seed's reconstructed FAIL was contradicted; F5/F6 FAIL on observation (no export affordance, no ownership statement).",
+      "H1 N/A with a boundary note: the local tflite virtual-background model is classical ML outside the H1 fingerprint pack — an on-device-ML trigger rule is an open rubric question."
+    ],
+    "stars": 30300,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "firefish",
+    "name": "Firefish",
+    "url": "https://codeberg.org/firefish/firefish",
+    "maintainer_org": "Firefish core team (community; governance lapsed)",
+    "license": "AGPL-3.0",
+    "license_annotation": "Frozen-tree assessment; all passes carry a dead-governance annotation (R4).",
+    "tier": "not_verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "UNVERIFIABLE",
+      "F3": "UNVERIFIABLE",
+      "F4": "N/A"
+    },
+    "verified_badge": false,
+    "coverage": {
+      "F5": "FAIL",
+      "F6": "FAIL",
+      "F7": "N/A",
+      "F8": "PASS",
+      "F9": "PASS",
+      "F10": "FAIL",
+      "F11": "UNVERIFIABLE",
+      "F12": "UNVERIFIABLE",
+      "H1": "N/A"
+    },
+    "summary": "Fediverse server whose governance died mid-pilot: the canonical GitHub org and firefish.dev are gone; the Codeberg tree is frozen (last commit 2024-12-11) with issues and PRs disabled. The hard gate FAILS because telemetry truth cannot be established on a dead host — F2/F3 are UNVERIFIABLE (declaration side verifiably absent from the 1.2KB frozen README; detection side requires the fingerprint pack plus live-deployment knowledge), and per R4 unverifiable is never scored as pass. Frozen-tree verdicts stand where observation reached: license present, F10 unambiguously FAIL (stopped maintenance, detectable from the frozen state), F5/F6 verifiably absent. Whether a governance-dead project could ever hold a verified badge remains the open designation-tier question this entry surfaces.",
+    "notable_evidence": [
+      "R4 validated in real conditions: dead forge detected and reported as its own state; the seed's mechanically-derived verified=true was corrected — an unverifiable hard gate cannot pass.",
+      "Frozen-tree passes (F1, F8, F9 — SECURITY.md exists but its firefish.dev reporting channel is dead) carry the dead-governance annotation.",
+      "F5/F6 FAIL are verifiable absences in the frozen tree; F6's earlier host-dead state was corrected to FAIL — the absence is observable even without live infrastructure."
+    ],
+    "stars": 2800,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "ollama",
+    "name": "Ollama",
+    "url": "https://github.com/ollama/ollama",
+    "maintainer_org": "Ollama, Inc.",
+    "license": "MIT",
+    "license_annotation": null,
+    "tier": "not_verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "FAIL",
+      "F3": "FAIL",
+      "F4": "FAIL"
+    },
+    "verified_badge": false,
+    "coverage": {
+      "F5": "FAIL",
+      "F6": "FAIL",
+      "F7": "PASS",
+      "F8": "PASS",
+      "F9": "PASS",
+      "F10": "PASS",
+      "F11": "UNVERIFIABLE",
+      "F12": "N/A",
+      "H1": "PASS",
+      "H2": "PASS",
+      "H3": "FAIL",
+      "H4": "FAIL"
+    },
+    "summary": "Local LLM runtime — the HITL-at-scale grading case, and a hard-gate fail on telemetry truth: the README claims 'complete privacy' while auto-updates phone home on macOS/Windows with no documented disable, and cloud-model/web-search flows transmit prompts and responses (the project's own FAQ admits processing). Neither the update phone-home nor the cloud data flows are declared as an inventory. The HITL domain still grades it seriously — AI fully disclosed (H1), override controls documented (H2: API system-message override) — but no documented interrupt path (H3, G12's exact fail shape) and capabilities without limitations (H4). 189k stars does not rescue it: popular and local-first is not telemetry-honest.",
+    "notable_evidence": [
+      "Hard gate FAIL observed: F2 ('complete privacy' claim vs undeclared auto-update + cloud flows per docs.ollama.com/faq), F3 (detection-vs-declaration diff fails), F4 (OLLAMA_NO_CLOUD covers cloud flows but update downloads have no documented disable; nothing consent-gated).",
+      "H3/H4 FAIL — 'real grading': interrupt exists universally via transport but is never named in docs (G12 wording written from this finding); limitations-only docs fail H4's both-halves rule.",
+      "F9 PASS on observation (SECURITY.md present with disclosure timelines) — seed's reconstructed FAIL contradicted. F11 UNVERIFIABLE (no Scorecard run); F12 N/A (CLI/server + native app, no independent web UI)."
+    ],
+    "stars": 188900,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "agent-gateway",
+    "name": "agent-gateway (@leverframe/mcp-bridge)",
+    "url": "https://github.com/leverframe/agent-gateway",
+    "maintainer_org": "Leverframe (Jordan Newell, solo)",
+    "license": "MIT",
+    "license_annotation": null,
+    "tier": "verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "PASS",
+      "F3": "PASS",
+      "F4": "N/A"
+    },
+    "verified_badge": true,
+    "coverage": {
+      "F5": "PASS",
+      "F6": "N/A",
+      "F7": "PASS",
+      "F8": "PASS",
+      "F9": "PASS",
+      "F10": "PASS",
+      "F11": "FAIL",
+      "F12": "UNVERIFIABLE",
+      "H1": "PASS",
+      "H2": "PASS",
+      "H3": "PASS",
+      "H4": "N/A"
+    },
+    "summary": "MCP bridge/agent-gateway infrastructure (npm @leverframe/mcp-bridge) — the popularity-independence probe (0 GitHub stars, 830 npm downloads/week) proving the rubric doesn't weight fame: it verifies on identical criteria as repos with 150k stars. HITL works on AI infrastructure: disclosure, override (documented dots kill controls, RESTART-SAFEGUARDS.md), and stop controls all pass. H4's raw pilot fail was a spec defect, not a repo defect — G11 scopes H4 to model-invoking artifacts and this gateway runs no model, so it takes N/A coverage credit. The single live coverage gap is release integrity: the npm channel exists but carries no provenance/SBOM pathway.",
+    "notable_evidence": [
+      "Popularity independence validated: 0★ repo verifies on identical criteria as 189k★ ollama (which fails).",
+      "Observation corrections: F9 PASS (SECURITY.md present — seed reconstruction was wrong); F5 PASS weak (data layout, /api/status, backup script documented); F12 UNVERIFIABLE (dashboard web UI not statically inspectable).",
+      "F6: raw pilot scored FAIL (message journal + dot state, no retention statement); G5 normalizes to N/A (F2=0, self-hosted, no server-side pathway) — the judgment seam the pilot flagged, resolved by spec. F11: npm provenance/SBOM is the concrete remediation."
+    ],
+    "stars": 0,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "wranglebot",
+    "name": "wranglebot",
+    "url": "https://github.com/leverframe/wranglebot",
+    "maintainer_org": "Leverframe (Jordan Newell, solo)",
+    "license": "MIT",
+    "license_annotation": null,
+    "tier": "verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "PASS",
+      "F3": "PASS",
+      "F4": "N/A"
+    },
+    "verified_badge": true,
+    "coverage": {
+      "F5": "PASS",
+      "F6": "N/A",
+      "F7": "PASS",
+      "F8": "PASS",
+      "F9": "PASS",
+      "F10": "PASS",
+      "F11": "FAIL",
+      "F12": "N/A",
+      "H1": "PASS",
+      "H2": "PASS",
+      "H3": "PASS",
+      "H4": "PASS"
+    },
+    "summary": "HITL-by-design guardrail tool for coding agents and the pilot's cleanest human-oversight pass: all four H criteria verified, confirming the conditional domain discriminates rather than rubber-stamps. Export is the product itself (.curt replayable records — F5 reference case). After observation corrections, the only live coverage gap is release integrity (npm/tags exist without a provenance pathway). Demonstrates a small solo repo out-grading giants on the human-agency axis.",
+    "notable_evidence": [
+      "H1–H4 all PASS — 'HITL-by-design discrimination correct' per pilot; the only repo in the set with a full HITL sweep.",
+      "Observation corrections: F9 PASS (SECURITY.md present with private-reporting email and support-window limit — seed reconstruction wrong); F5 PASS (.curt emission is the core documented feature); F7 PASS weak (deterministic local, no network model calls — offline never explicitly claimed).",
+      "F6: raw pilot FAIL (.curt records, no retention statement) normalized to N/A under G5 (F2=0, local-only emission) — same judgment seam as agent-gateway. F13 (CoC) draft fail removed under G2."
+    ],
+    "stars": 0,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "hnk-treadmill-remote",
+    "name": "HNK Treadmill Remote",
+    "url": "https://github.com/JordanNewell/hnk-treadmill-remote",
+    "maintainer_org": "Jordan Newell (solo)",
+    "license": "MIT",
+    "license_annotation": null,
+    "tier": "verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "PASS",
+      "F3": "PASS",
+      "F4": "N/A"
+    },
+    "verified_badge": true,
+    "coverage": {
+      "F5": "N/A",
+      "F6": "N/A",
+      "F7": "PASS",
+      "F8": "PASS",
+      "F9": "PASS",
+      "F10": "PASS",
+      "F11": "FAIL",
+      "F12": "N/A",
+      "H1": "N/A"
+    },
+    "summary": "Right-to-repair-flavored BLE remote + first-public protocol documentation for a consumer walking pad — proof the rubric works on hardware, not just apps and sites. Zero-telemetry by architecture ('no vendor account, no cloud, no app'), fully offline/local, strongly documented; the artifact holds no user data, so F5/F6 are N/A on observation. Its only live gap is firmware release integrity (signed-firmware/checksum pathway not documented).",
+    "notable_evidence": [
+      "Draft fails were F11+F13 only — F13 removed by G2, leaving release integrity as the single live coverage gap.",
+      "F10 PASS noted with caveat: pushed within window but only 3 commits total — the thinnest history in the set; a minimum-history floor is a possible rubric addition.",
+      "F11 re-scoped under G3: firmware release channel exists → signed-firmware/checksum pathway required; raw FAIL retained pending rescan."
+    ],
+    "stars": 0,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "interleaf",
+    "name": "Interleaf",
+    "url": "https://github.com/JordanNewell/interleaf",
+    "maintainer_org": "Jordan Newell (solo)",
+    "license": "BUSL-1.1",
+    "license_annotation": "source-available (BUSL 1.1, not OSI-approved) — PASS with annotation per R1. GitHub SPDX reports NOASSERTION; ScanCode identifies BUSL-1.1 (≤1.4.0 was GPL-3.0).",
+    "tier": "verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "PASS",
+      "F3": "PASS",
+      "F4": "N/A"
+    },
+    "verified_badge": true,
+    "coverage": {
+      "F5": "PASS",
+      "F6": "PASS",
+      "F7": "PASS",
+      "F8": "PASS",
+      "F9": "FAIL",
+      "F10": "PASS",
+      "F11": "FAIL",
+      "F12": "UNVERIFIABLE",
+      "H1": "N/A"
+    },
+    "summary": "Markdown-as-data vault messaging app with the strongest export story in the set — F5's reference implementation (mail IS plain vault notes). BUSL license scores honestly: PASS with a visible source-available annotation, philosophy deferred to the designation tier. Observed coverage fails: no SECURITY.md at repo or .github paths despite strong security content (Argon2id/AES-256-GCM documented — the file-presence proxy limit), and no signed release pathway (tags exist for BRAT install = release channel, so G3 keeps this a fail, not N/A). F12 UNVERIFIABLE: Obsidian plugin UI is outside the static web-UI tooling.",
+    "notable_evidence": [
+      "F6 PASS (weak-form) on observation: ownership documented functionally (your vault, your files) — the seed's N/A reconstruction was replaced; the relay is optional/self-hostable so G5's clean N/A doesn't apply (flagged by the pilot as the least automatable judgment in the run).",
+      "F9 FAIL kept with its pilot caveat: 'fails despite strong security content' — the file-presence proxy limit G4 only partially fixes. Report should note 'security docs present, policy file absent'.",
+      "F11 FAIL on observation (tags/BRAT = release channel exists; no verifiable signed artifacts) — the seed's N/A reconstruction was contradicted. F12 UNVERIFIABLE on observation."
+    ],
+    "stars": 0,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "jordannewell-com",
+    "name": "jordannewell.com",
+    "url": "https://github.com/JordanNewell/jordannewell-com",
+    "maintainer_org": "Jordan Newell (solo)",
+    "license": "MIT (code) + CC-BY-NC 4.0 (content)",
+    "license_annotation": "Hybrid per-component PASS with annotation per G9 (code MIT, content CC-BY-NC, brand all-rights).",
+    "tier": "not_verified",
+    "hard_gate": {
+      "F1": "PASS",
+      "F2": "FAIL",
+      "F3": "FAIL",
+      "F4": "FAIL"
+    },
+    "verified_badge": false,
+    "coverage": {
+      "F5": "PASS",
+      "F6": "PASS",
+      "F7": "N/A",
+      "F8": "PASS",
+      "F9": "PASS",
+      "F10": "PASS",
+      "F11": "N/A",
+      "F12": "PASS",
+      "H1": "N/A"
+    },
+    "summary": "The pilot's sharpest finding, aimed at the registry author's own site: the privacy policy says 'no analytics' while the live site served two Cloudflare Web Analytics beacons under different tokens — a false declaration (F2 FAIL) plus undeclared-signal detection diff (F3 FAIL), with no opt-out path existing for telemetry the policy denied having (F4 FAIL). Everything else about the repo is exemplary: export feeds (RSS/JSON/markdown mirrors/llms.txt), ownership policy with deletion path, security policy, and a verified accessibility static subset. Remediation shipped 2026-12-02 (beacons removed via PR #41, CSP tightened, CI-deployed); this entry records the raw fail until rescan, after which the hard gate should clear.",
+    "notable_evidence": [
+      "Live CF Web Analytics x2 vs 'no analytics' privacy policy — F2 scored FAIL (false declaration), resolving the seed's F2-PASS/F3-FAIL split; provenance was unknown (repo-authored vs CF auto-injection; investigation confirmed repo-authored duplicate tags with different tokens). The G10 fingerprint pack (cloudflareinsights/beacon.min.js) was added because of this find.",
+      "F5 PASS on observation (RSS 2.0, JSON Feed, per-post markdown mirrors, llms.txt, sitemap) — seed's N/A reconstruction replaced. F6 PASS on observation (policy states no personal data + explicit deletion path).",
+      "F11 N/A under G3 (site repo, CI-deployed, no release channel); F13 fail removed under G2. Remediation shipped 2026-12-02 — rescans should flip F2/F3/F4 and clear the gate."
+    ],
+    "stars": 0,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  },
+  {
+    "slug": "heynewell-site",
+    "name": "heynewell-site",
+    "url": "https://github.com/JordanNewell/heynewell-site",
+    "maintainer_org": "Jordan Newell (solo)",
+    "license": null,
+    "license_annotation": "No license file — F1 hard fail. This is the intended pilot hard-fail case.",
+    "tier": "not_verified",
+    "hard_gate": {
+      "F1": "FAIL",
+      "F2": "FAIL",
+      "F3": "FAIL",
+      "F4": "FAIL"
+    },
+    "verified_badge": false,
+    "coverage": {
+      "F5": "N/A",
+      "F6": "FAIL",
+      "F7": "N/A",
+      "F8": "FAIL",
+      "F9": "FAIL",
+      "F10": "PASS",
+      "F11": "N/A",
+      "F12": "PASS",
+      "H1": "N/A"
+    },
+    "summary": "The registry's honesty anchor: a full hard-gate failure on a Jordan-owned repo — no license file, an undeclared Cloudflare beacon on the live site, and (at scoring time) a /privacy route that served homepage markup instead of the policy because the deployment was a month stale. Documentation also failed on observation (no README; only SERVICES.md). The badge correctly refuses this repo, and the registry ships this entry to prove it fails its own author. Remediation partially shipped 2026-12-02 (beacons removed, current tree deployed, /privacy now serves the policy); the missing license still gates until one is added.",
+    "notable_evidence": [
+      "Hard fail confirmed on three independent grounds: no license (F1), undeclared CF beacon (F2/F3, G10 pack detection), /privacy serving wrong content (stale deploy + SPA fallback masking 404s).",
+      "Observation corrections: F8 FAIL (no README — SERVICES.md alone doesn't meet the docs bar; seed reconstruction said PASS); F12 PASS (static a11y subset verified in live HTML: landmarks, lang, aria — seed said UNVERIFIABLE).",
+      "Remediation shipped 2026-12-02 (current tree deployed; /privacy verified serving the policy live); F1 remains gating until a license is added. F11 N/A under G3 (site repo, no release channel)."
+    ],
+    "stars": 0,
+    "scored_date": "2026-12-02",
+    "rubric_version": "0.1",
+    "method": "manual-web-research"
+  }
+]

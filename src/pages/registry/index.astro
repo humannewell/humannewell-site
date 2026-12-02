@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Section from '../../components/Section.astro';
+import seed from '../../data/registry/seed.json';
+import { registrySchema, type RegistryEntry } from '../../data/registry/schema';
+import { STATUS_DISPLAY } from '../../data/registry/display';
+
+const entries = registrySchema.parse(seed) as RegistryEntry[];
+const sorted = [...entries].sort((a, b) => a.name.localeCompare(b.name));
+const verifiedCount = entries.filter((e) => e.verified_badge).length;
+const notVerified = entries.length - verifiedCount;
+const latestDate = entries.map((e) => e.scored_date).sort().at(-1);
+---
+
+<BaseLayout
+	title="Registry — human-tech rating"
+	description="An honest directory of open-source repositories assessed against human-tech criteria: license truth, telemetry truth, and more. Fails are published the same as passes."
+>
+	<Header />
+	<main id="main">
+		<Section colorway="original">
+			<h1>The Registry</h1>
+			<p class="lede">
+				Open-source repositories assessed against the
+				<a href="/registry/about/">human-tech rubric</a>. The only gate is truth —
+				an identified license and a telemetry inventory that matches what the
+				code actually does. Everything else is published as findings, not scored.
+			</p>
+			<p class="stats">
+				<strong>{entries.length}</strong> repositories assessed ·
+				<strong>{verifiedCount}</strong> verified ·
+				<strong>{notVerified}</strong> not verified ·
+				assessments as of <strong>{latestDate}</strong> · rubric v0.1
+			</p>
+			<p class="filter-note">
+				Showing: <span id="filter-state">all</span> —
+				<button class="filterlink" type="button" data-filter="all">all</button> ·
+				<button class="filterlink" type="button" data-filter="verified">verified</button> ·
+				<button class="filterlink" type="button" data-filter="not-verified">not verified</button>
+			</p>
+		</Section>
+
+		<Section colorway="ocean">
+			<ul class="dir" id="dir">
+				{sorted.map((e) => (
+					<li
+						class="dir-row"
+						data-status={e.verified_badge ? 'verified' : 'not-verified'}
+					>
+						<div class="dir-main">
+							<a class="dir-name" href={`/registry/${e.slug}/`}>{e.name}</a>
+							<p class="dir-summary">{e.summary.split('. ')[0]}.</p>
+						</div>
+						<div class="dir-side">
+							<span class={`stampline ${e.verified_badge ? 'stampline--verified' : 'stampline--notverified'}`}>
+								{e.verified_badge ? '✓ Verified' : '— Not verified'}
+							</span>
+							<span class="dir-meta">{e.license} · assessed {e.scored_date}</span>
+						</div>
+					</li>
+				))}
+			</ul>
+		</Section>
+
+		<Section colorway="emerald">
+			<div class="about-slab">
+				<h2>What the statuses mean</h2>
+				<p>
+					<dfn>Verified</dfn> — the hard gate (criteria F1–F4) passed: license
+					identified, telemetry inventory declared, no undeclared trackers,
+					opt-outs documented where telemetry exists.
+				</p>
+				<p>
+					<dfn>Not verified</dfn> — the hard gate did not pass. This is a normal,
+					expected state in this directory, not an error. Many entries will carry
+					it, and their failures are published in full on their pages.
+				</p>
+				<p class="noscore">
+					There is no score here — no numbers, no rankings, no leaderboards. A
+					repository either tells the truth about itself or it doesn't.
+					<a href="/registry/about/">Read the method.</a>
+				</p>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<script>
+	// Progressive enhancement only: without JS, the full directory shows.
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.filterlink');
+	const state = document.getElementById('filter-state');
+	const rows = document.querySelectorAll<HTMLElement>('.dir-row');
+	buttons.forEach((btn) =>
+		btn.addEventListener('click', () => {
+			const f = btn.dataset.filter ?? 'all';
+			rows.forEach((r) => {
+				r.style.display = f === 'all' || r.dataset.status === f ? '' : 'none';
+			});
+			if (state) state.textContent = f === 'not-verified' ? 'not verified' : f;
+		}),
+	);
+</script>
+
+<style>
+	.lede {
+		font-size: clamp(1.125rem, 1.2vw + 0.5rem, 1.5rem);
+		font-weight: 500;
+		max-width: 52ch;
+	}
+
+	.stats {
+		margin-top: 24px;
+		font-weight: 600;
+		color: var(--cw-accent);
+	}
+
+	.filter-note {
+		margin-top: 8px;
+		font-size: 0.95rem;
+	}
+
+	.filterlink {
+		font: inherit;
+		font-weight: 700;
+		background: none;
+		border: none;
+		border-bottom: 2px solid var(--cw-accent);
+		padding: 0;
+		cursor: pointer;
+		color: inherit;
+	}
+
+	.dir {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 16px;
+	}
+
+	.dir-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px 24px;
+		justify-content: space-between;
+		align-items: baseline;
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+		border: 2px solid var(--cw-ground);
+		box-shadow: 6px 6px 0 var(--cw-ground);
+		padding: 20px 24px;
+	}
+
+	.dir-name {
+		font-size: 1.35rem;
+		font-weight: 700;
+		color: var(--cw-ground);
+	}
+
+	.dir-summary {
+		margin: 4px 0 0;
+		max-width: 56ch;
+	}
+
+	.dir-side {
+		display: grid;
+		gap: 4px;
+		justify-items: end;
+	}
+
+	.stampline {
+		font-weight: 700;
+		white-space: nowrap;
+	}
+
+	.stampline--verified {
+		color: #1d5c14;
+	}
+
+	.stampline--notverified {
+		color: var(--cw-ground);
+	}
+
+	.dir-meta {
+		font-size: 0.85rem;
+		opacity: 0.85;
+	}
+
+	.about-slab {
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+		border: 2px solid var(--cw-ground);
+		box-shadow: 10px 10px 0 var(--cw-ground);
+		padding: 32px;
+		max-width: 680px;
+	}
+
+	.about-slab p {
+		margin: 0 0 16px;
+	}
+
+	.noscore {
+		font-weight: 700;
+	}
+</style>
