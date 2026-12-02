@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Section from '../../components/Section.astro';
+---
+<BaseLayout
+	title="Method — human-tech registry"
+	description="How the human-tech registry assesses repositories: the hard gate, coverage criteria, what Verified means, badge policy, and correction policy."
+>
+	<Header />
+	<main id="main">
+		<Section colorway="original">
+			<p class="kicker"><a href="/registry/">Registry</a> / method</p>
+			<h1>Method</h1>
+			<p class="lede">
+				The registry applies a published rubric to open-source repositories. The
+				only thing that gates a Verified badge is truth: an identified license and
+				a telemetry inventory that matches what the code actually does.
+				Everything else is published as findings — never scored, never ranked.
+			</p>
+		</Section>
+
+		<Section colorway="emerald">
+			<div class="slab">
+				<h2 id="hard-gate">The hard gate (F1–F4)</h2>
+				<p>
+					A repository is <strong>Verified</strong> when all four gate criteria
+					pass. Conditional criteria count as satisfied when they are genuinely
+					not applicable (documented as N/A on the entry).
+				</p>
+				<dl>
+					<div id="f1">
+						<dt>F1 — License declared</dt>
+						<dd>An SPDX-identifiable license file exists. Multi-license and
+						source-available licenses pass with an annotation; license philosophy
+						is never judged by the automated floor.</dd>
+					</div>
+					<div id="f2">
+						<dt>F2 — Telemetry inventory declared</dt>
+						<dd>Everything that phones home — analytics, crash reporting, update
+						checks, cloud flows — is enumerated in a document in the repository
+						or in a policy page it links. Zero-telemetry projects can satisfy
+						this with structural proof (no network permissions, no egress
+						dependencies) or an explicit statement.</dd>
+					</div>
+					<div id="f3">
+						<dt>F3 — No undeclared trackers</dt>
+						<dd>Detection (dependency fingerprints, shipped-artifact checks) finds
+						nothing beyond the declared inventory. The declaration is the
+						contract; this criterion enforces it.</dd>
+					</div>
+					<div id="f4">
+						<dt>F4 — Telemetry opt-out documented</dt>
+						<dd>Where telemetry exists, it is consent-gated by default and the
+						disable path is documented. Default-on, undeclared collection fails
+						the gate.</dd>
+					</div>
+				</dl>
+				<p>
+					<strong>Not verified is not an error state.</strong> Most entries carry
+					it, and their failures are published in full. The distinction this
+					system draws is narrow and honest: does the project tell the truth
+					about itself?
+				</p>
+			</div>
+		</Section>
+
+		<Section colorway="ocean">
+			<h2>Coverage criteria (F5–F12, H1–H4)</h2>
+			<p>
+				Beyond the gate, the rubric publishes findings on data export, ownership
+				statements, offline capability, documentation, security policy,
+				maintenance, release integrity, and accessibility — plus a conditional
+				domain for AI-bearing projects (disclosure, override controls,
+				stop/interrupt, capabilities &amp; limitations, aligned with EU AI Act
+				Article 14 vocabulary). These render on every entry page as findings.
+			</p>
+			<p>
+				They are <strong>never aggregated into a number</strong> — no scores, no
+				percentages, no rankings. Aggregating human-tech properties into one
+				number is how rating systems rot; this registry declines to.
+			</p>
+		</Section>
+
+		<Section colorway="sunset">
+			<div class="slab">
+				<h2>Badges</h2>
+				<p>
+					Badges are served live from humannewell.org and link back to a badge
+					page on this site. A badge is an attestation made by this registry at a
+					specific date against a specific rubric version — copies of badge
+					images stored elsewhere are not valid attestations.
+				</p>
+				<h2>Corrections &amp; removal</h2>
+				<p>
+					Maintainers can contest any finding — email
+					<a href="mailto:hello@humannewell.org">hello@humannewell.org</a>.
+					Corrections are re-assessed and the entry updated with a new date and
+					rubric version. A repository may ask to be delisted; removal is logged
+					publicly, never silent.
+				</p>
+			</div>
+		</Section>
+
+		<Section colorway="bubblegum">
+			<div class="slab">
+				<h2>Licensing</h2>
+				<p>
+					Rubric spec: CC-BY 4.0 — run your own assessments with it. Scanner and
+					code: MIT when released. Badge design: held by this program. The
+					stamp's meaning lives here, where the evidence is.
+				</p>
+				<p>
+					This registry holds itself to its own criteria: these pages carry no
+					analytics, no trackers, no third-party requests — check the network
+					tab.
+				</p>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.kicker {
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: 0.85rem;
+	}
+
+	.lede {
+		font-size: clamp(1.125rem, 1.2vw + 0.5rem, 1.5rem);
+		font-weight: 500;
+		max-width: 52ch;
+	}
+
+	.slab {
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+		border: 2px solid var(--cw-ground);
+		box-shadow: 10px 10px 0 var(--cw-ground);
+		padding: 32px;
+		max-width: 720px;
+	}
+
+	.slab h2 {
+		font-size: 1.5rem;
+	}
+
+	.slab dl div {
+		margin-bottom: 16px;
+	}
+
+	.slab dt {
+		font-weight: 700;
+	}
+
+	.slab p {
+		max-width: 62ch;
+	}
+</style>

@@ -3,6 +3,8 @@
 // HeartMark + lowercase wordmark left, nav + slab Donate button right.
 import { colorways } from '../design/tokens';
 import HeartMark from './HeartMark.astro';
+import DiscordIcon from './DiscordIcon.astro';
+import { discordInviteUrl } from '../lib/links';
 
 const cw = colorways.original;
 const sunset = colorways.sunset;
@@ -19,6 +21,15 @@ const sunset = colorways.sunset;
 			<a href="/get-involved" class="header__link">Get involved</a>
 			<a href="/careers" class="header__link">Careers</a>
 			<a href="/about" class="header__link">About</a>
+			<a
+				href={discordInviteUrl}
+				class="header__discord"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="humannewell on Discord"
+			>
+				<DiscordIcon size="22px" />
+			</a>
 			<a
 				href="/donate"
 				class="slab header__donate"
@@ -77,6 +88,19 @@ const sunset = colorways.sunset;
 
 	.header__link:hover {
 		border-bottom-color: var(--cw-accent);
+	}
+
+	.header__discord {
+		display: inline-flex;
+		align-items: center;
+		color: inherit;
+		opacity: 0.9;
+		transition: color 0.12s ease, opacity 0.12s ease;
+	}
+
+	.header__discord:hover {
+		color: var(--cw-accent, #f4b742);
+		opacity: 1;
 	}
 
 	.header__donate {

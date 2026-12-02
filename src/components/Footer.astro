@@ -1,28 +1,39 @@
 ---
-// Footer.astro - violet-ground band: newsletter mini-form (shared
-// NewsletterForm component), contact line, honest-status line, nav links,
-// and the 7-colorway heart-dots row.
+// Footer.astro - violet-ground band, businesslike grid: brand/mission,
+// newsletter mini-form (shared NewsletterForm), nav links, contact column
+// with the Discord mark. Slim colorway tick-strip and a bottom legal bar
+// replace the old floating dots row.
 import { colorways, rotation } from '../design/tokens';
 import NewsletterForm from './forms/NewsletterForm.astro';
+import HeartMark from './HeartMark.astro';
+import DiscordIcon from './DiscordIcon.astro';
 import { discordInviteUrl } from '../lib/links';
 
 const violet = colorways.violet;
 const links = [
 	{ href: '/projects', label: 'Projects', external: false },
+	{ href: '/registry', label: 'Registry', external: false },
 	{ href: '/get-involved', label: 'Get involved', external: false },
 	{ href: '/careers', label: 'Careers', external: false },
 	{ href: '/about', label: 'About', external: false },
 	{ href: '/donate', label: 'Donate', external: false },
-	{ href: discordInviteUrl, label: 'Discord', external: true },
+	{ href: '/license', label: 'License', external: false },
+	{ href: '/privacy', label: 'Privacy', external: false },
 ];
 ---
 
 <footer class="footer" style={`--cw-ground:${violet.ground};--cw-ink:${violet.ink};--ink:${violet.ink};background:${violet.ground};color:${violet.ink};`}>
 	<div class="footer__inner">
 		<div class="footer__grid">
-			<div class="footer__col">
-				<h2 class="footer__heading">Stay in the loop</h2>
-				<NewsletterForm />
+			<div class="footer__col footer__col--brand">
+				<a href="/" class="footer__brand">
+					<HeartMark heart={violet.heart} accent={violet.accent} ring={violet.ground} paper={violet.paper} size="30px" />
+					<span class="footer__wordmark">humannewell</span>
+				</a>
+				<p class="footer__mission">
+					A new organization funding real technology for people. This site
+					is our open workbench — everything we build ships in public.
+				</p>
 			</div>
 
 			<div class="footer__col">
@@ -38,26 +49,47 @@ const links = [
 						</li>
 					))}
 				</ul>
-				<a class="footer__link footer__contact" href="mailto:hello@humannewell.org">hello@humannewell.org</a>
+			</div>
+
+			<div class="footer__col">
+				<h2 class="footer__heading">Stay in the loop</h2>
+				<NewsletterForm />
+				<ul class="footer__links footer__links--contact">
+					<li>
+						<a class="footer__link" href="mailto:hello@humannewell.org">hello@humannewell.org</a>
+					</li>
+					<li>
+						<a
+							class="footer__link footer__link--discord"
+							href={discordInviteUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<DiscordIcon size="18px" class="footer__discord-icon" />
+							<span>HumanNewell on Discord</span>
+						</a>
+					</li>
+				</ul>
 			</div>
 		</div>
 
-		<div class="footer__dots" aria-hidden="true">
+		<div class="footer__ticks" aria-hidden="true">
 			{rotation.map((name) => (
-				<span class="footer__dot" style={`background:${colorways[name].heart};`}></span>
+				<span class="footer__tick" style={`background:${colorways[name].heart};`}></span>
 			))}
 		</div>
 
-		<p class="footer__status-line">
-			humannewell is a new organization. This site is our open workbench.
-		</p>
+		<div class="footer__legal">
+			<span>© 2026 humannewell</span>
+			<span class="footer__legal-note">built in the open — no 501(c)(3) yet, honest about it</span>
+		</div>
 	</div>
 </footer>
 
 <style>
 	.footer {
 		width: 100%;
-		padding: 64px 24px 48px;
+		padding: 64px 24px 32px;
 		border-top: 3px solid var(--cw-ink);
 	}
 
@@ -68,23 +100,65 @@ const links = [
 
 	.footer__grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		grid-template-columns: 1.2fr 0.8fr 1.2fr;
 		gap: 48px;
+	}
+
+	@media (max-width: 720px) {
+		.footer__grid {
+			grid-template-columns: 1fr;
+			gap: 40px;
+		}
+	}
+
+	.footer__col--brand {
+		min-width: 0;
+	}
+
+	.footer__brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.footer__wordmark {
+		font-family: var(--font-display, 'Newell', sans-serif);
+		font-size: 1.25rem;
+		letter-spacing: 0.02em;
+		text-transform: lowercase;
+	}
+
+	.footer__mission {
+		margin: 16px 0 0;
+		font-size: 0.9375rem;
+		line-height: 1.6;
+		max-width: 34ch;
+		opacity: 0.85;
 	}
 
 	.footer__heading {
 		font-family: var(--font-display, 'Newell', sans-serif);
-		font-size: 1.125rem;
+		font-size: 1.0625rem;
 		text-transform: lowercase;
+		letter-spacing: 0.02em;
 		margin: 0 0 16px;
+		padding-bottom: 8px;
+		border-bottom: 3px solid var(--cw-ink);
+		display: inline-block;
 	}
 
 	.footer__links {
 		list-style: none;
-		margin: 0 0 24px;
+		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 8px;
+		gap: 10px;
+	}
+
+	.footer__links--contact {
+		margin-top: 20px;
 	}
 
 	.footer__link {
@@ -98,26 +172,41 @@ const links = [
 		text-decoration-thickness: 3px;
 	}
 
-	.footer__contact {
-		display: inline-block;
+	.footer__link--discord {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
 	}
 
-	.footer__dots {
+	.footer__discord-icon {
+		opacity: 0.9;
+	}
+
+	.footer__ticks {
 		display: flex;
-		gap: 12px;
-		margin: 48px 0 16px;
+		gap: 6px;
+		margin: 56px 0 0;
 	}
 
-	.footer__dot {
-		width: 20px;
-		height: 20px;
-		border-radius: 9999px;
-		border: 3px solid var(--cw-ink);
+	.footer__tick {
+		width: 28px;
+		height: 6px;
 	}
 
-	.footer__status-line {
-		margin: 0;
-		font-size: 0.875rem;
-		opacity: 0.85;
+	.footer__legal {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 16px;
+		flex-wrap: wrap;
+		margin-top: 16px;
+		padding-top: 16px;
+		border-top: 1px solid color-mix(in srgb, var(--cw-ink) 35%, transparent);
+		font-size: 0.8125rem;
+		opacity: 0.8;
+	}
+
+	.footer__legal-note {
+		font-size: 0.8125rem;
 	}
 </style>
