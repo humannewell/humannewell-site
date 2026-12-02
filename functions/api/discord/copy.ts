@@ -24,6 +24,9 @@ export interface CommandEmbed {
 
 const COLOR = parseInt(colorways.emerald.heart.slice(1), 16);
 
+/** Shared embed color (emerald heart) — used by the dynamic commands too. */
+export const EMBED_COLOR = COLOR;
+
 /** Server map: drafted from the known channel structure — Peggy reviews. */
 const SERVER_MAP = [
 	'#faq — the five honest answers',
@@ -89,7 +92,12 @@ const EMBEDS: Record<string, CommandEmbed> = {
 	},
 };
 
-export const COMMAND_NAMES = Object.keys(EMBEDS) as string[];
+/**
+ * All registered slash commands. `draw` and `daily` are dynamic (random card,
+ * per-day game state) and are dispatched in interactions.ts — they have no
+ * static embed here.
+ */
+export const COMMAND_NAMES = [...Object.keys(EMBEDS), 'draw', 'daily'];
 
 export function commandEmbed(name: string): CommandEmbed | undefined {
 	return EMBEDS[name];

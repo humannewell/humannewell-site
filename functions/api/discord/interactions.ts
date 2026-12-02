@@ -12,12 +12,26 @@
  */
 import { getClientIp, type Env } from '../_lib/env';
 import { rateLimit } from '../_lib/ratelimit';
-import { commandEmbed } from './copy';
+import { drawCard } from './cards';
+import { commandEmbed, EMBED_COLOR } from './copy';
+import { dailyAnswer, dailyPrompt } from './daily';
 import { verifyInteraction } from './verify';
+
+interface DiscordUser {
+	id?: string;
+	username?: string;
+}
 
 interface InteractionPayload {
 	type?: number;
-	data?: { name?: string };
+	data?: { name?: string; custom_id?: string };
+	/** guild interactions carry member.user, DM interactions carry user */
+	member?: { user?: DiscordUser };
+	user?: DiscordUser;
+}
+
+function interactionUser(payload: InteractionPayload): DiscordUser {
+	return payload.member?.user ?? payload.user ?? {};
 }
 
 export const onRequestPost: PagesFunction<Env> = ({ request, env }) =>
@@ -53,9 +67,51 @@ export async function handleInteraction(request: Request, env: Env): Promise<Res
 	}
 
 	if (payload.type === 2 && payload.data?.name) {
-		const embed = commandEmbed(payload.data.name);
+		const { name } = payload.data;
+
+		// Dynamic commands first — /draw needs randomness, /daily reads streaks.
+		if (name === 'draw') {
+			const card = drawCard();
+			return Response.json({
+				type: 4,
+				data: {
+					embeds: [
+						{
+							title: 'A card from the well',
+							description: `**${card.line}**\n\n${card.fortune}\n\n_run /draw again any time — the well doesn’t run dry_`,
+							color: EMBED_COLOR,
+						},
+					],
+				},
+			});
+		}
+		if (name === 'daily') {
+			try {
+				return Response.json(await dailyPrompt(env.D1_DB, interactionUser(payload).id));
+			} catch (err) {
+				console.error('daily prompt failed', err);
+				return new Response('Internal error', { status: 500 });
+			}
+		}
+
+		const embed = commandEmbed(name);
 		if (embed) {
 			return Response.json({ type: 4, data: { embeds: [embed] } });
+		}
+	}
+
+	// Button presses (component interactions, type 3) — only /daily wires any.
+	if (payload.type === 3 && payload.data?.custom_id?.startsWith('daily:')) {
+		const user = interactionUser(payload);
+		if (!user.id) {
+			return new Response('Unknown interaction', { status: 400 });
+		}
+		try {
+			const res = await dailyAnswer(env.D1_DB, payload.data.custom_id, user.id, user.username ?? 'well-visitor');
+			return res ?? new Response('Unknown interaction', { status: 400 });
+		} catch (err) {
+			console.error('daily answer failed', err);
+			return new Response('Internal error', { status: 500 });
 		}
 	}
 

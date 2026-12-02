@@ -63,7 +63,7 @@ export class FakeD1 {
 			const sets = parseAssignments(setClause, args, 0);
 			const { offset, conds } = parseWhere(whereClause, args, sets.offset);
 			for (const entry of this.rows) {
-				if (entry.table !== tbl || !conds.every(([c, v]) => entry.row[c] === v)) continue;
+				if (entry.table !== tbl || !conds.every(([c, , v]) => entry.row[c] === v)) continue;
 				for (const [c, v] of sets.entries) entry.row[c] = v;
 			}
 			return;
@@ -73,7 +73,7 @@ export class FakeD1 {
 			const [, tbl, whereClause] = del;
 			const { conds } = parseWhere(whereClause, args, 0);
 			this.rows = this.rows.filter(
-				(entry) => entry.table !== tbl || !conds.every(([c, v]) => entry.row[c] === v),
+				(entry) => entry.table !== tbl || !conds.every(([c, , v]) => entry.row[c] === v),
 			);
 			return;
 		}
@@ -118,12 +118,31 @@ export class FakeD1 {
 		}
 		const m = sql.match(/SELECT (.+?) FROM (\w+) WHERE (.+)$/s);
 		if (!m) throw new Error(`FakeD1: unsupported SELECT: ${sql}`);
-		const [, cols, tbl, whereClause] = m;
+		const [, cols, tbl, whereAndOrder] = m;
+
+		// Optional ORDER BY col [ASC|DESC] [LIMIT n] tail.
+		let whereClause = whereAndOrder;
+		let order: { col: string; desc: boolean } | undefined;
+		let limit: number | undefined;
+		const om = whereClause.match(/ ORDER BY (\w+)(?: (ASC|DESC))?(?: LIMIT (\d+))?$/);
+		if (om) {
+			whereClause = whereClause.slice(0, om.index);
+			order = { col: om[1], desc: om[2] === 'DESC' };
+			if (om[3]) limit = Number(om[3]);
+		}
+
 		const { conds } = parseWhere(whereClause, args, 0);
 		const wanted = cols.split(',').map((c) => c.trim());
-		return this.rows
-			.filter((entry) => entry.table === tbl && conds.every(([c, v]) => entry.row[c] === v))
+		let results = this.rows
+			.filter((entry) => entry.table === tbl && conds.every(([c, op, v]) => compare(entry.row[c], op, v)))
 			.map((entry) => Object.fromEntries(wanted.map((c) => [c, entry.row[c]])));
+		if (order) {
+			results = [...results].sort((a, b) =>
+				order!.desc ? (b[order!.col] as number) - (a[order!.col] as number) : 0,
+			);
+		}
+		if (limit !== undefined) results = results.slice(0, limit);
+		return results;
 	}
 }
 
@@ -131,15 +150,32 @@ function parseWhere(
 	clause: string,
 	args: unknown[],
 	argOffset: number,
-): { offset: number; conds: [string, unknown][] } {
-	const conds: [string, unknown][] = [];
+): { offset: number; conds: [string, string, unknown][] } {
+	const conds: [string, string, unknown][] = [];
 	let idx = argOffset;
 	for (const part of clause.split(' AND ')) {
-		const m = part.trim().match(/^(\w+) = \?$/);
+		const m = part.trim().match(/^(\w+) (=|>|>=|<|<=) (\?|\d+)$/);
 		if (!m) throw new Error(`FakeD1: unsupported WHERE clause: ${clause}`);
-		conds.push([m[1], args[idx++]]);
+		conds.push([m[1], m[2], m[3] === '?' ? args[idx++] : Number(m[3])]);
 	}
 	return { offset: idx, conds };
+}
+
+function compare(cell: unknown, op: string, value: unknown): boolean {
+	switch (op) {
+		case '=':
+			return cell === value;
+		case '>':
+			return (cell as number) > (value as number);
+		case '>=':
+			return (cell as number) >= (value as number);
+		case '<':
+			return (cell as number) < (value as number);
+		case '<=':
+			return (cell as number) <= (value as number);
+		default:
+			throw new Error(`FakeD1: unsupported operator: ${op}`);
+	}
 }
 
 function parseAssignments(

@@ -2,12 +2,22 @@ import { describe, expect, it } from 'vitest';
 import { COMMAND_NAMES, commandEmbed, allCopyJson } from './copy';
 
 describe('discord command copy', () => {
-	it('registers exactly the five v1 commands', () => {
-		expect([...COMMAND_NAMES].sort()).toEqual(['ecoscan', 'faq', 'invite', 'pitch', 'well']);
+	it('registers exactly the seven v1 commands', () => {
+		expect([...COMMAND_NAMES].sort()).toEqual([
+			'daily',
+			'draw',
+			'ecoscan',
+			'faq',
+			'invite',
+			'pitch',
+			'well',
+		]);
 	});
 
-	it('returns an embed for every registered command and nothing else', () => {
+	it('returns an embed for every static command and nothing else', () => {
 		for (const name of COMMAND_NAMES) {
+			// draw/daily are dynamic — they build their embeds at dispatch time.
+			if (name === 'draw' || name === 'daily') continue;
 			expect(commandEmbed(name)).toBeDefined();
 		}
 		expect(commandEmbed('nonsense')).toBeUndefined();
@@ -16,6 +26,8 @@ describe('discord command copy', () => {
 
 	it('stays inside discord embed limits', () => {
 		for (const name of COMMAND_NAMES) {
+			// draw/daily are dynamic — their embeds are built at dispatch time.
+			if (name === 'draw' || name === 'daily') continue;
 			const embed = commandEmbed(name)!;
 			expect(embed.title!.length).toBeLessThanOrEqual(256);
 			expect(embed.description!.length).toBeLessThanOrEqual(4096);

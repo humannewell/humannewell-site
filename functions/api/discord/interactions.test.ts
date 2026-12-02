@@ -113,6 +113,141 @@ describe('POST /api/discord/interactions', () => {
 		expect(res.status).toBe(400);
 	});
 
+	describe('/draw', () => {
+		it('answers with a type 4 embed', async () => {
+			const res = await call(JSON.stringify({ type: 2, data: { name: 'draw' } }));
+			expect(res.status).toBe(200);
+			const payload = (await res.json()) as { type: number; data?: { embeds: { title: string }[] } };
+			expect(payload.type).toBe(4);
+			expect(payload.data?.embeds[0].title).toBe('A card from the well');
+		});
+	});
+
+	describe('/daily', () => {
+		const today = new Date().toISOString().slice(0, 10);
+
+		it('answers the prompt with three buttons and no answer reveal', async () => {
+			const res = await call(
+				JSON.stringify({ type: 2, data: { name: 'daily' }, member: { user: { id: 'u1', username: 'jordan' } } }),
+			);
+			expect(res.status).toBe(200);
+			const payload = (await res.json()) as {
+				type: number;
+				data?: { embeds: { description: string }[]; components: { components: { custom_id: string }[] }[] };
+			};
+			expect(payload.type).toBe(4);
+			const buttons = payload.data!.components[0].components;
+			expect(buttons).toHaveLength(3);
+			for (const b of buttons) {
+				expect(b.custom_id).toMatch(new RegExp(`^daily:${today}:(recycle|dropoff|trash)$`));
+			}
+			// The prompt must not leak today's answer.
+			expect(payload.data!.embeds[0].description).not.toMatch(/Correct|correct answer/i);
+		});
+
+		async function press(choice: string): Promise<{ payload: Record<string, unknown>; status: number }> {
+			const res = await call(
+				JSON.stringify({
+					type: 3,
+					data: { custom_id: `daily:${today}:${choice}` },
+					member: { user: { id: 'u1', username: 'jordan' } },
+				}),
+			);
+			return { payload: (await res.json()) as Record<string, unknown>, status: res.status };
+		}
+
+		it('records a first guess and reports the verdict + leaderboard', async () => {
+			const { payload, status } = await press('recycle');
+			expect(status).toBe(200);
+			expect((payload as { data?: { flags?: number } }).data?.flags).toBe(64); // ephemeral
+			const desc = (payload as { data?: { embeds: { description: string }[] } }).data!.embeds[0].description;
+			expect(desc).toMatch(/Streak/i);
+			const rows = db.table('daily_scores');
+			expect(rows).toHaveLength(1);
+			expect(rows[0]).toMatchObject({ user_id: 'u1', username: 'jordan', guess_total: 1, last_day: today });
+		});
+
+		it('blocks a second guess the same day', async () => {
+			await press('recycle');
+			const item = (await import('./daily-items')).dailyItem(today);
+			const wrong = item.answer === 'recycle' ? 'trash' : 'recycle';
+			const res = await call(
+				JSON.stringify({
+					type: 3,
+					data: { custom_id: `daily:${today}:${wrong}` },
+					member: { user: { id: 'u1', username: 'jordan' } },
+				}),
+			);
+			const payload = (await res.json()) as { data?: { embeds: { title: string; description: string }[] } };
+			expect(payload.data!.embeds[0].title).toMatch(/One guess a day/);
+			expect(db.table('daily_scores')).toHaveLength(1); // no new row, no overwrite
+		});
+
+		it('continues a streak on a consecutive-day correct run', async () => {
+			const { dailyItem } = await import('./daily-items');
+			const item = dailyItem(today);
+			const wrong = item.answer === 'recycle' ? 'trash' : 'recycle';
+			await press(item.answer); // today, correct → streak 1
+			// Simulate yesterday's correct play: rewind last_day + set streak.
+			const yday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+			db.nextError = null;
+			const row = db.table('daily_scores')[0];
+			row.last_day = yday;
+			row.current_streak = 1;
+			await press(item.answer);
+			expect(db.table('daily_scores')[0].current_streak).toBe(2);
+		});
+
+		it('breaks the streak on a miss after a prior correct day', async () => {
+			const { dailyItem } = await import('./daily-items');
+			const item = dailyItem(today);
+			const wrong = item.answer === 'recycle' ? 'dropoff' : 'recycle';
+			await press(item.answer);
+			// Simulate a four-day streak carried into yesterday.
+			const row = db.table('daily_scores')[0];
+			const yday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+			row.last_day = yday;
+			row.current_streak = 4;
+			row.best_streak = 4;
+			await press(wrong);
+			const after = db.table('daily_scores')[0];
+			expect(after.current_streak).toBe(0);
+			expect(after.best_streak).toBe(4); // best survives
+		});
+
+		it('answers old cards without touching the ledger', async () => {
+			const res = await call(
+				JSON.stringify({
+					type: 3,
+					data: { custom_id: `daily:2026-01-01:recycle` },
+					member: { user: { id: 'u1', username: 'jordan' } },
+				}),
+			);
+			const payload = (await res.json()) as { data?: { embeds: { title: string }[] } };
+			expect(payload.data!.embeds[0].title).toMatch(/archive/i);
+			expect(db.table('daily_scores')).toHaveLength(0);
+		});
+
+		it('returns 500 when D1 fails on a button press', async () => {
+			db.nextError = new Error('d1 down');
+			const res = await call(
+				JSON.stringify({
+					type: 3,
+					data: { custom_id: `daily:${today}:recycle` },
+					member: { user: { id: 'u1', username: 'jordan' } },
+				}),
+			);
+			expect(res.status).toBe(500);
+		});
+
+		it('rejects button presses from anonymous interactions with 400', async () => {
+			const res = await call(
+				JSON.stringify({ type: 3, data: { custom_id: `daily:${today}:recycle` } }),
+			);
+			expect(res.status).toBe(400);
+		});
+	});
+
 	it('rate limits past 30 signed command requests per window', async () => {
 		// PING short-circuits BEFORE rate limiting (Discord's probe must never
 		// be locked out), so hammer a real command body instead.
