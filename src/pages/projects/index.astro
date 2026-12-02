@@ -12,7 +12,7 @@ const previewUrl = 'https://humannewell.github.io/recycling-app/';
 
 <BaseLayout
 	title="Projects — humannewell"
-	description="The drops from the well: humannewell's active initiatives, starting with EcoScan — an app that scans everyday items and tells you how to recycle or dispose of them."
+	description="The drops from the well: EcoScan scans everyday items and tells you how to recycle them; the Human-Tech Registry assesses open-source repositories on human-tech criteria."
 >
 	<Header />
 	<main id="main">
@@ -28,7 +28,7 @@ const previewUrl = 'https://humannewell.github.io/recycling-app/';
 			</div>
 		</Section>
 
-		<!-- 2. EcoScan entry (teal) — the one real drop -->
+		<!-- 2. EcoScan entry (teal) — Drop 01 -->
 		<Section colorway="teal">
 			<div class="slab drop">
 				<p class="kicker drop__kicker">Drop 01</p>
@@ -50,7 +50,29 @@ const previewUrl = 'https://humannewell.github.io/recycling-app/';
 			</div>
 		</Section>
 
-		<!-- 3. The well fills (violet) — honest stub, dashed border -->
+		<!-- 3. Human-Tech Registry entry (sunset) — Drop 02, offset right for variety -->
+		<Section colorway="sunset">
+			<div class="slab drop drop--right">
+				<p class="kicker drop__kicker">Drop 02</p>
+				<h2 class="drop__title">Human-Tech Registry</h2>
+				<p class="drop__body">
+					An honest directory of open-source software, assessed against one
+					narrow question: does the project tell the truth about itself? An
+					identified license, a telemetry inventory that matches what the code
+					actually does. Fails are published the same as passes — no scores,
+					no rankings, ever.
+				</p>
+				<p class="drop__status">
+					<strong>live — 17 repositories assessed</strong>
+				</p>
+				<div class="drop__ctas">
+					<a class="slab-sm drop__btn" href="/registry">Open the registry &rarr;</a>
+					<a class="drop__preview" href="/registry/about/">read the method</a>
+				</div>
+			</div>
+		</Section>
+
+		<!-- 4. The well fills (violet) — honest stub, dashed border -->
 		<Section colorway="violet">
 			<p class="kicker">More drops</p>
 			<div class="stub">
@@ -99,6 +121,11 @@ const previewUrl = 'https://humannewell.github.io/recycling-app/';
 		border-color: var(--cw-ground);
 		box-shadow: 12px 12px 0 var(--cw-ground);
 		padding: clamp(32px, 5vw, 56px);
+	}
+
+	.drop--right {
+		margin-left: auto;
+		margin-right: 10%;
 	}
 
 	.drop__kicker {
@@ -179,6 +206,10 @@ const previewUrl = 'https://humannewell.github.io/recycling-app/';
 	@media (max-width: 720px) {
 		.drop {
 			margin-left: 0;
+		}
+
+		.drop--right {
+			margin-right: 0;
 		}
 
 		.stub {

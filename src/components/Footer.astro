@@ -17,8 +17,11 @@ const links = [
 	{ href: '/careers', label: 'Careers', external: false },
 	{ href: '/about', label: 'About', external: false },
 	{ href: '/donate', label: 'Donate', external: false },
-	{ href: '/license', label: 'License', external: false },
-	{ href: '/privacy', label: 'Privacy', external: false },
+];
+
+const legalLinks = [
+	{ href: '/license', label: 'License' },
+	{ href: '/privacy', label: 'Privacy' },
 ];
 ---
 
@@ -80,7 +83,12 @@ const links = [
 		</div>
 
 		<div class="footer__legal">
-			<span>© 2026 humannewell</span>
+			<span class="footer__legal-group">
+				<span>© 2026 humannewell</span>
+				{legalLinks.map((l) => (
+					<a class="footer__legal-link" href={l.href}>{l.label}</a>
+				))}
+			</span>
 			<span class="footer__legal-note">built in the open — no 501(c)(3) yet, honest about it</span>
 		</div>
 	</div>
@@ -154,7 +162,23 @@ const links = [
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 10px;
+		gap: 12px;
+	}
+
+	.footer__legal-group {
+		display: inline-flex;
+		gap: 16px;
+		align-items: baseline;
+	}
+
+	.footer__legal-link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.footer__legal-link:hover {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
 	}
 
 	.footer__links--contact {
