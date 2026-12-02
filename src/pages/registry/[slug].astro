@@ -28,9 +28,12 @@ const allKeys = Object.keys(entry.coverage) as CoverageKey[];
 const coverageKeys = allKeys.filter((k) => k[0] === 'F');
 const hitlKeys = allKeys.filter((k) => k[0] === 'H');
 
-const cell = (s: keyof typeof STATUS_DISPLAY) => {
-	const d = STATUS_DISPLAY[s];
-	return { word: d.word, glyph: d.glyph, cls: `status--${s.replace(/[^A-Za-z]/g, '').toLowerCase()}` };
+const cell = (s: keyof typeof STATUS_DISPLAY | undefined) => {
+	// Coverage is a Partial record; every key from Object.keys has a value,
+	// but TS can't know that. An undefined cell renders as Unknown, never guessed.
+	const d = (s && STATUS_DISPLAY[s]) ?? { word: 'Unknown', glyph: '?' };
+	const key = s ?? 'UNKNOWN';
+	return { word: d.word, glyph: d.glyph, cls: `status--${key.replace(/[^A-Za-z]/g, '').toLowerCase()}` };
 };
 ---
 
