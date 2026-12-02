@@ -30,12 +30,12 @@ const sunset = colorways.sunset;
 			>
 				<DiscordIcon size="22px" />
 			</a>
-			<a
-				href="/donate"
-				class="slab header__donate"
-				style={`background:${sunset.accent};color:${sunset.ground};`}
-			>Donate</a>
 		</nav>
+		<a
+			href="/donate"
+			class="slab header__donate"
+			style={`background:${sunset.accent};color:${sunset.ground};`}
+		>Donate</a>
 	</div>
 </header>
 
@@ -43,6 +43,9 @@ const sunset = colorways.sunset;
 	.header {
 		width: 100%;
 		border-bottom: 3px solid var(--cw-ink);
+		/* keep decorative absolutes (hero sticker) from ever escaping over the bar */
+		position: relative;
+		z-index: 10;
 	}
 
 	.header__inner {
@@ -115,5 +118,41 @@ const sunset = colorways.sunset;
 	.header__donate:hover {
 		transform: translate(-2px, -2px);
 		box-shadow: 10px 10px 0 0 var(--cw-ink);
+	}
+
+	/* Mobile: brand + Donate share row 1, links get their own compact row 2.
+	   Keeps the header ~2 rows instead of 3 ragged ones at 390px. */
+	@media (max-width: 720px) {
+		.header__inner {
+			padding: 12px 16px;
+			row-gap: 10px;
+		}
+
+		.header__brand {
+			order: 1;
+		}
+
+		.header__donate {
+			order: 2;
+			margin-left: auto;
+			padding: 8px 18px;
+			font-size: 0.9375rem;
+		}
+
+		.header__nav {
+			order: 3;
+			flex-basis: 100%;
+			justify-content: space-between;
+			gap: 8px 20px;
+		}
+
+		.header__link {
+			font-size: 0.9375rem;
+		}
+
+		.header__donate:hover {
+			transform: none;
+			box-shadow: 4px 4px 0 0 var(--cw-ink);
+		}
 	}
 </style>
