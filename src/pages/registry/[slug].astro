@@ -23,10 +23,10 @@ export function getStaticPaths() {
 const { entry } = Astro.props as { entry: RegistryEntry };
 const stamp = stampFor(entry);
 const failedGate = gateFailedOn(entry);
-const coverageKeys = Object.keys(entry.coverage)
-	.filter((k) => !HARD_GATE_KEYS.includes(k as (typeof HARD_GATE_KEYS)[number]))
-	.filter((k) => !k.startsWith('H'));
-const hitlKeys = Object.keys(entry.coverage).filter((k) => k.startsWith('H'));
+type CoverageKey = keyof RegistryEntry['coverage'];
+const allKeys = Object.keys(entry.coverage) as CoverageKey[];
+const coverageKeys = allKeys.filter((k) => k[0] === 'F');
+const hitlKeys = allKeys.filter((k) => k[0] === 'H');
 
 const cell = (s: keyof typeof STATUS_DISPLAY) => {
 	const d = STATUS_DISPLAY[s];
