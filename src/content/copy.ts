@@ -27,6 +27,9 @@ export const siteMeta = {
 	aboutTitle: 'About — humannewell',
 	aboutDescription:
 		'Who humannewell is, what we do, and what we honestly do not do yet.',
+	licenseTitle: 'License — humannewell',
+	licenseDescription:
+		'humannewell ships under BUSL 1.1 — source-available, not open source yet. What you can do, what you can’t yet, and when it goes MIT.',
 } as const;
 
 export const home = {
@@ -125,5 +128,45 @@ export const about = {
 		body: 'Questions, ideas, or a strange & worthy pitch of your own — the inbox is open.',
 		email: 'hello@humannewell.org',
 		cta: { label: 'Dig in →', href: '/get-involved' } satisfies CtaLink,
+	},
+} as const;
+
+export const license = {
+	lede: 'Everything we ship lives in public at github.com/humannewell. The license is Business Source License 1.1 — source-available, not open source yet. Here is exactly what that means, no fine-print surprises.',
+
+	can: {
+		kicker: 'What you can do',
+		items: [
+			'Use the code in production for anything noncommercial — charities, schools, research, government: explicitly granted.',
+			'Copy it, modify it, redistribute it.',
+			'Learn from it, fork it, build on it.',
+		],
+	},
+
+	cant: {
+		kicker: 'What you can’t do yet',
+		items: [
+			'Use it commercially — that takes a separate written license from us.',
+			'Call it open source — BUSL 1.1 isn’t OSI-approved, and we won’t pretend otherwise.',
+		],
+	},
+
+	fineprint: {
+		kicker: 'The fine print',
+		paragraphs: [
+			'Licensor: Jordan Newell. The licensed work is the humannewell-site source code, documentation, and bundled assets.',
+			'The Change Date is December 2, 2030 — or four years after each version’s first public release, whichever comes first. On that date the code goes MIT, for real and forever. Each version’s clock runs separately.',
+			'Need a commercial license sooner, or an exception? Ask. We say yes to anything that fits the mission.',
+		],
+	},
+
+	contact: {
+		headline: 'License questions',
+		body: 'Commercial use, an exception, or a plain-language walkthrough — email us. Humans read this inbox.',
+		email: 'hello@humannewell.org',
+		cta: {
+			label: 'Read the full license →',
+			href: 'https://github.com/humannewell/humannewell-site/blob/main/LICENSE',
+		} satisfies CtaLink,
 	},
 } as const;
