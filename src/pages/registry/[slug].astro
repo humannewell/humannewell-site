@@ -1,0 +1,331 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Section from '../../components/Section.astro';
+import seed from '../../data/registry/seed.json';
+import { entrySchema, type RegistryEntry } from '../../data/registry/schema';
+import {
+	CRITERION_NAMES,
+	HARD_GATE_KEYS,
+	STATUS_DISPLAY,
+	stampFor,
+	gateFailedOn,
+} from '../../data/registry/display';
+
+export function getStaticPaths() {
+	return (seed as unknown[]).map((e) => {
+		const entry = entrySchema.parse(e) as RegistryEntry;
+		return { params: { slug: entry.slug }, props: { entry } };
+	});
+}
+
+const { entry } = Astro.props as { entry: RegistryEntry };
+const stamp = stampFor(entry);
+const failedGate = gateFailedOn(entry);
+const coverageKeys = Object.keys(entry.coverage)
+	.filter((k) => !HARD_GATE_KEYS.includes(k as (typeof HARD_GATE_KEYS)[number]))
+	.filter((k) => !k.startsWith('H'));
+const hitlKeys = Object.keys(entry.coverage).filter((k) => k.startsWith('H'));
+
+const cell = (s: keyof typeof STATUS_DISPLAY) => {
+	const d = STATUS_DISPLAY[s];
+	return { word: d.word, glyph: d.glyph, cls: `status--${s.replace(/[^A-Za-z]/g, '').toLowerCase()}` };
+};
+---
+
+<BaseLayout
+	title={`${entry.name} — human-tech registry`}
+	description={`${entry.name} assessed against the human-tech rubric: ${stamp.label.toLowerCase()} — ${stamp.detail}`}
+>
+	<Header />
+	<main id="main">
+		<Section colorway="original">
+			<p class="kicker"><a href="/registry/">Registry</a> / assessment</p>
+			<h1>{entry.name}</h1>
+			<p class={`stamp ${stamp.className}`}>
+				<strong>{stamp.label}</strong> — {stamp.detail}
+				{!entry.verified_badge && failedGate.length > 0 && (
+					<span class="stamp-why">Gate criteria not met: {failedGate.join(', ')}.</span>
+				)}
+				<a href="/registry/about/#hard-gate">What this means</a>
+			</p>
+			<p class="summary">{entry.summary}</p>
+		</Section>
+
+		<Section colorway="sunset">
+			<div class="slab">
+				<h2>Notable evidence</h2>
+				<ul>
+					{entry.notable_evidence.map((n) => <li>{n}</li>)}
+				</ul>
+			</div>
+		</Section>
+
+		<Section colorway="ocean">
+			<h2>Hard gate — F1–F4</h2>
+			<p class="table-note">
+				These four criteria are the Verified gate: license truth and telemetry
+				truth. They render identically for verified and unverified repos.
+			</p>
+			<table>
+				<caption class="sr-only">
+					Hard gate criteria F1 through F4 for {entry.name}
+				</caption>
+				<thead>
+					<tr><th scope="col">Criterion</th><th scope="col">Result</th></tr>
+				</thead>
+				<tbody>
+					{HARD_GATE_KEYS.map((k) => {
+						const s = entry.hard_gate[k];
+						const c = cell(s);
+						return (
+							<tr>
+								<th scope="row">
+									{k} · <a href={`/registry/about/#${k.toLowerCase()}`}>{CRITERION_NAMES[k]}</a>
+								</th>
+								<td class={c.cls}>{c.glyph} {c.word}</td>
+							</tr>
+						);
+					})}
+				</tbody>
+			</table>
+
+			<h2>Coverage — informational, not gated</h2>
+			<p class="table-note">
+				These criteria are published as findings. They are never aggregated into
+				a number and do not affect the Verified gate.
+			</p>
+			<table>
+				<caption class="sr-only">
+					Coverage criteria for {entry.name} — informational, not part of the Verified gate
+				</caption>
+				<thead>
+					<tr><th scope="col">Criterion</th><th scope="col">Result</th></tr>
+				</thead>
+				<tbody>
+					{coverageKeys.map((k) => {
+						const s = entry.coverage[k];
+						const c = cell(s);
+						return (
+							<tr>
+								<th scope="row">
+									{k} · <a href={`/registry/about/#${k.toLowerCase()}`}>{CRITERION_NAMES[k]}</a>
+								</th>
+								<td class={c.cls}>{c.glyph} {c.word}</td>
+							</tr>
+						);
+					})}
+				</tbody>
+			</table>
+
+			{hitlKeys.length > 0 && (
+				<>
+					<h2>AI human-oversight criteria</h2>
+					<table>
+						<caption class="sr-only">
+							Human Agency &amp; Oversight criteria for {entry.name}
+						</caption>
+						<thead>
+							<tr><th scope="col">Criterion</th><th scope="col">Result</th></tr>
+						</thead>
+						<tbody>
+							{hitlKeys.map((k) => {
+								const s = entry.coverage[k];
+								const c = cell(s);
+								return (
+									<tr>
+										<th scope="row">
+											{k} · <a href={`/registry/about/#${k.toLowerCase()}`}>{CRITERION_NAMES[k]}</a>
+										</th>
+										<td class={c.cls}>{c.glyph} {c.word}</td>
+									</tr>
+								);
+							})}
+						</tbody>
+					</table>
+				</>
+			)}
+		</Section>
+
+		<Section colorway="original">
+			<div class="slab facts">
+				<h2>Repository facts</h2>
+				<dl>
+					<div><dt>Repository</dt><dd><a href={entry.url}>{entry.url}</a></dd></div>
+					<div><dt>Maintainer</dt><dd>{entry.maintainer_org}</dd></div>
+					<div>
+						<dt>License</dt>
+						<dd>
+							{entry.license ?? 'none'}
+							{entry.license_annotation && (
+								<span class="annotation"> — {entry.license_annotation}</span>
+							)}
+						</dd>
+					</div>
+					<div><dt>Stars</dt><dd>{entry.stars.toLocaleString('en-US')} <span class="annotation">(context only — popularity is not a criterion)</span></dd></div>
+				</dl>
+				<h2>Badge</h2>
+				<p class="badge-row">
+					<img
+						src={`/badges/${entry.slug}.svg`}
+						alt={`Human-Tech Registry: ${stamp.label} — ${stamp.detail}`}
+						width="196"
+						height="20"
+					/>
+					<span class="annotation">
+						Served live from humannewell.org — copies of badge images are not valid
+						attestations. <a href={`/registry/badge/${entry.slug}/`}>Badge page.</a>
+					</span>
+				</p>
+			</div>
+			<p class="provenance">
+				Assessed {entry.scored_date} · rubric v{entry.rubric_version} ·{' '}
+				{entry.method.replace(/-/g, ' ')} · registry data CC-BY 4.0 ·{' '}
+				<a href="mailto:hello@humannewell.org">report a correction</a>
+			</p>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.kicker {
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: 0.85rem;
+	}
+
+	.stamp {
+		display: inline-block;
+		border: 2px solid var(--cw-ground);
+		box-shadow: 6px 6px 0 var(--cw-ground);
+		padding: 16px 24px;
+		font-weight: 600;
+		max-width: 640px;
+	}
+
+	.stamp--verified {
+		background: var(--cw-paper);
+		color: #1d5c14;
+	}
+
+	.stamp--notverified {
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+	}
+
+	.stamp-why {
+		display: block;
+		margin-top: 8px;
+		font-weight: 400;
+	}
+
+	.stamp a {
+		display: inline-block;
+		margin-left: 8px;
+	}
+
+	.summary {
+		margin-top: 24px;
+		max-width: 60ch;
+		font-size: 1.125rem;
+		font-weight: 500;
+	}
+
+	.table-note {
+		max-width: 60ch;
+		font-size: 0.95rem;
+	}
+
+	table {
+		border-collapse: collapse;
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+		border: 2px solid var(--cw-ground);
+		box-shadow: 8px 8px 0 var(--cw-ground);
+		max-width: 680px;
+		margin-bottom: 32px;
+	}
+
+	th,
+	td {
+		text-align: left;
+		padding: 12px 16px;
+		border-bottom: 1px solid color-mix(in srgb, var(--cw-ground) 25%, transparent);
+	}
+
+	thead th {
+		font-weight: 700;
+		text-transform: uppercase;
+		font-size: 0.8rem;
+		letter-spacing: 0.06em;
+	}
+
+	tbody th {
+		font-weight: 600;
+	}
+
+	/* Status: text + glyph carry the meaning; color is supplementary. */
+	.status--pass {
+		color: #1d5c14;
+		font-weight: 700;
+	}
+
+	.status--fail {
+		color: #8a3b12;
+		font-weight: 700;
+	}
+
+	.status--na,
+	.status--unverifiable {
+		color: var(--cw-ground);
+		font-weight: 600;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+
+	.facts {
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+		border: 2px solid var(--cw-ground);
+		box-shadow: 10px 10px 0 var(--cw-ground);
+		padding: 32px;
+		max-width: 680px;
+	}
+
+	.facts dl div {
+		display: grid;
+		grid-template-columns: 120px 1fr;
+		gap: 12px;
+		margin-bottom: 8px;
+	}
+
+	.facts dt {
+		font-weight: 700;
+	}
+
+	.annotation {
+		opacity: 0.8;
+		font-size: 0.9rem;
+	}
+
+	.badge-row {
+		display: grid;
+		gap: 8px;
+	}
+
+	.provenance {
+		margin-top: 24px;
+		font-size: 0.9rem;
+		opacity: 0.85;
+	}
+</style>

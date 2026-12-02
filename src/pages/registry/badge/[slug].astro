@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import Section from '../../../components/Section.astro';
+import seed from '../../../data/registry/seed.json';
+import { entrySchema, type RegistryEntry } from '../../../data/registry/schema';
+import { HARD_GATE_KEYS, CRITERION_NAMES, STATUS_DISPLAY, stampFor, gateFailedOn } from '../../../data/registry/display';
+
+export function getStaticPaths() {
+	return (seed as unknown[]).map((e) => {
+		const entry = entrySchema.parse(e) as RegistryEntry;
+		return { params: { slug: entry.slug }, props: { entry } };
+	});
+}
+
+const { entry } = Astro.props as { entry: RegistryEntry };
+const stamp = stampFor(entry);
+const failedGate = gateFailedOn(entry);
+---
+
+<BaseLayout
+	title={`${entry.name} — badge`}
+	description={`Human-Tech Registry badge for ${entry.name}: ${stamp.label}.`}
+>
+	<Header />
+	<main id="main">
+		<Section colorway="original">
+			<p class="kicker"><a href={`/registry/${entry.slug}/`}>← {entry.name}</a></p>
+			<h1>Badge</h1>
+			<p class={`stamp ${stamp.className}`}>
+				<strong>{stamp.label}</strong> — {stamp.detail}
+				{!entry.verified_badge && failedGate.length > 0 && (
+					<span class="stamp-why">Gate criteria not met: {failedGate.join(', ')}.</span>
+				)}
+			</p>
+			<p class="usage">Markdown for your README:</p>
+			<pre><code>{`[![human-tech: ${stamp.label}](https://humannewell.org/badges/${entry.slug}.svg)](https://humannewell.org/registry/badge/${entry.slug}/)`}</code></pre>
+			<p class="note">
+				This page is the attestation's ground truth. Badge images copied into a
+				repository are not valid attestations — the live badge reflects the
+				current assessment. Assessed {entry.scored_date} · rubric v{entry.rubric_version}.
+			</p>
+			<table>
+				<caption class="sr-only">Hard gate status for {entry.name}</caption>
+				<thead>
+					<tr><th scope="col">Criterion</th><th scope="col">Result</th></tr>
+				</thead>
+				<tbody>
+					{HARD_GATE_KEYS.map((k) => {
+						const d = STATUS_DISPLAY[entry.hard_gate[k]];
+						return (
+							<tr>
+								<th scope="row">{k} · {CRITERION_NAMES[k]}</th>
+								<td>{d.glyph} {d.word}</td>
+							</tr>
+						);
+					})}
+				</tbody>
+			</table>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.kicker {
+		font-weight: 700;
+		font-size: 0.9rem;
+	}
+
+	.stamp {
+		display: inline-block;
+		border: 2px solid var(--cw-ground);
+		box-shadow: 6px 6px 0 var(--cw-ground);
+		padding: 16px 24px;
+		font-weight: 600;
+		max-width: 640px;
+	}
+
+	.stamp--verified { background: var(--cw-paper); color: #1d5c14; }
+	.stamp--notverified { background: var(--cw-paper); color: var(--cw-ground); }
+
+	.stamp-why { display: block; margin-top: 8px; font-weight: 400; }
+
+	.usage { margin-top: 24px; font-weight: 700; }
+
+	pre {
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+		border: 2px solid var(--cw-ground);
+		padding: 16px;
+		overflow-x: auto;
+		max-width: 720px;
+	}
+
+	.note { max-width: 60ch; }
+
+	table {
+		border-collapse: collapse;
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+		border: 2px solid var(--cw-ground);
+		margin-top: 24px;
+	}
+
+	th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid color-mix(in srgb, var(--cw-ground) 25%, transparent); }
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+</style>
