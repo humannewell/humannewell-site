@@ -52,8 +52,10 @@ function svg(label: string, message: string, color: string): string {
 </svg>`;
 }
 
-export const onRequestGet: PagesFunction<{ slug: string }> = ({ params }) => {
-	const { message, color } = badgeFor(params.slug);
+export const onRequestGet: PagesFunction<{ slug: string | string[] }> = ({ params }) => {
+	const raw = params.slug;
+	const slug = Array.isArray(raw) ? raw[0] : raw;
+	const { message, color } = badgeFor(slug);
 	return new Response(svg('human-tech', message, color), {
 		headers: { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'max-age=300' },
 	});
