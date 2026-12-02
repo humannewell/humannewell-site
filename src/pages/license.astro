@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import { license, siteMeta } from '../content/copy';
+
+const { lede, can, cant, fineprint, contact } = license;
+---
+
+<BaseLayout title={siteMeta.licenseTitle} description={siteMeta.licenseDescription}>
+	<Header />
+	<main id="main">
+		<!-- Intro (original) -->
+		<Section colorway="original">
+			<h1>License</h1>
+			<p class="lede">{lede}</p>
+		</Section>
+
+		<!-- Can / can't yet (sunset) — two offset slabs, deliberately unequal -->
+		<Section colorway="sunset">
+			<div class="slab can-slab">
+				<h2 class="slab-title">{can.kicker}</h2>
+				<ul class="slab-list">
+					{can.items.map((item) => <li>{item}</li>)}
+				</ul>
+			</div>
+			<div class="slab cant-slab">
+				<h2 class="slab-title">{cant.kicker}</h2>
+				<ul class="slab-list">
+					{cant.items.map((item) => <li>{item}</li>)}
+				</ul>
+			</div>
+		</Section>
+
+		<!-- Fine print (ocean) — accented rule, like the story block -->
+		<Section colorway="ocean">
+			<p class="kicker">{fineprint.kicker}</p>
+			<div class="fineprint">
+				{fineprint.paragraphs.map((p) => <p class="fineprint__p">{p}</p>)}
+			</div>
+		</Section>
+
+		<!-- Contact CTA (bubblegum) -->
+		<Section colorway="bubblegum">
+			<div class="slab contact">
+				<h2 class="contact__headline">{contact.headline}</h2>
+				<p class="contact__body">{contact.body}</p>
+				<div class="contact__ctas">
+					<a
+						class="slab contact__btn"
+						href={contact.cta.href}
+						target="_blank"
+						rel="noopener noreferrer"
+					>{contact.cta.label}</a>
+					<a class="contact__email" href={`mailto:${contact.email}`}>{contact.email}</a>
+				</div>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.kicker {
+		margin: 0 0 24px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--cw-accent);
+	}
+
+	/* ---------- intro ---------- */
+	.lede {
+		font-size: clamp(1.25rem, 1.5vw + 0.5rem, 1.75rem);
+		font-weight: 500;
+		max-width: 46ch;
+	}
+
+	/* ---------- fine print ---------- */
+	.fineprint {
+		max-width: 640px;
+		margin-left: 8%;
+		border-left: 6px solid var(--cw-accent);
+		padding-left: clamp(20px, 4vw, 40px);
+	}
+
+	.fineprint__p {
+		font-size: clamp(1.0625rem, 0.5vw + 1rem, 1.25rem);
+	}
+
+	@media (max-width: 720px) {
+		.fineprint {
+			margin-left: 0;
+		}
+	}
+
+	/* ---------- can / can't slabs ---------- */
+	.can-slab,
+	.cant-slab {
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+		border-color: var(--cw-ground);
+		box-shadow: 10px 10px 0 var(--cw-ground);
+		padding: 32px;
+	}
+
+	.can-slab {
+		max-width: 620px;
+	}
+
+	.cant-slab {
+		max-width: 540px;
+		margin-left: auto;
+		margin-top: 40px;
+	}
+
+	@media (max-width: 720px) {
+		.cant-slab {
+			margin-left: 0;
+		}
+	}
+
+	.slab-title {
+		margin: 0 0 16px;
+		font-size: clamp(1.375rem, 2vw, 1.875rem);
+	}
+
+	.slab-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: 12px;
+	}
+
+	.slab-list li {
+		padding-left: 20px;
+		position: relative;
+		font-weight: 600;
+	}
+
+	.slab-list li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 0.45em;
+		width: 10px;
+		height: 10px;
+		background: var(--cw-heart, var(--cw-ground));
+	}
+
+	/* ---------- contact ---------- */
+	.contact {
+		max-width: 620px;
+		padding: 40px;
+	}
+
+	.contact__headline {
+		font-size: clamp(2rem, 4vw, 3.25rem);
+		margin: 0 0 16px;
+	}
+
+	.contact__body {
+		font-size: 1.0625rem;
+		font-weight: 600;
+		max-width: 44ch;
+	}
+
+	.contact__ctas {
+		display: flex;
+		align-items: center;
+		gap: 20px;
+		flex-wrap: wrap;
+		margin-top: 24px;
+	}
+
+	.contact__btn {
+		display: inline-block;
+		padding: 14px 28px;
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.contact__btn:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: 10px 10px 0 0 var(--cw-ink);
+	}
+
+	.contact__email {
+		color: inherit;
+		font-weight: 700;
+	}
+
+	.contact__email:hover {
+		text-decoration: underline;
+		text-decoration-thickness: 3px;
+	}
+</style>

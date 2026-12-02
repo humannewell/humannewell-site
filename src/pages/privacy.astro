@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import { siteMeta } from '../content/copy';
+
+const effective = 'December 2, 2026';
+---
+
+<BaseLayout title="Privacy" description="What humannewell.org collects, what it never collects, and how to get your data deleted.">
+	<Header />
+	<main id="main">
+		<Section colorway="original">
+			<h1>Privacy</h1>
+			<p class="lede">
+				We collect as little as the site can run on, we sell nothing, and we run no
+				analytics. This page says exactly what that means. Effective {effective}.
+			</p>
+		</Section>
+
+		<Section colorway="emerald">
+			<h2>What we collect</h2>
+			<div class="collect">
+				<div class="row">
+					<h3>Newsletter</h3>
+					<p>
+						Your email address, for the newsletter only. Sign-up is double opt-in: you
+						get a confirmation email, and nothing is stored as a subscription until you
+						click it. Confirmation links are single-use and expire.
+					</p>
+				</div>
+				<div class="row">
+					<h3>Contact, applications, and intake forms</h3>
+					<p>
+						What you type into the form: your message, your reply-to address, and any
+						details you choose to include in an application or project intake.
+					</p>
+				</div>
+				<div class="row">
+					<h3>Donations</h3>
+					<p>
+						Donation records. Payment details are handled by our payment processor
+						(Stripe) — card numbers never touch our servers.
+					</p>
+				</div>
+				<div class="row">
+					<h3>Technical logs</h3>
+					<p>
+						IP addresses, used for rate limiting and abuse protection only. Form
+						submissions pass a Cloudflare Turnstile bot check — an invisible challenge,
+						not a tracker.
+					</p>
+				</div>
+			</div>
+		</Section>
+
+		<Section colorway="ocean">
+			<h2>What we never collect</h2>
+			<ul class="never">
+				<li>No analytics. No Cloudflare Web Analytics, no PostHog, no Google Analytics, nothing.</li>
+				<li>No advertising, no ad networks, no tracking pixels.</li>
+				<li>No cookies for tracking. No fingerprinting. No cross-site following.</li>
+				<li>We don't sell, rent, or share your data. There is no data to sell.</li>
+			</ul>
+		</Section>
+
+		<Section colorway="sunset">
+			<h2>Where your data lives</h2>
+			<p class="where">
+				This site runs on Cloudflare Pages, Workers, and D1 (Cloudflare's database) —
+				subscriber, contact, application, and donation records are stored there.
+				Newsletter email is sent from our own self-hosted Mailcow mail server.
+				Payments go through Stripe.
+			</p>
+		</Section>
+
+		<Section colorway="bubblegum">
+			<div class="slab controls">
+				<h2 class="controls__headline">Your controls</h2>
+				<p class="controls__body">
+					To unsubscribe, reply to any newsletter email or write to us — removal is
+					manual because the list is small and a human handles it. To have anything
+					else deleted (contact messages, applications, subscription records), email
+					the same address and we'll take care of it.
+				</p>
+				<a class="controls__email" href="mailto:hello@humannewell.org">hello@humannewell.org</a>
+			</div>
+		</Section>
+	</main>
+	<Footer />
+</BaseLayout>
+
+<style>
+	.lede {
+		font-size: clamp(1.25rem, 1.5vw + 0.5rem, 1.75rem);
+		font-weight: 500;
+		max-width: 46ch;
+	}
+
+	.collect {
+		display: grid;
+		gap: 24px;
+		max-width: 640px;
+	}
+
+	.row h3 {
+		margin: 0 0 8px;
+		font-size: 1.25rem;
+	}
+
+	.row p {
+		margin: 0;
+		font-weight: 500;
+	}
+
+	.never {
+		margin: 0;
+		padding: 0 0 0 20px;
+		display: grid;
+		gap: 12px;
+		max-width: 640px;
+		font-weight: 600;
+	}
+
+	.where {
+		max-width: 640px;
+		font-weight: 500;
+		border-left: 6px solid var(--cw-accent);
+		padding-left: clamp(20px, 4vw, 40px);
+	}
+
+	@media (max-width: 720px) {
+		.where {
+			margin-left: 0;
+		}
+	}
+
+	.controls {
+		background: var(--cw-paper);
+		color: var(--cw-ground);
+		border-color: var(--cw-ground);
+		box-shadow: 12px 12px 0 var(--cw-ground);
+		padding: clamp(32px, 5vw, 56px);
+		max-width: 640px;
+	}
+
+	.controls__headline {
+		font-size: clamp(2.25rem, 4vw, 3.5rem);
+	}
+
+	.controls__body {
+		font-weight: 600;
+		margin-bottom: 24px;
+	}
+
+	.controls__email {
+		font-weight: 700;
+		text-decoration-thickness: 3px;
+	}
+</style>
