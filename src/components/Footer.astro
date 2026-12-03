@@ -29,7 +29,7 @@ const legalLinks = [
 ];
 ---
 
-<footer class="footer" style={`--cw-ground:${violet.ground};--cw-ink:${violet.ink};--ink:${violet.ink};background:${violet.ground};color:${violet.ink};`}>
+<footer class="footer" style={`--cw-ground:${violet.ground};--cw-ink:${violet.ink};--ink:${violet.ink};--cw-heart:${violet.heart};--cw-accent:${violet.accent};background:${violet.ground};color:${violet.ink};`}>
 	<div class="footer__inner">
 		<div class="footer__grid">
 			<div class="footer__col footer__col--brand">
@@ -202,8 +202,11 @@ const legalLinks = [
 		text-decoration-thickness: 3px;
 	}
 
-	.footer__chip--discord {
+	.footer__chip.footer__chip--discord {
 		margin-top: 0;
+		border: none;
+		padding: 0;
+		color: var(--cw-heart);
 	}
 
 	.footer__chip {
