@@ -187,7 +187,16 @@ describe('careersSchema', () => {
 		expect(parsed.success).toBe(false);
 	});
 
-	it('careerRoles has exactly the 5 cards on the page', () => {
-		expect(careerRoles).toEqual(['engineering', 'art', 'marketing', 'council', 'other']);
+	it('careerRoles has exactly the 8 cards on the page, council first, other last', () => {
+		expect(careerRoles).toEqual([
+			'council',
+			'engineering',
+			'art',
+			'marketing',
+			'research',
+			'writing',
+			'community',
+			'other',
+		]);
 	});
 });
