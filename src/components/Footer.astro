@@ -1,8 +1,8 @@
 ---
-// Footer.astro - violet-ground band, businesslike grid: brand/mission,
-// newsletter mini-form (shared NewsletterForm), nav links, contact column
-// with the Discord mark. Slim colorway tick-strip and a bottom legal bar
-// replace the old floating dots row.
+// Footer.astro - violet-ground band, businesslike grid: brand/mission
+// with a centered Donate chip, newsletter mini-form (shared NewsletterForm)
+// with the Discord mark, nav links, contact column. Slim colorway
+// tick-strip and a bottom legal bar replace the old floating dots row.
 import { colorways, rotation } from '../design/tokens';
 import NewsletterForm from './forms/NewsletterForm.astro';
 import HeartMark from './HeartMark.astro';
@@ -11,11 +11,15 @@ import { discordInviteUrl } from '../lib/links';
 
 const violet = colorways.violet;
 const links = [
-	{ href: '/projects', label: 'Projects', external: false },
-	{ href: '/registry', label: 'Registry', external: false },
-	{ href: '/get-involved', label: 'Get involved', external: false },
-	{ href: '/careers', label: 'Careers', external: false },
 	{ href: '/about', label: 'About', external: false },
+	{ href: '/careers', label: 'Careers', external: false },
+	{ href: '/get-involved', label: 'Get involved', external: false },
+];
+
+const projectLinks = [
+	{ href: '/projects', label: 'All projects' },
+	{ href: '/projects/ecoscan', label: 'EcoScan' },
+	{ href: '/registry', label: 'Human-Tech Registry' },
 ];
 
 const legalLinks = [
@@ -37,15 +41,6 @@ const legalLinks = [
 					is our open workbench — everything we build ships in public.
 				</p>
 				<div class="footer__chips">
-					<a
-						class="footer__chip"
-						href={discordInviteUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<DiscordIcon size="18px" class="footer__discord-icon" />
-						<span>HumanNewell on Discord</span>
-					</a>
 					<a class="footer__chip footer__chip--donate" href="/donate">
 						<span>&hearts;</span>
 						<span>Donate</span>
@@ -54,7 +49,7 @@ const legalLinks = [
 			</div>
 
 			<div class="footer__col">
-				<h2 class="footer__heading">Explore</h2>
+				<h2 class="footer__heading">Menu</h2>
 				<ul class="footer__links">
 					{links.map((l) => (
 						<li>
@@ -69,8 +64,28 @@ const legalLinks = [
 			</div>
 
 			<div class="footer__col">
+				<h2 class="footer__heading">Projects</h2>
+				<ul class="footer__links">
+					{projectLinks.map((l) => (
+						<li>
+							<a class="footer__link" href={l.href}>{l.label}</a>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<div class="footer__col">
 				<h2 class="footer__heading">Stay in the loop</h2>
 				<NewsletterForm />
+				<a
+					class="footer__chip footer__chip--discord"
+					href={discordInviteUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					<DiscordIcon size="18px" class="footer__discord-icon" />
+					<span>HumanNewell on Discord</span>
+				</a>
 				<ul class="footer__links footer__links--contact">
 					<li>
 						<a class="footer__link" href="mailto:hello@humannewell.org">hello@humannewell.org</a>
@@ -111,7 +126,7 @@ const legalLinks = [
 
 	.footer__grid {
 		display: grid;
-		grid-template-columns: 1.2fr 0.8fr 1.2fr;
+		grid-template-columns: 1.2fr 0.7fr 1fr 1.2fr;
 		gap: 48px;
 	}
 
@@ -202,7 +217,12 @@ const legalLinks = [
 	.footer__chips {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 12px;
+		margin-top: 20px;
+	}
+
+	.footer__chip--discord {
 		margin-top: 20px;
 	}
 
