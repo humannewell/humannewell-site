@@ -20,7 +20,7 @@ import TurnstileField from './TurnstileField.astro';
 		/>
 		<button class="slab newsletter__submit" type="submit">Join</button>
 	</div>
-	<TurnstileField />
+	<TurnstileField theme="dark" />
 	<p class="newsletter__error" data-newsletter-error role="status" aria-live="polite"></p>
 	<p class="newsletter__done" data-newsletter-done hidden>
 		Thanks — check your inbox for a confirmation link.
@@ -76,9 +76,15 @@ import TurnstileField from './TurnstileField.astro';
 
 	.newsletter__error {
 		min-height: 1.25em;
-		margin: 12px 0 0;
+		margin: 8px 0 0;
 		font-size: 0.875rem;
 		font-weight: 600;
+	}
+
+	/* no error = no reserved row; the Discord chip tucks up under the widget */
+	.newsletter__error:empty {
+		min-height: 0;
+		margin: 0;
 	}
 
 	.newsletter__error.is-error {
