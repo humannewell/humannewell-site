@@ -4,14 +4,17 @@
 // /api/newsletter, /api/donate, /api/intake, /api/careers).
 //
 // Renders nothing unless PUBLIC_TURNSTILE_SITE_KEY was set at build time,
-// so dev/preview without the key stays clean. When present, it loads the
-// Turnstile script and renders the widget, which injects a hidden
-// [name="cf-turnstile-response"] input into the surrounding form. The
-// form's submit handler reads that value and forwards it in the POST body
-// as cf-turnstile-response (server enforces only when TURNSTILE_SECRET is
-// configured).
+// so dev/preview without the key stays clean.
+//
+// Lazy + invisible by design: the Turnstile script is NOT loaded at page
+// load. It is injected on the visitor's first focus/keystroke/submit, and
+// the widget uses appearance="interaction-only" so nothing shows unless
+// Cloudflare's risk engine demands a real challenge. Forms get their token
+// via window.hnTurnstileToken(form) — a promise that waits (bounded) for
+// the hidden cf-turnstile-response input to fill, so a fast submit never
+// beats the widget. Server enforces only when TURNSTILE_SECRET is set.
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
-const { theme = 'auto', appearance = 'always' } = Astro.props as {
+const { theme = 'auto', appearance = 'interaction-only' } = Astro.props as {
 	theme?: 'auto' | 'light' | 'dark';
 	appearance?: 'always' | 'execute' | 'interaction-only';
 };
@@ -19,8 +22,37 @@ const { theme = 'auto', appearance = 'always' } = Astro.props as {
 
 {turnstileSiteKey && (
 	<div class="turnstile-field">
-		<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 		<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme={theme} data-appearance={appearance}></div>
+		<script is:inline>
+			(() => {
+				if (window.hnTurnstileToken) return;
+				const load = () => {
+					if (document.querySelector('script[data-hn-turnstile]')) return;
+					const s = document.createElement('script');
+					s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+					s.async = true;
+					s.defer = true;
+					s.setAttribute('data-hn-turnstile', '');
+					document.head.appendChild(s);
+				};
+				// arm on first intent — typing, focusing, or submitting any form
+				for (const evt of ['focusin', 'input', 'submit']) {
+					document.addEventListener(evt, load, { once: true, capture: true });
+				}
+				window.hnTurnstileToken = (form, timeoutMs = 8000) =>
+					new Promise((resolve) => {
+						load();
+						const start = Date.now();
+						const tick = () => {
+							const v = form.querySelector('[name="cf-turnstile-response"]')?.value;
+							if (v) return resolve(v);
+							if (Date.now() - start > timeoutMs) return resolve('');
+							setTimeout(tick, 150);
+						};
+						tick();
+					});
+			})();
+		</script>
 	</div>
 )}
 

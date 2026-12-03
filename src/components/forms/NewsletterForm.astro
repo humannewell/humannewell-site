@@ -101,6 +101,12 @@ import TurnstileField from './TurnstileField.astro';
 	import { newsletterSchema } from '../../lib/schemas';
 	import { apiPost } from '../../lib/api';
 
+	declare global {
+		interface Window {
+			hnTurnstileToken?: (form: HTMLFormElement, timeoutMs?: number) => Promise<string>;
+		}
+	}
+
 	for (const form of document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]')) {
 		const errorEl = form.querySelector<HTMLElement>('[data-newsletter-error]');
 		const doneEl = form.querySelector<HTMLElement>('[data-newsletter-done]');
@@ -123,9 +129,7 @@ import TurnstileField from './TurnstileField.astro';
 				return;
 			}
 
-			const turnstileResponse = form.querySelector<HTMLInputElement>(
-				'[name="cf-turnstile-response"]',
-			)?.value;
+			const turnstileResponse = await window.hnTurnstileToken?.(form);
 
 			const body = {
 				...parsed.data,

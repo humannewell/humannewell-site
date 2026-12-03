@@ -25,7 +25,7 @@ import TurnstileField from './TurnstileField.astro';
 		<textarea class="contact__input slab-sm contact__textarea" id="contact-message" name="message" rows="4" required></textarea>
 		<p class="contact__field-error" data-error-for="message"></p>
 	</div>
-	<TurnstileField />
+	<TurnstileField appearance="interaction-only" />
 	<button class="slab contact__submit" type="submit">Say hi</button>
 	<p class="contact__error" data-contact-error role="status" aria-live="polite"></p>
 	<p class="contact__done" data-contact-done hidden>
@@ -118,6 +118,12 @@ import TurnstileField from './TurnstileField.astro';
 	import { contactSchema } from '../../lib/schemas';
 	import { apiPost } from '../../lib/api';
 
+	declare global {
+		interface Window {
+			hnTurnstileToken?: (form: HTMLFormElement, timeoutMs?: number) => Promise<string>;
+		}
+	}
+
 	function setFieldError(form: HTMLFormElement, field: string, message: string) {
 		const el = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
 		if (el) el.textContent = message;
@@ -151,9 +157,8 @@ import TurnstileField from './TurnstileField.astro';
 				return;
 			}
 
-			const turnstileResponse = form.querySelector<HTMLInputElement>(
-				'[name="cf-turnstile-response"]',
-			)?.value;
+			const turnstileResponse = await window.hnTurnstileToken?.(form);
+
 
 			const body = {
 				...parsed.data,
