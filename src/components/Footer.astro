@@ -1,8 +1,8 @@
 ---
 // Footer.astro - violet-ground band, businesslike grid: brand/mission,
 // newsletter mini-form (shared NewsletterForm) with the Discord mark,
-// nav links, projects links, contact column. Slim colorway tick-strip
-// and a bottom legal bar replace the old floating dots row.
+// menu links, projects links. Slim colorway tick-strip and a bottom
+// legal bar replace the old floating dots row.
 import { colorways, rotation } from '../design/tokens';
 import NewsletterForm from './forms/NewsletterForm.astro';
 import HeartMark from './HeartMark.astro';
@@ -14,6 +14,7 @@ const links = [
 	{ href: '/about', label: 'About', external: false },
 	{ href: '/careers', label: 'Careers', external: false },
 	{ href: '/get-involved', label: 'Get involved', external: false },
+	{ href: '/contact', label: 'Contact', external: false },
 ];
 
 const projectLinks = [
@@ -80,11 +81,6 @@ const legalLinks = [
 					<DiscordIcon size="18px" class="footer__discord-icon" />
 					<span>HumanNewell on Discord</span>
 				</a>
-				<ul class="footer__links footer__links--contact">
-					<li>
-						<a class="footer__link" href="mailto:hello@humannewell.org">hello@humannewell.org</a>
-					</li>
-				</ul>
 			</div>
 		</div>
 
@@ -191,10 +187,6 @@ const legalLinks = [
 	.footer__legal-link:hover {
 		text-decoration: underline;
 		text-decoration-thickness: 2px;
-	}
-
-	.footer__links--contact {
-		margin-top: 20px;
 	}
 
 	.footer__link {
