@@ -1,24 +1,22 @@
 ---
 // Footer.astro - violet-ground band, businesslike grid: brand/mission,
-// newsletter mini-form (shared NewsletterForm) with the Discord mark,
-// menu links, projects links. Slim colorway tick-strip and a bottom
-// legal bar replace the old floating dots row.
+// newsletter mini-form (shared NewsletterForm), menu links, projects
+// links. Bottom row: colorway tick-strip with social heart-badges
+// hovering their matching colorway, then a slim legal bar.
 import { colorways, rotation } from '../design/tokens';
 import NewsletterForm from './forms/NewsletterForm.astro';
 import HeartMark from './HeartMark.astro';
-import DiscordIcon from './DiscordIcon.astro';
-import { discordInviteUrl } from '../lib/links';
+import { xProfileUrl, githubOrgUrl, discordInviteUrl } from '../lib/links';
 
 const violet = colorways.violet;
 const links = [
 	{ href: '/about', label: 'About', external: false },
+	{ href: '/contact', label: 'Contact', external: false },
 	{ href: '/careers', label: 'Careers', external: false },
 	{ href: '/get-involved', label: 'Get involved', external: false },
-	{ href: '/contact', label: 'Contact', external: false },
 ];
 
 const projectLinks = [
-	{ href: '/projects', label: 'All projects' },
 	{ href: '/projects/ecoscan', label: 'EcoScan' },
 	{ href: '/registry', label: 'Human-Tech Registry' },
 ];
@@ -76,20 +74,34 @@ const legalLinks = [
 		</div>
 
 		<div class="footer__bottom">
-			<div class="footer__ticks" aria-hidden="true">
-				{rotation.map((name) => (
-					<span class="footer__tick" style={`background:${colorways[name].heart};`}></span>
-				))}
+			<div class="footer__ticks">
+				{rotation.map((name) => {
+					const badge =
+						name === 'sunset'
+							? { href: discordInviteUrl, src: '/social/discord-badge.svg', label: 'humannewell on Discord' }
+							: name === 'teal'
+								? { href: xProfileUrl, src: '/social/x-badge.svg', label: 'humannewell on X', rel: 'me noopener noreferrer' }
+								: name === 'bubblegum'
+									? { href: githubOrgUrl, src: '/social/github-badge.svg', label: 'humannewell on GitHub' }
+									: null;
+					return (
+						<span class="footer__tick-slot">
+							{badge && (
+								<a
+									class="footer__tick-badge"
+									href={badge.href}
+									target="_blank"
+									rel={badge.rel}
+									aria-label={badge.label}
+								>
+									<img class="footer__social-icon" src={badge.src} alt="" width="32" height="32" />
+								</a>
+							)}
+							<span class="footer__tick" style={`background:${colorways[name].heart};`}></span>
+						</span>
+					);
+				})}
 			</div>
-			<a
-				class="footer__chip footer__chip--discord"
-				href={discordInviteUrl}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				<DiscordIcon size="18px" class="footer__discord-icon" />
-				<span>HumanNewell on Discord</span>
-			</a>
 		</div>
 
 		<div class="footer__legal">
@@ -202,35 +214,25 @@ const legalLinks = [
 		text-decoration-thickness: 3px;
 	}
 
-	.footer__chip.footer__chip--discord {
-		margin-top: 0;
-		border: none;
-		padding: 0;
-		color: var(--cw-heart);
+	.footer__social-icon {
+		display: block;
 	}
 
-	.footer__chip {
-		display: inline-flex;
-		align-items: center;
-		gap: 10px;
-		padding: 10px 16px;
-		border: 2px solid var(--cw-ink);
-		color: inherit;
-		text-decoration: none;
-		font-weight: 600;
-		font-size: 0.9375rem;
-		line-height: 1;
-		max-width: 100%;
+	.footer__tick-slot {
+		position: relative;
+		display: flex;
 	}
 
-	.footer__chip:hover {
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
+	.footer__tick-badge {
+		position: absolute;
+		bottom: calc(100% + 5px);
+		left: 50%;
+		transform: translateX(-50%);
+		transition: transform 0.12s ease;
 	}
 
-	.footer__discord-icon {
-		flex: none;
-		opacity: 0.9;
+	.footer__tick-badge:hover {
+		transform: translateX(-50%) translateY(-2px);
 	}
 
 	.footer__bottom {

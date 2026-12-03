@@ -166,7 +166,7 @@ export const license = {
 		email: 'hello@humannewell.org',
 		cta: {
 			label: 'Read the full license →',
-			href: 'https://github.com/humannewell/humannewell-site/blob/main/LICENSE',
+			href: 'https://github.com/humannewell/humannewell-site/blob/main/LICENSE.txt',
 		} satisfies CtaLink,
 	},
 } as const;
