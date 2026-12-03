@@ -1,8 +1,8 @@
 ---
-// Footer.astro - violet-ground band, businesslike grid: brand/mission
-// with a centered Donate chip, newsletter mini-form (shared NewsletterForm)
-// with the Discord mark, nav links, contact column. Slim colorway
-// tick-strip and a bottom legal bar replace the old floating dots row.
+// Footer.astro - violet-ground band, businesslike grid: brand/mission,
+// newsletter mini-form (shared NewsletterForm) with the Discord mark,
+// nav links, projects links, contact column. Slim colorway tick-strip
+// and a bottom legal bar replace the old floating dots row.
 import { colorways, rotation } from '../design/tokens';
 import NewsletterForm from './forms/NewsletterForm.astro';
 import HeartMark from './HeartMark.astro';
@@ -40,12 +40,6 @@ const legalLinks = [
 					A new organization funding real technology for people. This site
 					is our open workbench — everything we build ships in public.
 				</p>
-				<div class="footer__chips">
-					<a class="footer__chip footer__chip--donate" href="/donate">
-						<span>&hearts;</span>
-						<span>Donate</span>
-					</a>
-				</div>
 			</div>
 
 			<div class="footer__col">
@@ -214,14 +208,6 @@ const legalLinks = [
 		text-decoration-thickness: 3px;
 	}
 
-	.footer__chips {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 12px;
-		margin-top: 20px;
-	}
-
 	.footer__chip--discord {
 		margin-top: 16px;
 	}
@@ -243,10 +229,6 @@ const legalLinks = [
 	.footer__chip:hover {
 		text-decoration: underline;
 		text-decoration-thickness: 2px;
-	}
-
-	.footer__chip--donate {
-		color: var(--cw-heart, #e0559a);
 	}
 
 	.footer__discord-icon {
