@@ -172,6 +172,12 @@ import TurnstileField from './TurnstileField.astro';
 	import { intakeSchema } from '../../lib/schemas';
 	import { apiPost } from '../../lib/api';
 
+	declare global {
+		interface Window {
+			hnTurnstileToken?: (form: HTMLFormElement, timeoutMs?: number) => Promise<string>;
+		}
+	}
+
 	const FIELD_NAMES = [
 		'name',
 		'email',
@@ -218,9 +224,7 @@ import TurnstileField from './TurnstileField.astro';
 				return;
 			}
 
-			const turnstileResponse = form.querySelector<HTMLInputElement>(
-				'[name="cf-turnstile-response"]',
-			)?.value;
+			const turnstileResponse = await window.hnTurnstileToken?.(form);
 
 			const body = {
 				...parsed.data,

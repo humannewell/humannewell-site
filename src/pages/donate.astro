@@ -398,6 +398,12 @@ const areas = [
 </style>
 
 <script>
+	declare global {
+		interface Window {
+			hnTurnstileToken?: (form: HTMLFormElement, timeoutMs?: number) => Promise<string>;
+		}
+	}
+
 	const form = document.getElementById('donate-form') as HTMLFormElement | null;
 	const statusEl = document.getElementById('donate-status');
 	const customInput = document.getElementById('donate-custom') as HTMLInputElement | null;
@@ -472,9 +478,7 @@ const areas = [
 			return;
 		}
 		const submit = form.querySelector('button[type="submit"]');
-		const turnstileResponse = form.querySelector<HTMLInputElement>(
-			'[name="cf-turnstile-response"]',
-		)?.value;
+		const turnstileResponse = await window.hnTurnstileToken?.(form);
 		const payload = {
 			amountCents: cents,
 			mode,
