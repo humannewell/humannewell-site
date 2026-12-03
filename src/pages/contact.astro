@@ -1,0 +1,81 @@
+---
+// /contact - just-saying-hi page. emerald-led hero, violet contact form.
+// The shared ContactForm posts to /api/contact; the public press/inbox
+// address stays on the policy pages (privacy, registry about).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import Slab from '../components/Slab.astro';
+import Ticker from '../components/Ticker.astro';
+import Badge from '../components/Badge.astro';
+import ContactForm from '../components/forms/ContactForm.astro';
+---
+
+<BaseLayout
+	title="Contact - humannewell"
+	description="Say hi, ask a question, or flag a problem. Humannewell reads every message and replies within a week."
+>
+	<Header />
+
+	<main id="main">
+		<Section colorway="emerald">
+			<div class="hero">
+				<Badge colorway="emerald" size="88px" tilt={-6} />
+				<h1>Say hi.</h1>
+				<p class="hero__lede">
+					Questions, press, a bug to flag, or a hello with no agenda — this
+					form reaches a human, not a queue.
+				</p>
+				<p class="hero__honest">
+					We read everything and reply within a week. For project pitches and
+					funding asks, <a href="/get-involved">get involved</a> instead.
+				</p>
+			</div>
+			<Ticker />
+		</Section>
+
+		<Section colorway="violet">
+			<h2>Write to us</h2>
+			<div class="paper-scope" style="--cw-ink:#1c1c1c;--ink:#1c1c1c;">
+				<Slab paper>
+					<ContactForm />
+				</Slab>
+			</div>
+		</Section>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	.hero {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+		margin-bottom: 64px;
+	}
+
+	.hero__lede {
+		font-size: 1.25rem;
+		font-weight: 600;
+		max-width: 56ch;
+	}
+
+	.hero__honest {
+		font-size: 0.9375rem;
+		opacity: 0.85;
+		max-width: 56ch;
+	}
+
+	.hero__honest a {
+		color: inherit;
+		font-weight: 700;
+		text-decoration-thickness: 3px;
+	}
+
+	.paper-scope {
+		margin-top: 32px;
+	}
+</style>

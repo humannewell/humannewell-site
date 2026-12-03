@@ -11,13 +11,16 @@
 // as cf-turnstile-response (server enforces only when TURNSTILE_SECRET is
 // configured).
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
-const { theme = 'auto' } = Astro.props as { theme?: 'auto' | 'light' | 'dark' };
+const { theme = 'auto', appearance = 'always' } = Astro.props as {
+	theme?: 'auto' | 'light' | 'dark';
+	appearance?: 'always' | 'execute' | 'interaction-only';
+};
 ---
 
 {turnstileSiteKey && (
 	<div class="turnstile-field">
 		<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-		<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme={theme}></div>
+		<div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme={theme} data-appearance={appearance}></div>
 	</div>
 )}
 
