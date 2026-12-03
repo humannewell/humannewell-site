@@ -72,22 +72,24 @@ const legalLinks = [
 			<div class="footer__col">
 				<h2 class="footer__heading">Stay in the loop</h2>
 				<NewsletterForm />
-				<a
-					class="footer__chip footer__chip--discord"
-					href={discordInviteUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<DiscordIcon size="18px" class="footer__discord-icon" />
-					<span>HumanNewell on Discord</span>
-				</a>
 			</div>
 		</div>
 
-		<div class="footer__ticks" aria-hidden="true">
-			{rotation.map((name) => (
-				<span class="footer__tick" style={`background:${colorways[name].heart};`}></span>
-			))}
+		<div class="footer__bottom">
+			<div class="footer__ticks" aria-hidden="true">
+				{rotation.map((name) => (
+					<span class="footer__tick" style={`background:${colorways[name].heart};`}></span>
+				))}
+			</div>
+			<a
+				class="footer__chip footer__chip--discord"
+				href={discordInviteUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				<DiscordIcon size="18px" class="footer__discord-icon" />
+				<span>HumanNewell on Discord</span>
+			</a>
 		</div>
 
 		<div class="footer__legal">
@@ -201,7 +203,7 @@ const legalLinks = [
 	}
 
 	.footer__chip--discord {
-		margin-top: 16px;
+		margin-top: 0;
 	}
 
 	.footer__chip {
@@ -228,10 +230,18 @@ const legalLinks = [
 		opacity: 0.9;
 	}
 
+	.footer__bottom {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 24px;
+		flex-wrap: wrap;
+		margin: 56px 0 0;
+	}
+
 	.footer__ticks {
 		display: flex;
 		gap: 6px;
-		margin: 56px 0 0;
 	}
 
 	.footer__tick {
