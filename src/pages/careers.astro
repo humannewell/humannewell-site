@@ -12,12 +12,16 @@ import ApplicationForm from '../components/forms/ApplicationForm.astro';
 import { careerRoles, careerRoleLabels } from '../lib/schemas';
 
 const roleLines: Record<(typeof careerRoles)[number], string> = {
+	council:
+		"No entity exists yet. You'd be shaping the nonprofit as it forms, not joining a board. Meets monthly.",
 	engineering:
 		'Build the site and tooling for real projects. Astro, TypeScript, Cloudflare. Ship fast, credit always.',
 	art: 'Marks, illustration, layout. Your work credited publicly, not absorbed anonymously.',
 	marketing: 'Honest-first voice only. No growth-hacking, no hype copy, ever.',
-	council:
-		"No entity exists yet. You'd be shaping the nonprofit as it forms, not joining a board. Meets monthly.",
+	research:
+		'Assess open-source repositories against the Human-Tech criteria. Honest verdicts, method in the open.',
+	writing: 'Docs, essays, and explainers for the workbench. Plain words, no hype.',
+	community: 'Welcome people on Discord, keep the conversation honest and useful.',
 	other: 'Legal, ops, translation, whatever fits. Tell us what you can do.',
 };
 ---
@@ -161,8 +165,20 @@ const roleLines: Record<(typeof careerRoles)[number], string> = {
 
 	.roles {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		grid-template-columns: 1fr;
 		gap: 32px;
+	}
+
+	@media (min-width: 561px) {
+		.roles {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (min-width: 960px) {
+		.roles {
+			grid-template-columns: repeat(4, 1fr);
+		}
 	}
 
 	.roles__card h3 {

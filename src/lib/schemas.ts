@@ -48,15 +48,27 @@ export type IntakeCategory = z.infer<typeof intakeSchema>['category'];
 export type IntakeInput = z.infer<typeof intakeSchema>;
 export type DonateInput = z.infer<typeof donateSchema>;
 
-export const careerRoles = ['engineering', 'art', 'marketing', 'council', 'other'] as const;
+export const careerRoles = [
+	'council',
+	'engineering',
+	'art',
+	'marketing',
+	'research',
+	'writing',
+	'community',
+	'other',
+] as const;
 
 // Single source for humanized role labels — the careers page's role cards
 // and ApplicationForm's select both consume this, so the two never drift.
 export const careerRoleLabels = {
+	council: 'Founding Council',
 	engineering: 'Engineering',
 	art: 'Art & Design',
 	marketing: 'Marketing & Comms',
-	council: 'Founding Council',
+	research: 'Research',
+	writing: 'Writing & Docs',
+	community: 'Community',
 	other: 'Everything Else',
 } as const;
 
